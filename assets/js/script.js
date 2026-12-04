@@ -1,21 +1,407 @@
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initHeaderScroll();
+  initEcosystemFlyout();
   initNavDropdown();
   initLangSwitcher();
+  initDocsLocaleLinks();
+  initPrefetchLinks();
+  initScrollReveal();
+  initHeroTree();
+  initStoriesCarousel();
+  initMarqueeToggle();
+  initVerticalShowcase();
+  initAgentTabs();
+  initMigrationPicker();
+  initHomeLiveSearch();
+  initHomeAiChips();
   loadSponsors();
   loadContributors();
-  initLazyVideos();
-  initHeroTabs();
-  initFeatureTabs();
-  initSearchDemo();
-  initVectorFieldCanvas();
-  initSearchSandbox();
-  initAssistantSandbox();
-  initAssistantCodeTabs();
-  initCodeWindowCopy();
   initMarketplace();
   initPluginInstall();
 });
+
+function initPrefetchLinks() {
+  const prefetched = new Set();
+  const prefetch = (href) => {
+    if (!href || prefetched.has(href)) return;
+    try {
+      const url = new URL(href, window.location.origin);
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+      prefetched.add(href);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.href = url.href;
+      document.head.appendChild(link);
+    } catch (_) { /* ignore */ }
+  };
+  document.addEventListener('pointerenter', (e) => {
+    const a = e.target?.closest?.('a[href]');
+    if (a) prefetch(a.getAttribute('href'));
+  }, { capture: true, passive: true });
+}
+
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal-on-scroll');
+  if (!els.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -60px 0px', threshold: 0.04 });
+  els.forEach((el) => io.observe(el));
+}
+
+function initHeaderScroll() {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+  const sync = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+}
+
+function initEcosystemFlyout() {
+  const wrap = document.getElementById('nav-ecosystem-wrap');
+  const btn = document.getElementById('nav-ecosystem-btn');
+  if (!wrap || !btn) return;
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = wrap.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) {
+      wrap.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+function initDocsLocaleLinks() {
+  const loc = getAppLocale();
+  const supportedDocsLocales = ['de', 'es', 'zh'];
+  if (!supportedDocsLocales.includes(loc)) return;
+  document.querySelectorAll('a[href^="https://docs.docmd.io"]').forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    const tail = href.slice('https://docs.docmd.io'.length);
+    // Keep standalone English-only sister projects unprefixed
+    if (/^\/(lite-template|lite-matter|lite-hl|lite-mdx|embed-lite|aiplug|search|assistant)(\/|$)/.test(tail)) return;
+    if (tail.startsWith(`/${loc}/`) || tail === `/${loc}`) return;
+    const cleanTail = tail.replace(/^\/(de|es|zh|ja|fr|ru)(\/|$)/, '$2');
+    a.setAttribute('href', `https://docs.docmd.io/${loc}${cleanTail.startsWith('/') ? cleanTail : '/' + cleanTail}`);
+  });
+}
+
+function initStoriesCarousel() {
+  const track = document.getElementById('stories-track');
+  const prev = document.getElementById('story-prev');
+  const next = document.getElementById('story-next');
+  if (!track || !prev || !next) return;
+  const step = () => Math.min(440, track.clientWidth * 0.82);
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+}
+
+function initHeroTree() {
+  const tree = document.getElementById('hero-tree');
+  const whisper = document.getElementById('hero-tree-whisper');
+  const toggleBtn = document.getElementById('hero-tree-toggle');
+  if (!tree) return;
+
+  const nodes = Array.from(tree.querySelectorAll('.tree-node'));
+  const beams = Array.from(tree.querySelectorAll('.tree-beam'));
+  if (!nodes.length) return;
+
+  let activeIdx = 0;
+  let hoverPaused = false;
+  let userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncPauseUi() {
+    tree.classList.toggle('is-paused', userPaused);
+    if (toggleBtn) {
+      toggleBtn.textContent = userPaused ? 'Play' : 'Pause';
+      toggleBtn.setAttribute('aria-label', userPaused ? 'Play diagram animation' : 'Pause diagram animation');
+    }
+  }
+  syncPauseUi();
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      syncPauseUi();
+    });
+  }
+
+  function activate(idx) {
+    activeIdx = idx;
+    const node = nodes[idx];
+    if (!node) return;
+    nodes.forEach((n, i) => n.classList.toggle('is-active', i === idx));
+    const beamId = node.dataset.beam;
+    beams.forEach((b) => b.classList.toggle('is-lit', b.id === beamId));
+    const localizedWhisper = node.querySelector('[data-whisper-text]')?.textContent?.trim() || node.dataset.whisper;
+    if (whisper && localizedWhisper) {
+      whisper.textContent = localizedWhisper;
+    }
+  }
+
+  nodes.forEach((node, idx) => {
+    node.addEventListener('mouseenter', () => { hoverPaused = true; activate(idx); });
+    node.addEventListener('mouseleave', () => { hoverPaused = false; });
+    node.addEventListener('focus', () => { hoverPaused = true; activate(idx); });
+    node.addEventListener('blur', () => { hoverPaused = false; });
+    node.addEventListener('click', () => activate(idx));
+  });
+
+  setInterval(() => {
+    if (!hoverPaused && !userPaused) activate((activeIdx + 1) % nodes.length);
+  }, 3800);
+}
+
+function initMarqueeToggle() {
+  const marquee = document.getElementById('cap-marquee');
+  const btn = document.getElementById('marquee-toggle');
+  if (!marquee || !btn) return;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sync = () => {
+    marquee.classList.toggle('is-paused', paused);
+    btn.textContent = paused ? 'Play' : 'Pause';
+    btn.setAttribute('aria-label', paused ? 'Play capabilities ticker' : 'Pause capabilities ticker');
+  };
+  sync();
+  btn.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+}
+
+function initVerticalShowcase() {
+  const root = document.getElementById('vertical-showcase');
+  if (!root) return;
+  const cards = Array.from(root.querySelectorAll('.vcard[data-vpanel]'));
+  const panels = Array.from(root.querySelectorAll('.vpanel'));
+  if (!cards.length) return;
+
+  let activeIdx = 0;
+  let paused = false;
+
+  function select(idx) {
+    activeIdx = idx;
+    const targetId = cards[idx].dataset.vpanel;
+    cards.forEach((c, i) => {
+      const on = i === idx;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => { paused = true; select(idx); });
+  });
+  root.addEventListener('mouseenter', () => { paused = true; });
+  root.addEventListener('mouseleave', () => { paused = false; });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (!paused) select((activeIdx + 1) % cards.length);
+    }, 6500);
+  }
+}
+
+function initAgentTabs() {
+  const tabs = document.querySelectorAll('.agent-tab[data-agent]');
+  const panels = document.querySelectorAll('.agent-panel');
+  const fileEl = document.getElementById('agent-pane-file');
+  if (!tabs.length) return;
+
+  const fileMap = {
+    llms: 'site/llms-full.txt',
+    mcp: 'docmd mcp · JSON-RPC 2.0',
+    okf: 'site/okf/index.yaml'
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.agent;
+      const targetId = `agent-${key}`;
+      tabs.forEach((t) => {
+        const cur = t === tab;
+        t.classList.toggle('active', cur);
+        t.setAttribute('aria-selected', String(cur));
+      });
+      panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
+      if (fileEl && fileMap[key]) fileEl.textContent = fileMap[key];
+    });
+  });
+}
+
+function initMigrationPicker() {
+  const tabs = document.querySelectorAll('.mig-tab[data-mig]');
+  const descEl = document.getElementById('mig-desc');
+  const checksEl = document.getElementById('mig-checks');
+  if (!tabs.length || !descEl || !checksEl) return;
+
+  const data = {
+    docusaurus: {
+      desc: 'Converts sidebars, preserves the static/ folder, rewrites admonitions to native callouts, and generates a clean docmd.config.json.',
+      checks: [
+        'Preserves <code>static/</code> assets and image paths',
+        'Converts <code>sidebars.js</code> into clean navigation',
+        'Maps Docusaurus admonitions to native callouts'
+      ]
+    },
+    vitepress: {
+      desc: 'Reads .vitepress/config.mts or .ts, preserves nested subfolders and assets, and translates VitePress custom containers automatically.',
+      checks: [
+        'Parses <code>.vitepress/config.mts</code> and sidebar groups',
+        'Copies nested subfolder images and public assets intact',
+        'Converts tip, warning, and details blocks cleanly'
+      ]
+    },
+    mkdocs: {
+      desc: 'Imports mkdocs.yml navigation including external links and untitled pages, rewriting relative paths to clean site-absolute routes.',
+      checks: [
+        'Preserves external navigation URLs and untitled pages',
+        'Converts MkDocs Material admonitions and tabs',
+        'Normalises relative links to clean trailing-slash routes'
+      ]
+    },
+    starlight: {
+      desc: 'Migrates Astro Starlight collections, sidebar arrays, and i18n locale folders into zero-runtime Markdown without React or Astro build steps.',
+      checks: [
+        'Imports Starlight sidebar config and locale directories',
+        'Rewrites Starlight <code>&lt;Aside&gt;</code> and <code>&lt;Tabs&gt;</code> cleanly',
+        'Ships plain static HTML with 0 KB framework runtime'
+      ]
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.mig;
+      const entry = data[key];
+      if (!entry) return;
+      tabs.forEach((t) => {
+        const cur = t === tab;
+        t.classList.toggle('active', cur);
+        t.setAttribute('aria-selected', String(cur));
+      });
+      descEl.textContent = entry.desc;
+      checksEl.innerHTML = entry.checks.map((c) => `<li>${c}</li>`).join('');
+    });
+  });
+}
+
+function initHomeLiveSearch() {
+  const input = document.getElementById('home-live-search');
+  const list = document.getElementById('home-live-results');
+  const msEl = document.getElementById('home-live-ms');
+  const presets = document.querySelectorAll('.preset-chip[data-q]');
+  if (!input || !list) return;
+
+  const corpus = [
+    { title: 'Offline semantic vector search', meta: '/plugins/search · Int8 quantised embeddings + BM25', tags: 'offline vector semantic search embeddings private browser', base: 98 },
+    { title: 'Air-gapped & file:// builds', meta: '/deployment/offline · Self-contained static output', tags: 'offline file airgapped local intranet mermaid', base: 92 },
+    { title: 'Multilingual embedding models', meta: '/search/models · 50+ languages via MiniLM L12', tags: 'multilingual i18n language vector embeddings offline', base: 87 },
+    { title: 'MCP server for Cursor & Claude', meta: '/reference/mcp-server · Under 2 ms cached JSON-RPC tools', tags: 'mcp server agent cursor claude windsurf json-rpc ai', base: 99 },
+    { title: 'llms.txt & OKF knowledge graph', meta: '/plugins/llms · Machine-readable Markdown & YAML concepts', tags: 'mcp llms okf agent graph ai context', base: 93 },
+    { title: 'Arabic, RTL & stringMode i18n', meta: '/configuration/localisation · Logical CSS & nested HTML i18n', tags: 'rtl arabic hebrew i18n localisation translation zh de', base: 98 },
+    { title: 'Migrate from Docusaurus & VitePress', meta: '/migration/docusaurus · Sidebars, static assets & admonitions', tags: 'docusaurus vitepress mkdocs starlight migrate import', base: 97 },
+    { title: 'Threads v2 inline discussions', meta: '/plugins/threads · --threads-* tokens, reactions & Git sync', tags: 'threads comments reactions review shadow-dom', base: 94 }
+  ];
+
+  function render(q) {
+    const t0 = performance.now();
+    const tokens = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let ranked = corpus.map((item) => {
+      if (!tokens.length) return { item, score: item.base };
+      const hay = (item.title + ' ' + item.meta + ' ' + item.tags).toLowerCase();
+      let hits = 0;
+      tokens.forEach((t) => { if (hay.includes(t)) hits += 1; });
+      return { item, score: hits ? Math.min(99, 82 + hits * 8) : 0 };
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+
+    if (!ranked.length) ranked = corpus.slice(0, 3).map((item) => ({ item, score: 82 }));
+
+    list.innerHTML = ranked.map(({ item, score }) => `
+      <div class="ls-hit">
+        <div>
+          <strong>${item.title}</strong>
+          <span>${item.meta}</span>
+        </div>
+        <span class="ls-score">${score}%</span>
+      </div>
+    `).join('');
+    if (msEl) msEl.textContent = `${Math.max(0.2, (performance.now() - t0)).toFixed(1)} ms`;
+  }
+
+  input.addEventListener('input', () => {
+    presets.forEach((p) => p.classList.toggle('active', p.dataset.q === input.value.trim()));
+    render(input.value);
+  });
+
+  presets.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      input.value = btn.dataset.q;
+      presets.forEach((p) => p.classList.toggle('active', p === btn));
+      render(btn.dataset.q);
+    });
+  });
+}
+
+function initHomeAiChips() {
+  const chips = document.querySelectorAll('.live-ai-btn[data-ai]');
+  const stage = document.getElementById('home-ai-output');
+  if (!chips.length || !stage) return;
+
+  const modes = {
+    ollama: {
+      lead: 'Connect <code>DocmdAssistantEngine</code> straight to <code>http://localhost:11434</code> to run embeddings and completions locally with Llama 3.3, Qwen, or Mistral.',
+      code: `new DocmdAssistantEngine({\n  provider: 'ollama',\n  model: 'llama3.3',\n  baseUrl: 'http://localhost:11434'\n});`,
+      cites: ['/assistant/ollama.md', '/aiplug/providers.md']
+    },
+    byok: {
+      lead: 'Add <code>cloud.projectId</code> to <code>docmd.config.json</code>. Provider keys remain encrypted in hardware KMS envelopes on docmd Cloud with strict domain whitelisting.',
+      code: `"cloud": {\n  "projectId": "docmd_aiv77jc8ms8qtpvd",\n  "assistant": true\n}`,
+      cites: ['/assistant/cloud-relay.md', '/plugins/ai.md']
+    },
+    mcp: {
+      lead: 'Register custom server tools alongside built-in search retrieval, or expose your compiled docs over local JSON-RPC via <code>npx @docmd/core mcp</code>.',
+      code: `assistant.registerTool({\n  name: 'search_docs',\n  execute: ({ query }) => search(query, 5)\n});`,
+      cites: ['/assistant/tools.md', '/reference/mcp-server.md']
+    }
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const data = modes[chip.dataset.ai];
+      if (!data) return;
+      chips.forEach((c) => {
+        const cur = c === chip;
+        c.classList.toggle('active', cur);
+        c.setAttribute('aria-selected', String(cur));
+      });
+      stage.innerHTML = `
+        <p class="live-ai-lead">${data.lead}</p>
+        <pre class="live-ai-snippet" translate="no"><code>${data.code}</code></pre>
+        <div class="live-ai-sources">
+          <span>Sources</span>
+          ${data.cites.map((c) => `<code translate="no">${c}</code>`).join('')}
+        </div>
+      `;
+    });
+  });
+}
 
 /* --- Nav Dropdown (compact screens) --- */
 function initNavDropdown() {
@@ -43,9 +429,9 @@ function initTheme() {
   if (!toggle) return;
   const icon = toggle.querySelector('.theme-icon') || toggle;
 
-  function setTheme(mode) {
+  function applyTheme(mode, persist) {
     document.documentElement.setAttribute('data-theme', mode);
-    localStorage.setItem('docmd-theme', mode);
+    if (persist) localStorage.setItem('docmd-theme', mode);
 
     icon.innerHTML =
       mode === 'dark'
@@ -53,14 +439,19 @@ function initTheme() {
         : `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
   }
 
+  const param = new URLSearchParams(window.location.search).get('theme');
   const saved = localStorage.getItem('docmd-theme');
   const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-  setTheme(saved || system);
+  if (param === 'light' || param === 'dark') {
+    applyTheme(param, false);
+  } else {
+    applyTheme(saved || system, false);
+  }
 
   toggle.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
-    setTheme(current === 'dark' ? 'light' : 'dark');
+    applyTheme(current === 'dark' ? 'light' : 'dark', true);
   });
 }
 

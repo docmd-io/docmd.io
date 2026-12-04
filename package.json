@@ -3,16 +3,23 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-plugins.js",
     "dev": "docmd dev",
+    "predev:local": "node scripts/generate-plugins.js",
+    "dev:local": "node ../docmd/packages/core/dist/bin/docmd.js dev",
+    "dev:sim": "node scripts/generate-plugins.js && node ../docmd/tools/sim.mjs --source=. --regen-tars --dev --skip-monorepo-build",
+    "prebuild": "node scripts/fetch-sponsors.js && node scripts/fetch-contributors.js && node scripts/fetch-stats.js && node scripts/generate-plugins.js",
+    "build": "docmd build",
+    "prebuild:local": "node scripts/generate-plugins.js",
+    "build:local": "node ../docmd/packages/core/dist/bin/docmd.js build",
+    "build:sim": "node scripts/generate-plugins.js && node ../docmd/tools/sim.mjs --source=. --regen-tars --build --skip-monorepo-build",
+    "doctor:local": "node ../docmd/packages/core/dist/bin/docmd.js doctor",
     "audit:i18n": "node scripts/audit-i18n.js",
     "plugins:build": "node scripts/generate-plugins.js",
     "plugins:watch": "node scripts/generate-plugins.js --watch",
-    "prebuild": "node scripts/fetch-sponsors.js && node scripts/fetch-contributors.js && node scripts/fetch-stats.js && node scripts/generate-plugins.js",
-    "predev": "node scripts/generate-plugins.js",
-    "build": "docmd build && node scripts/rewrite-links.js",
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@docmd/core": "^0.10.1"
+    "@docmd/core": "^0.10.2"
   }
 }

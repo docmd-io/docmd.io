@@ -24,7 +24,7 @@
         "zh": "编译时构建的 MiniSearch 全文搜索。"
       },
       "description": {
-        "en": "Generates a static JSON index of every page heading and paragraph at build time, and delivers instant, zero-dependency client-side search in under 15 kB. No servers, no external APIs.",
+        "en": "Generates a static JSON index of every page heading and paragraph at build time, delivering instant client-side search in under 15 kB directly in the browser.",
         "de": "Erstellt beim Build einen statischen JSON-Index aller Überschriften und Absätze und liefert eine sofortige, abhängigkeitsfreie clientseitige Suche unter 15 kB. Keine Server, keine externen APIs.",
         "es": "Genera un índice JSON estático de cada título y párrafo en tiempo de compilación y ofrece una búsqueda instantánea en el cliente sin dependencias en menos de 15 kB. Sin servidores ni APIs externas.",
         "fr": "Génère un index JSON statique de chaque titre et paragraphe lors du build, offrant une recherche côté client instantanée et sans dépendance en moins de 15 ko. Sans serveur ni API externe.",
@@ -53,7 +53,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/search",
       "npmPackage": "@docmd/plugin-search",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "mdx",
@@ -106,7 +106,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/mdx",
       "npmPackage": "@docmd/plugin-mdx",
       "install": null,
-      "version": "0.9.9"
+      "version": "0.10.3"
     },
     {
       "slug": "ai",
@@ -161,7 +161,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/ai",
       "npmPackage": "@docmd/plugin-ai",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "openapi",
@@ -213,7 +213,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/openapi",
       "npmPackage": "@docmd/plugin-openapi",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "playground",
@@ -266,7 +266,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/playground",
       "npmPackage": "@docmd/plugin-playground",
       "install": null,
-      "version": "0.9.9"
+      "version": "0.10.3"
     },
     {
       "slug": "mermaid",
@@ -317,7 +317,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/mermaid",
       "npmPackage": "@docmd/plugin-mermaid",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "git",
@@ -368,7 +368,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/git",
       "npmPackage": "@docmd/plugin-git",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "seo",
@@ -419,7 +419,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/seo",
       "npmPackage": "@docmd/plugin-seo",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "sitemap",
@@ -469,7 +469,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/sitemap",
       "npmPackage": "@docmd/plugin-sitemap",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "analytics",
@@ -520,7 +520,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/analytics",
       "npmPackage": "@docmd/plugin-analytics",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "llms",
@@ -570,7 +570,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/llms",
       "npmPackage": "@docmd/plugin-llms",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "okf",
@@ -620,7 +620,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/okf",
       "npmPackage": "@docmd/plugin-okf",
       "install": null,
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "iconify",
@@ -673,7 +673,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/iconify",
       "npmPackage": "@docmd/plugin-iconify",
       "install": "docmd add iconify",
-      "version": "0.9.9"
+      "version": "0.10.3"
     },
     {
       "slug": "math",
@@ -724,7 +724,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/math",
       "npmPackage": "@docmd/plugin-math",
       "install": "docmd add math",
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "pwa",
@@ -775,7 +775,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/pwa",
       "npmPackage": "@docmd/plugin-pwa",
       "install": "docmd add pwa",
-      "version": "0.9.7"
+      "version": "0.10.3"
     },
     {
       "slug": "threads",
@@ -826,7 +826,7 @@
       "repo": "https://github.com/docmd-io/docmd/tree/main/packages/plugins/threads",
       "npmPackage": "@docmd/plugin-threads",
       "install": "docmd add threads",
-      "version": "0.9.7"
+      "version": "0.10.3"
     }
   ]
 }

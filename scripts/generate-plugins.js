@@ -45,8 +45,8 @@ const LOCALES = ['en', 'de', 'es', 'fr', 'ja', 'ru', 'zh'];
 
 const MARKETPLACE_I18N = {
   en: {
-    'marketplace.title': 'Plugin <span class="gradient-text">marketplace.</span>',
-    'marketplace.sub': 'Every official plugin for docmd, in one place. Built-ins ship with the core. Installable plugins add with one command. Filter by tag or capability, then click through for install instructions and the full permission table.',
+    'marketplace.title': 'Plugin marketplace.',
+    'marketplace.sub': 'Every official plugin for docmd in one place. Built-ins ship with the core and prune automatically when unused. Installable plugins add in one command.',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> tags',
     'marketplace.search.placeholder': 'Search plugins…',
@@ -89,7 +89,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'Explore Plugin Marketplace'
   },
   de: {
-    'marketplace.title': 'Plugin-<span class="gradient-text">Marketplace.</span>',
+    'marketplace.title': 'Plugin-Marketplace.',
     'marketplace.sub': 'Alle offiziellen Plugins für docmd an einem Ort. Integrierte Funktionen werden mit dem Core ausgeliefert. Installierbare Plugins lassen sich mit einem Befehl hinzufügen. Nach Tag oder Funktion filtern, um Installationsanleitungen und Berechtigungen anzuzeigen.',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> Plugins`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> Tags',
@@ -133,7 +133,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'Plugin-Marketplace erkunden'
   },
   es: {
-    'marketplace.title': 'Marketplace de <span class="gradient-text">plugins.</span>',
+    'marketplace.title': 'Marketplace de plugins.',
     'marketplace.sub': 'Todos los plugins oficiales de docmd en un solo lugar. Los integrados vienen con el núcleo. Los plugins instalables se agregan con un comando. Filtra por etiqueta o capacidad para ver las instrucciones y los permisos.',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> etiquetas',
@@ -177,7 +177,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'Explorar Marketplace de plugins'
   },
   fr: {
-    'marketplace.title': 'Marketplace des <span class="gradient-text">plugins.</span>',
+    'marketplace.title': 'Marketplace des plugins.',
     'marketplace.sub': 'Tous les plugins officiels pour docmd en un seul endroit. Les plugins intégrés sont fournis avec le core. Les plugins installables s\'ajoutent en une commande. Filtrez par tag ou capacité pour afficher les détails et permissions.',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> tags',
@@ -221,7 +221,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'Explorer la Marketplace des plugins'
   },
   ja: {
-    'marketplace.title': 'プラグイン<span class="gradient-text">マーケットプレイス。</span>',
+    'marketplace.title': 'プラグインマーケットプレイス。',
     'marketplace.sub': 'docmd のすべての公式プラグインを一箇所に。ビルトインはコアに同梱され、インストール可能なプラグインは1つのコマンドで追加できます。タグや機能で絞り込み、インストール手順や権限一覧を確認できます。',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> プラグイン`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> タグ',
@@ -265,7 +265,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'プラグインマーケットプレイスを見る'
   },
   ru: {
-    'marketplace.title': 'Маркетплейс <span class="gradient-text">плагинов.</span>',
+    'marketplace.title': 'Маркетплейс плагинов.',
     'marketplace.sub': 'Все официальные плагины для docmd в одном месте. Встроенные поставляются с ядром. Устанавливаемые плагины добавляются одной командой. Фильтруйте по тегам и возможностям для просмотра инструкций и таблицы разрешений.',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> плагинов`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> тегов',
@@ -309,7 +309,7 @@ const MARKETPLACE_I18N = {
     'plugins.mobile.cta': 'Исследовать маркетплейс плагинов'
   },
   zh: {
-    'marketplace.title': '插件<span class="gradient-text">市场。</span>',
+    'marketplace.title': '插件市场。',
     'marketplace.sub': 'docmd 的所有官方插件汇聚于此。内置插件随核心分发，可安装插件一键添加。支持按标签或功能筛选，点击查看安装说明与完整权限表。',
     'marketplace.stats.plugins': `<strong>${plugins.length}</strong> 个插件`,
     'marketplace.stats.tags': '<strong>{tagsCount}</strong> 个标签',
@@ -415,8 +415,8 @@ function renderDetail(plugin) {
   const descEn = getField(plugin.description, 'en');
 
   const installBlock = isBuiltIn
-    ? `<div class="mp-code"><span class="tok-cmt"># ${nameEn} ships with docmd — nothing to install.</span>\n<span class="tok-cmd">docmd build</span></div>`
-    : `<div class="mp-code" id="install-${plugin.slug}"><span class="tok-cmd">${plugin.install || `docmd add ${plugin.slug}`}</span></div>
+    ? `<pre class="mp-code"><code><span class="tok-cmt"># ${nameEn} ships with docmd — nothing to install.</span>\n<span class="tok-cmd">docmd build</span></code></pre>`
+    : `<pre class="mp-code" id="install-${plugin.slug}"><code><span class="tok-cmd">${plugin.install || `docmd add ${plugin.slug}`}</span></code></pre>
 <button class="btn-secondary mp-copy-btn" data-copy-target="install-${plugin.slug}" type="button">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
   <span data-i18n="marketplace.detail.copy">Copy</span>
@@ -465,10 +465,14 @@ components:
   css: false
   theme: false
 customHead: |
+  <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('docmd-theme');var d=(p==='light'||p==='dark')?p:(s?s:(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));document.documentElement.setAttribute('data-theme',d);}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" class="nav-link active active-plugins"')}
@@ -541,7 +545,7 @@ ${related}
         <h3 data-i18n="marketplace.detail.package">Package</h3>
         <dl>
           <dt data-i18n="marketplace.detail.name">Name</dt><dd><code>${plugin.npmPackage}</code></dd>
-          <dt data-i18n="marketplace.detail.version">Version</dt><dd>v${plugin.version || '0.9.7'}</dd>
+          <dt data-i18n="marketplace.detail.version">Version</dt><dd>v${plugin.version || '0.10.3'}</dd>
           <dt data-i18n="marketplace.detail.kind">Kind</dt><dd>${isBuiltIn ? '<span data-i18n="marketplace.filter.builtin">Built-in</span>' : '<span data-i18n="marketplace.filter.installable">Installable</span>'}</dd>
         </dl>
         <div class="mp-btn-row">
@@ -573,7 +577,7 @@ function renderListing() {
         <div class="mp-card-head">
           <div class="mp-card-icon">${p.icon}</div>
           <div class="mp-card-title-row">
-            <h3 class="mp-card-title" data-i18n="marketplace.plugin.${p.slug}.name">${nameEn}</h3>
+            <h2 class="mp-card-title" data-i18n="marketplace.plugin.${p.slug}.name">${nameEn}</h2>
             ${isBuiltIn ? `<span class="mp-card-kind mp-card-kind-builtin" data-i18n="marketplace.filter.builtin">Built-in</span>` : ''}
           </div>
         </div>
@@ -604,12 +608,16 @@ components:
   css: false
   theme: false
 customHead: |
+  <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('docmd-theme');var d=(p==='light'||p==='dark')?p:(s?s:(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));document.documentElement.setAttribute('data-theme',d);}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
   <meta property="og:title" content="docmd Plugins Marketplace">
   <meta property="og:description" content="Browse ${plugins.length} official docmd plugins. Search, filter by tag, view capabilities and permissions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" class="nav-link active active-plugins"')}
@@ -617,7 +625,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 <main>
 <header class="mp-hero">
   <div class="container">
-    <h1 data-i18n-html="marketplace.title">Plugin <span class="gradient-text">marketplace.</span></h1>
+    <h1 data-i18n-html="marketplace.title">Plugin marketplace.</h1>
     <p class="hero-sub" data-i18n="marketplace.sub">Every official plugin for docmd, in one place. Built-ins ship with the core. Installable plugins add with one command. Filter by tag or capability, then click through for install instructions and the full permission table.</p>
     <div class="mp-hero-actions">
       <a class="btn-primary mp-hero-add-btn" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">
@@ -643,7 +651,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
       </div>
 
       <div class="mp-filter-group">
-        <h3 data-i18n="marketplace.filter.type">Type</h3>
+        <h2 class="mp-filter-title" data-i18n="marketplace.filter.type">Type</h2>
         <ul class="mp-filter-list">
           <li><label class="mp-filter-option"><input type="checkbox" data-group="kind" value="builtin"/> <span data-i18n="marketplace.filter.builtin">Built-in</span><span class="mp-filter-count">${builtInCount}</span></label></li>
           <li><label class="mp-filter-option"><input type="checkbox" data-group="kind" value="installable"/> <span data-i18n="marketplace.filter.installable">Installable</span><span class="mp-filter-count">${installableCount}</span></label></li>
@@ -651,7 +659,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
       </div>
 
       <div class="mp-filter-group">
-        <h3 data-i18n="marketplace.filter.tags">Tags</h3>
+        <h2 class="mp-filter-title" data-i18n="marketplace.filter.tags">Tags</h2>
         <ul class="mp-filter-list">
 ${tagFilters}
         </ul>

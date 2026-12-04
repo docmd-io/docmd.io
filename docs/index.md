@@ -1,16 +1,16 @@
 ---
-title: "docmd – Documentation for Humans and Machines"
-description: "Open-source documentation compiler. One Markdown source, one command – generates website, search, AI context, agent protocols, and knowledge formats together."
+title: "docmd — One source. Every knowledge surface."
+description: "Documentation for humans and machines. Point docmd at a Markdown folder to compile static docs, offline semantic search, grounded AI context, and a local MCP server in milliseconds."
 titleAppend: false
 noStyle: true
-keywords: 
+keywords:
   - "documentation compiler"
-  - "markdown to html"
+  - "markdown documentation"
   - "static site generator"
-  - "open source docs"
-  - "docmd"
-  - "documentation engine"
-  - "markdown documentation tool"
+  - "offline semantic search"
+  - "mcp documentation server"
+  - "llms.txt generator"
+  - "open knowledge format"
   - "zero config docs"
 components:
   meta: true
@@ -18,884 +18,1167 @@ components:
   scripts: false
   css: false
   theme: false
-seo:
-  ldJson:
-    "@context": "https://schema.org"
-    "@type": "SoftwareApplication"
-    name: "docmd"
-    operatingSystem: "Any"
-    applicationCategory: "DeveloperApplication"
-    url: "https://docmd.io"
-    description: "docmd is an open-source documentation compiler. One Markdown source, one command – generates website, search index, AI context, MCP agent endpoints, and knowledge formats together."
-    creator:
-      "@type": "Person"
-      name: "Ghazi"
-      sameAs:
-        - "https://github.com/mgks"
-        - "https://mgks.dev"
-    codeRepository: "https://github.com/docmd-io/docmd"
-    releaseNotes: "https://github.com/docmd-io/docmd/releases"
-    programmingLanguage: "Node.js"
-    installUrl: "https://www.npmjs.com/package/@docmd/core"
 customHead: |
+  <script>(function(){try{var p=new URLSearchParams(location.search).get('theme');var s=localStorage.getItem('docmd-theme');var d=(p==='light'||p==='dark')?p:(s?s:(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));document.documentElement.setAttribute('data-theme',d);}catch(e){}})();</script>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "docmd",
-    "url": "https://docmd.io",
-    "description": "Open-source documentation compiler. One Markdown source, one command – generates website, search, AI context, agent protocols, and knowledge formats together.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "docmd",
-      "url": "https://docmd.io"
-    }
-  }
-  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="docmd — One source. Every knowledge surface.">
+  <meta property="og:description" content="Documentation for humans and machines. Compile fast static docs, offline vector search, llms.txt, MCP tools, and OKF graphs from plain Markdown.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
-<nav class="nav" aria-label="Main navigation">
-  <div class="nav-pill">
+<header class="site-header" id="site-header">
+  <div class="container site-header-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
-        <span class="nav-logo-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+        <span class="nav-logo-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
         </span>
-        docmd
+        <span class="nav-logo-word" translate="no">docmd</span>
       </a>
+      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="docmd release notes">v{{docmd.version}}</a>
     </div>
-    <div class="nav-center">
+
+    <nav class="nav-center" aria-label="Main navigation">
+      <div class="nav-flyout-wrap" id="nav-ecosystem-wrap">
+        <button type="button" class="nav-link nav-flyout-trigger" id="nav-ecosystem-btn" aria-expanded="false">
+          <span data-i18n="nav.ecosystem">Ecosystem</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-flyout" id="nav-ecosystem-menu" role="menu">
+          <div class="nav-flyout-grid">
+            <a href="https://docs.docmd.io/search/" class="nav-flyout-item">
+              <span class="nav-flyout-icon nav-flyout-icon--search" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <span>
+                <strong data-i18n="nav.search">docmd Search</strong>
+                <small data-i18n="nav.searchDesc">Offline semantic vector &amp; keyword search</small>
+              </span>
+            </a>
+            <a href="https://docs.docmd.io/assistant/" class="nav-flyout-item">
+              <span class="nav-flyout-icon nav-flyout-icon--assistant" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </span>
+              <span>
+                <strong data-i18n="nav.assistant">docmd Assistant</strong>
+                <small data-i18n="nav.assistantDesc">Grounded BYOK &amp; local Ollama AI assistant</small>
+              </span>
+            </a>
+            <a href="https://live.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
+              <span class="nav-flyout-icon nav-flyout-icon--live" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </span>
+              <span>
+                <strong data-i18n="nav.editor">Live Editor</strong>
+                <small data-i18n="nav.editorDesc">Interactive Markdown sandbox in the browser</small>
+              </span>
+            </a>
+            <a href="https://cloud.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
+              <span class="nav-flyout-icon nav-flyout-icon--cloud" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </span>
+              <span>
+                <strong data-i18n="nav.cloud">docmd Cloud</strong>
+                <small data-i18n="nav.cloudDesc">KMS-encrypted BYOK relay for static hosts</small>
+              </span>
+            </a>
+          </div>
+          <div class="nav-flyout-foot">
+            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Libraries</span>
+            <div class="nav-flyout-libs">
+              <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
+              <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
+              <a href="https://docs.docmd.io/lite-hl/" target="_blank" rel="noopener" translate="no">lite-hl</a>
+              <a href="https://docs.docmd.io/lite-mdx/" target="_blank" rel="noopener" translate="no">lite-mdx</a>
+              <a href="https://docs.docmd.io/embed-lite/" target="_blank" rel="noopener" translate="no">embed-lite</a>
+              <a href="https://docs.docmd.io/aiplug/" target="_blank" rel="noopener" translate="no">aiplug</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
-      <a href="/assistant/" class="nav-link" data-i18n="nav.assistant">AI Assistant</a>
-      <a href="/search/" class="nav-link" data-i18n="nav.search">Semantic Search</a>
-      <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank">Live Editor</a>
-      <a href="https://cloud.docmd.io" class="nav-link nav-link--cloud" target="_blank"><span data-i18n="nav.cloud">Cloud</span></a>
-      <span class="nav-divider"></span>
-      <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Documentation</a>
-      <a href="https://docs.docmd.io/comparison/" class="nav-link" data-i18n="nav.compare">Comparison</a>
-      <span class="nav-divider"></span>
-    </div>
-    <button class="nav-dropdown-toggle" aria-label="Toggle menu">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
-    <div class="nav-dropdown-menu">
-      <a href="https://cloud.docmd.io/#early-access" class="nav-dropdown-waitlist" target="_blank" rel="noopener">
-        <span class="pulse-dot-sm"></span>
-        <span data-i18n="nav.waitlist">Join Cloud Waitlist →</span>
-      </a>
-      <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
-      <a href="/assistant/" class="nav-link" data-i18n="nav.assistant">AI Assistant</a>
-      <a href="/search/" class="nav-link" data-i18n="nav.search">Semantic Search</a>
-      <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank">Live Editor</a>
-      <a href="https://cloud.docmd.io" class="nav-link nav-link--cloud" target="_blank"><span data-i18n="nav.cloud">Cloud</span></a>
-      <span class="nav-divider"></span>
-      <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Documentation</a>
-      <a href="https://docs.docmd.io/comparison/" class="nav-link" data-i18n="nav.compare">Comparison</a>
-      <span class="nav-divider"></span>
-      <a href="https://github.com/sponsors/docmd-io" class="nav-link nav-link-sponsor" target="_blank" rel="noopener">
-        <svg class="nav-sponsor-heart" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span data-i18n="nav.sponsor">Sponsor</span>
-      </a>
-    </div>
+      <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
+      <a href="/#compare" class="nav-link" data-i18n="nav.compare">Compare</a>
+    </nav>
+
     <div class="nav-right">
-      <a href="https://cloud.docmd.io/#early-access" class="nav-waitlist-btn" target="_blank" rel="noopener" aria-label="Join docmd Cloud Waitlist">
-        <span class="pulse-dot-sm"></span>
-        <span data-i18n="nav.waitlist">Join Waitlist</span>
-      </a>
-      <a href="https://github.com/sponsors/docmd-io" class="nav-sponsor-btn" target="_blank" rel="noopener" aria-label="Sponsor docmd on GitHub">
-        <svg class="nav-sponsor-heart" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        <span class="nav-sponsor-text" data-i18n="nav.sponsor">Sponsor</span>
-      </a>
-      <a href="https://github.com/docmd-io/docmd" class="icon-btn" aria-label="GitHub" target="_blank" rel="noopener">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+      <a href="https://github.com/docmd-io/docmd" class="icon-btn" aria-label="GitHub repository" target="_blank" rel="noopener">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
       </a>
       <div class="lang-switcher" id="lang-switcher">
-        <button class="icon-btn" id="lang-toggle" aria-label="Switch language">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
         </button>
         <div class="lang-dropdown" id="lang-dropdown">
           <a class="lang-option active" href="/" data-lang="en">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 60 30"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#C8102E" stroke-width="4" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 60 30" aria-hidden="true"><path fill="#012169" d="M0 0h60v30H0z"/><path stroke="#fff" stroke-width="6" d="m0 0 60 30m0-30L0 30"/><path stroke="#C8102E" stroke-width="4" d="m0 0 60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg>
             English
           </a>
           <a class="lang-option" href="/de/" data-lang="de">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 5 3"><rect width="5" height="3" fill="#000"/><rect width="5" height="2" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect width="5" height="2" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>
             Deutsch
           </a>
           <a class="lang-option" href="/zh/" data-lang="zh">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 30 20"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="M6 2 4.4 6.8 8.6 3.8H3.4l4.2 3L6 2zm6 1-1.3 2 .8-2.3h1.1L12 4.3l.6-1.3zm3 2-1.3 2 .8-2.3h1.1L15 6.3l.6-1.3zm1 4-1.3 2 .8-2.3h1.1L16 10.3l.6-1.3zm-2 3-1.3 2 .8-2.3h1.1L14 13.3l.6-1.3z"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 30 20" aria-hidden="true"><path fill="#de2910" d="M0 0h30v20H0z"/><path fill="#ffde00" d="M6 2 4.4 6.8 8.6 3.8H3.4l4.2 3L6 2zm6 1-1.3 2 .8-2.3h1.1L12 4.3l.6-1.3zm3 2-1.3 2 .8-2.3h1.1L15 6.3l.6-1.3zm1 4-1.3 2 .8-2.3h1.1L16 10.3l.6-1.3zm-2 3-1.3 2 .8-2.3h1.1L14 13.3l.6-1.3z"/></svg>
             中文
           </a>
           <a class="lang-option" href="/es/" data-lang="es">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 750 500"><rect width="750" height="500" fill="#c60b1e"/><rect width="750" height="250" y="125" fill="#ffc400"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 750 500" aria-hidden="true"><rect width="750" height="500" fill="#c60b1e"/><rect width="750" height="250" y="125" fill="#ffc400"/></svg>
             Español
           </a>
           <a class="lang-option" href="/ja/" data-lang="ja">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 900 600"><rect width="900" height="600" fill="#fff"/><circle cx="450" cy="300" r="180" fill="#bc002d"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 900 600" aria-hidden="true"><rect width="900" height="600" fill="#fff"/><circle cx="450" cy="300" r="180" fill="#bc002d"/></svg>
             日本語
           </a>
           <a class="lang-option" href="/fr/" data-lang="fr">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 3 2"><rect width="1" height="2" fill="#002395"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#ed2939"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#ed2939"/></svg>
             Français
           </a>
           <a class="lang-option" href="/ru/" data-lang="ru">
-            <svg class="lang-flag" width="16" height="12" viewBox="0 0 9 6"><rect width="9" height="6" fill="#fff"/><rect width="9" height="4" y="2" fill="#0039a6"/><rect width="9" height="2" y="4" fill="#d52b1e"/></svg>
+            <svg class="lang-flag" width="16" height="12" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#fff"/><rect width="9" height="4" y="2" fill="#0039a6"/><rect width="9" height="2" y="4" fill="#d52b1e"/></svg>
             Русский
           </a>
         </div>
       </div>
-      <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
-        <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle colour theme">
+        <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span>
+      </button>
+      <a href="https://cloud.docmd.io/#early-access" class="nav-cloud-btn" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Join Cloud Access</a>
+      <button class="nav-dropdown-toggle" type="button" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </div>
-</nav>
-<main>
-<header class="hero" role="banner">
-  <div class="hero-ambient-glow"></div>
-  <div class="hero-bg-grid">
-    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="hero-grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M 40 0 L 0 0 0 40" fill="none" class="grid-line" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#hero-grid-pattern)" />
-      <path d="M 120 80 H 360" class="moving-dot dot-1" />
-      <path d="M 640 160 H 960" class="moving-dot dot-2" />
-      <path d="M 280 240 H 520" class="moving-dot dot-3" />
-      <path d="M 800 320 H 1160" class="moving-dot dot-4" />
-      <path d="M 40 400 H 320" class="moving-dot dot-5" />
-      <path d="M 1040 120 H 1360" class="moving-dot dot-6" />
-      <path d="M 240 40 V 280" class="moving-dot dot-7" />
-      <path d="M 560 120 V 400" class="moving-dot dot-8" />
-      <path d="M 880 80 V 320" class="moving-dot dot-9" />
-      <path d="M 400 200 V 480" class="moving-dot dot-10" />
-      <path d="M 1200 160 V 440" class="moving-dot dot-11" />
-      <path d="M 1440 80 V 360" class="moving-dot dot-12" />
-    </svg>
-  </div>
-  <div class="container">
-    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
-      <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="hero-announcement-pill">
-        <span class="announcement-tag">NEW</span>
-        <span class="announcement-text" data-i18n-html="hero.announcement">docmd Cloud is coming — <strong>Join Early Access Waitlist →</strong></span>
-      </a>
-      <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" class="hero-badge">
-        <span class="badge-dot"></span>
-        <span class="badge-version" id="npm-version"><span class="badge-pkg-name">docmd</span><span class="badge-ver-num">v0.10.1</span></span>
-        <span class="badge-divider" aria-hidden="true"></span>
-        <span class="badge-downloads" id="npm-downloads">
-          <span class="badge-dl-text">365k+</span>
-          <span class="badge-dl-label">installs</span>
-        </span>
-        <span class="badge-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <h1 data-i18n="hero.title">Documentation for humans<br>and <span class="gradient-text">machines.</span></h1>
-    <p class="hero-sub" data-i18n="hero.sub">The open source documentation compiler. One Markdown source, one command – generates website, search, AI context, agent protocols, and knowledge formats together.</p>
-    <div class="hero-actions">
-      <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="btn-primary btn-hero-waitlist">
-        <span class="pulse-dot-sm"></span>
-        <span data-i18n="hero.waitlistBtn">Join Cloud Waitlist →</span>
-      </a>
-      <a href="https://docs.docmd.io/getting-started/installation/" class="btn-secondary" data-i18n="hero.cta">Get Started</a>
-      <button class="btn-code" onclick="copyCmd(this)" data-cmd="npx @docmd/core dev">
-        <span class="dollar">$</span>
-        npx @docmd/core dev
-      </button>
-    </div>
-    <div class="metrics-strip">
-      <div class="metric-item">
-        <div class="metric-val">&lt; 300ms</div>
-        <div class="metric-lbl" data-i18n="hero.metric.speed">Build Speed</div>
-      </div>
-      <div class="metric-item">
-        <div class="metric-val">0 MB</div>
-        <div class="metric-lbl" data-i18n="hero.metric.runtime">Framework Runtime</div>
-      </div>
-      <div class="metric-item">
-        <div class="metric-val">100/100</div>
-        <div class="metric-lbl" data-i18n="hero.metric.perf">Lighthouse Score</div>
-      </div>
-      <div class="metric-item">
-        <div class="metric-val">100%</div>
-        <div class="metric-lbl" data-i18n="hero.metric.oss">Open Source (MIT)</div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="terminal-window">
-        <div class="terminal-header">
-          <div class="terminal-dots">
-            <span class="terminal-dot red"></span>
-            <span class="terminal-dot yellow"></span>
-            <span class="terminal-dot green"></span>
-          </div>
-          <span class="terminal-title">docmd-compiler – zsh</span>
-          <span class="terminal-badge">240ms</span>
-        </div>
-        <div class="terminal-body">
-          <pre><span class="cmd-line"><span class="cmd">$</span> <span class="cmd-highlight">npx @docmd/core dev</span></span>
 
-<span class="comment"># Initialising docmd compiler in /docs...</span>
-<span class="success">✓</span> Discovered 16 Markdown source files
-<span class="success">✓</span> Generated static HTML + client-side vector search index
-<span class="success">✓</span> Exported llms.txt, llms-full.txt &amp; OKF graph bundles
-<span class="success">✓</span> Built production documentation in 240ms – Lighthouse 100/100
-→ Dev server running at <span style="color:var(--accent);">http://localhost:3000</span> <span class="term-cursor"></span></pre>
-        </div>
-      </div>
-    </div>
+  <div class="nav-dropdown-menu">
+    <a href="https://docs.docmd.io/search/" class="nav-link" data-i18n="nav.search">docmd Search</a>
+    <a href="https://docs.docmd.io/assistant/" class="nav-link" data-i18n="nav.assistant">docmd Assistant</a>
+    <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
+    <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
+    <a href="https://cloud.docmd.io" class="nav-link" data-i18n="nav.cloud" target="_blank" rel="noopener">docmd Cloud</a>
+    <span class="nav-divider"></span>
+    <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
+    <a href="/#compare" class="nav-link" data-i18n="nav.compare">Compare</a>
+    <a href="https://docs.docmd.io/supporting-libraries/" class="nav-link" data-i18n="nav.libraries">Libraries</a>
+    <a href="https://cloud.docmd.io/#early-access" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Join Cloud Access</a>
   </div>
 </header>
-<section class="bento-section" aria-label="Features">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag" data-i18n="bento.tag">Why docmd</div>
-      <h2 class="section-title" data-i18n="bento.title">Everything works out of the box.</h2>
-      <p class="section-sub" data-i18n="bento.sub">Search, SEO, themes, and AI tooling built in. Add only what you need.</p>
-    </div>
-    <div class="bento-grid">
-      <div class="bento-card col-span-2">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-            <h3 data-i18n="bento.card1.title">Write Markdown, Get a Website</h3>
-          </div>
-          <p data-i18n="bento.card1.desc">Point docmd at any folder of Markdown files. It builds a complete documentation site instantly – with navigation, hot-reloading, and zero configuration needed.</p>
-        </div>
-        <div class="bento-code-box">
-          <span style="color:var(--accent);">$</span> docmd build --offline<br>
-          ✓ Generated 12 pages in 340ms (Lighthouse 100)
-        </div>
-      </div>
-      <div class="bento-card">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2"/></svg>
-            </div>
-            <h3 data-i18n="bento.card2.title">Native AI Agent Support</h3>
-          </div>
-          <p data-i18n="bento.card2.desc">Expose your docs to AI coding assistants like Claude, Cursor, and Windsurf through a built-in MCP server and auto-generated context files.</p>
-        </div>
-        <div class="bento-code-box">docmd mcp – Ready for Claude &amp; Cursor</div>
-      </div>
-      <div class="bento-card">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </div>
-            <h3 data-i18n="bento.card3.title">Built-in Search, Zero Cloud Costs</h3>
-          </div>
-          <p data-i18n="bento.card3.desc">Semantic and keyword search compiled at build time into local index files. Runs entirely in the browser – no cloud APIs, no hosting costs.</p>
-        </div>
-        <div class="bento-code-box">Press <kbd style="background:var(--border); padding:2px 6px; border-radius:4px;">⌘K</kbd> to search docs</div>
-      </div>
-      <div class="bento-card col-span-2">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-            </div>
-            <h3 data-i18n="bento.card.mdx.title">Native MDX &amp; Interactive JSX</h3>
-          </div>
-          <p data-i18n="bento.card.mdx.desc">Author documentation with JSX components (&lt;Callout&gt;, &lt;Card&gt;, &lt;Tabs&gt;) and dynamic expressions alongside Markdown. Powered by lite-mdx, compiled to static HTML at build time with zero client overhead.</p>
-        </div>
-        <div class="bento-code-box">&lt;Callout type="tip"&gt;Interactive JSX &amp; expressions&lt;/Callout&gt;</div>
-      </div>
-      <div class="bento-card col-span-2">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.5 1-2 2-2s2 .5 2 2v2c0 1.5 1 2 2 2s-1 .5-1 2v2c0 1.5-1 2-2 2s-2-.5-2-2"/><path d="M20 7c0-1.5-1-2-2-2s-2 .5-2 2v2c0 1.5-1 2-2 2s1 .5 1 2v2c0 1.5 1 2 2 2s2-.5 2-2"/></svg>
-            </div>
-            <h3 data-i18n="bento.card5.title">Variables &amp; Runtime Personalisation</h3>
-          </div>
-          <p data-i18n="bento.card5.desc">Interpolate environment keys, git commits, build versions, and reactive client variables like API keys and user tokens with zero runtime overhead.</p>
-        </div>
-        <div class="bento-code-box"><span style="color:var(--accent);">Welcome</span> {{ user.name | "Developer" }} – v{{ docmd.version }}</div>
-      </div>
-      <div class="bento-card">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <h3 data-i18n="bento.card4.title">Rich Content from Plain Markdown</h3>
-          </div>
-          <p data-i18n="bento.card4.desc">Prefer standard syntax? Write callouts, tabbed code blocks, warning boxes, cards, and diagrams without any HTML or setup.</p>
-        </div>
-        <div class="bento-code-box">::: callout info<br>Native Markdown callouts &amp; tabs!<br>:::</div>
-      </div>
-      <div class="bento-card">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            </div>
-            <h3 data-i18n="bento.card6.title">Interactive Code Sandboxes</h3>
-          </div>
-          <p data-i18n="bento.card6.desc">Embed runnable JavaScript sandboxes and live HTML component previews directly in Markdown with instant console output.</p>
-        </div>
-        <div class="bento-code-box">::: playground live<br>&lt;button class="btn"&gt;Run&lt;/button&gt;<br>:::</div>
-      </div>
-      <div class="bento-card col-span-2">
-        <div>
-          <div class="bento-header">
-            <div class="bento-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 6 4 6h-8z"/></svg>
-            </div>
-            <h3 data-i18n="bento.card.iconify.title">100k+ On-Demand Dynamic Icons</h3>
-          </div>
-          <p data-i18n="bento.card.iconify.desc">Embed icons from Material, Carbon, Lucide, FontAwesome and 100+ open icon sets with @docmd/plugin-iconify. SVGs inlined on demand during build with zero client bundle bloat.</p>
-        </div>
-        <div class="bento-code-box">icon="iconify:mdi:rocket-launch" &amp; icon="iconify:carbon:security"</div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="plugins-section" aria-label="Plugin ecosystem">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag" data-i18n="plugins.tag">Modular Ecosystem</div>
-      <h2 class="section-title" data-i18n="plugins.title">Modular plugin ecosystem</h2>
-      <p class="section-sub" data-i18n="plugins.sub">Each plugin works out of the box with zero configuration. Enable only what you need.</p>
-    </div>
-    <div class="plugins-grid">
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-search</span>
-        <h4 data-i18n="plugins.item.search.title">Offline Vector Search</h4>
-        <p data-i18n="plugins.item.search.desc">Semantic and keyword search that runs entirely in the browser.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-mdx</span>
-        <h4 data-i18n="plugins.item.mdx.title">Native MDX &amp; JSX</h4>
-        <p data-i18n="plugins.item.mdx.desc">Interactive JSX components and dynamic expressions with zero client runtime.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-ai</span>
-        <h4 data-i18n="plugins.item.ai.title">AI Assistant</h4>
-        <p data-i18n="plugins.item.ai.desc">AI assistant that answers questions using your documentation as context.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-openapi</span>
-        <h4 data-i18n="plugins.item.openapi.title">OpenAPI &amp; Swagger Docs</h4>
-        <p data-i18n="plugins.item.openapi.desc">Generate interactive API reference pages from OpenAPI spec files.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-playground</span>
-        <h4 data-i18n="plugins.item.playground.title">Interactive Playground</h4>
-        <p data-i18n="plugins.item.playground.desc">Runnable JavaScript sandboxes and live HTML component previews.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-mermaid</span>
-        <h4 data-i18n="plugins.item.mermaid.title">Mermaid Diagrams</h4>
-        <p data-i18n="plugins.item.mermaid.desc">Flowcharts, sequence diagrams, and architecture maps from Markdown.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-git</span>
-        <h4 data-i18n="plugins.item.git.title">Git History &amp; Edits</h4>
-        <p data-i18n="plugins.item.git.desc">Page edit links, contributor metadata, and last-modified timestamps.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-seo</span>
-        <h4 data-i18n="plugins.item.seo.title">SEO &amp; Schema JSON-LD</h4>
-        <p data-i18n="plugins.item.seo.desc">Sitemaps, meta tags, and structured data for search engine visibility.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-sitemap</span>
-        <h4 data-i18n="plugins.item.sitemap.title">Dynamic Sitemap</h4>
-        <p data-i18n="plugins.item.sitemap.desc">Automated XML sitemaps keeping search crawlers synchronized.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-analytics</span>
-        <h4 data-i18n="plugins.item.analytics.title">Privacy Telemetry</h4>
-        <p data-i18n="plugins.item.analytics.desc">Privacy-first documentation metrics with Google Analytics 4 integration.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-llms</span>
-        <h4 data-i18n="plugins.item.llms.title">AI Context Generator</h4>
-        <p data-i18n-html="plugins.item.llms.desc">Auto-generate llms.txt, llms-full.txt, and SKILL.md for AI tools.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-okf</span>
-        <h4 data-i18n="plugins.item.okf.title">Open Knowledge Format</h4>
-        <p data-i18n="plugins.item.okf.desc">Deterministic knowledge bundles structured for LLM ingestion.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-iconify</span>
-        <h4 data-i18n="plugins.item.iconify.title">Iconify Dynamic Icons</h4>
-        <p data-i18n="plugins.item.iconify.desc">100,000+ icons from 100+ open-source sets inlined on demand as SVGs.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-math</span>
-        <h4 data-i18n="plugins.item.math.title">KaTeX Maths</h4>
-        <p data-i18n="plugins.item.math.desc">Render LaTeX mathematical expressions with lightweight KaTeX.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-pwa</span>
-        <h4 data-i18n="plugins.item.pwa.title">PWA &amp; Offline Cache</h4>
-        <p data-i18n="plugins.item.pwa.desc">Service worker and web app manifest for instant offline navigation.</p>
-      </div>
-      <div class="plugin-card">
-        <span class="plugin-badge">@docmd/plugin-threads</span>
-        <h4 data-i18n="plugins.item.threads.title">Collaborative Threads</h4>
-        <p data-i18n="plugins.item.threads.desc">In-page annotations, inline discussions, and reader feedback.</p>
-      </div>
-    </div>
-    <div class="plugins-explore-wrap">
-      <a href="/plugins/" class="plugins-explore-btn">
-        <span data-i18n="plugins.explore.cta">Explore Plugin Marketplace</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:6px;vertical-align:-2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-<section class="agent-stack-section" aria-label="AI & Agent Knowledge Stack">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag" data-i18n="ai.tag">AI &amp; Open Ecosystem</div>
-      <h2 class="section-title" data-i18n="ai.title">Built for autonomous AI coding agents.</h2>
-      <p class="section-sub" data-i18n="ai.sub">Expose your documentation to Claude, Cursor, Windsurf, and custom LLMs through open machine-readable standards.</p>
-    </div>
-    <div class="agent-stack-grid">
-      <div class="agent-card">
-        <div>
-          <span class="agent-card-tag" data-i18n="ai.card1.tag">Model Context Protocol</span>
-          <h3 data-i18n="ai.card1.title">Native MCP Server</h3>
-          <p data-i18n="ai.card1.desc">Allows Claude Desktop, Cursor, and Windsurf to search, inspect, and read your docs directly over stdio or SSE.</p>
-        </div>
-        <div class="agent-code-box">$ npx @docmd/plugin-mcp</div>
-      </div>
-      <div class="agent-card">
-        <div>
-          <span class="agent-card-tag" data-i18n="ai.card2.tag">Standard Feeds</span>
-          <h3 data-i18n="ai.card2.title">llms.txt &amp; llms-full.txt</h3>
-          <p data-i18n="ai.card2.desc">Generates standard LLM feeds so any language model can ingest your full documentation in one request without web scraping.</p>
-        </div>
-        <div class="agent-code-box">Exported /site/llms.txt</div>
-      </div>
-      <div class="agent-card">
-        <div>
-          <span class="agent-card-tag" data-i18n="ai.card3.tag">Agent Actions</span>
-          <h3 data-i18n="ai.card3.title">Agent Skills (SKILL.md)</h3>
-          <p data-i18n="ai.card3.desc">Packages actionable CLI workflows, architecture rules, and code patterns into discoverable skill files for coding agents.</p>
-        </div>
-        <div class="agent-code-box">$ npx docmd-skills</div>
-      </div>
-      <div class="agent-card">
-        <div>
-          <span class="agent-card-tag" data-i18n="ai.card4.tag">Knowledge Graph</span>
-          <h3 data-i18n="ai.card4.title">Open Knowledge (okf.yaml)</h3>
-          <p data-i18n="ai.card4.desc">Compiles docs into machine-readable ontology tags, concept graphs, and semantic bundles for multi-agent workflows.</p>
-        </div>
-        <div class="agent-code-box">Exported okf.yaml bundle</div>
-      </div>
-    </div>
-    <div class="agent-prompts-bar">
-      <span class="agent-prompts-label" data-i18n="ai.prompts.label">Write documentation with your favourite AI assistant:</span>
-      <div class="agent-prompts-links">
-        <a href="https://claude.ai/new?q=Read%20https%3A%2F%2Fdocs.docmd.io%2Fllms.txt%20then%20help%20me%20write%20documentation%20using%20docmd." target="_blank" rel="noopener" class="agent-prompt-btn">Claude</a>
-        <a href="https://chatgpt.com/?q=Read%20https%3A%2F%2Fdocs.docmd.io%2Fllms.txt%20then%20help%20me%20write%20documentation%20using%20docmd." target="_blank" rel="noopener" class="agent-prompt-btn">ChatGPT</a>
-        <a href="https://gemini.google.com/app?q=Read%20https%3A%2F%2Fdocs.docmd.io%2Fllms.txt%20then%20help%20me%20write%20documentation%20using%20docmd." target="_blank" rel="noopener" class="agent-prompt-btn">Gemini</a>
-        <a href="https://chat.deepseek.com/?q=Read%20https%3A%2F%2Fdocs.docmd.io%2Fllms.txt%20then%20help%20me%20write%20documentation%20using%20docmd." target="_blank" rel="noopener" class="agent-prompt-btn">DeepSeek</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="cloud-relay-section" aria-label="docmd Cloud Platform">
-  <div class="container">
-    <div class="cloud-relay-container">
-      <div class="relay-halo-glow" aria-hidden="true"></div>
-      <div class="cloud-relay-card">
-        <div class="relay-card-left">
-        <div class="relay-live-tracker" aria-label="Live Relay Telemetry">
-          <span class="tracker-status-dot"></span>
-          <span class="tracker-title">docmd Cloud</span>
-          <span class="tracker-sep">·</span>
-          <span class="tracker-stat"><span id="tracker-rps" class="tracker-num">492</span> <span data-i18n="relay.stat.qpm_unit">queries/min</span></span>
-          <span class="tracker-sep">·</span>
-          <span class="tracker-stat"><span id="tracker-lat" class="tracker-num">3.4ms</span></span>
-          <span class="tracker-badge"><span id="tracker-uptime">99.9%</span> <span data-i18n="relay.stat.uptime_unit">uptime</span></span>
-        </div>
-        <h2 class="relay-title" data-i18n-html="relay.title">Supercharge your documentation with <span class="gradient-text">docmd Cloud</span></h2>
-        <p class="relay-desc" data-i18n="relay.desc">Join the early access program for cloud documentation hosting, Git push deployments, live preview environments, and instant AI assistant relay proxying.</p>
-        <ul class="relay-points">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span data-i18n-html="relay.point1">AI Assistant Proxy – BYOK routing for 100+ LLMs without exposing API keys.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span data-i18n-html="relay.point2">Documentation Analytics – Discover top queries, volume trends, and content gaps.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-            <span data-i18n-html="relay.point3">Cloud Hosting &amp; Previews – Connect in seconds via GitHub for automatic preview environments and documentation hosting.</span>
-          </li>
-        </ul>
-        <div class="relay-actions">
-          <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="btn-primary" data-i18n="relay.cta">Join Cloud Platform Waitlist →</a>
-          <a href="https://cloud.docmd.io" target="_blank" rel="noopener" class="btn-secondary" data-i18n="relay.signin">Sign in to Cloud Dashboard</a>
-        </div>
-        <div class="relay-early-access-note">
-          <span class="ea-pill" data-i18n="relay.ea_pill">Early Access Active</span>
-          <span data-i18n-html="relay.ea_note">Docmd Cloud is expanding from AI Relay to full documentation hosting, Git push deployments, and branch preview environments. <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener">Claim your spot on the Early Access Waitlist →</a></span>
-        </div>
-      </div>
-      <div class="relay-card-right">
-        <div class="relay-console-frame">
-          <div class="relay-console-header">
-            <div class="relay-console-tabs">
-              <span class="relay-tab active" data-i18n="relay.tab.usage">Relay Request Usage</span>
-              <span class="relay-tab" data-i18n="relay.tab.queries">Live Queries</span>
-            </div>
-            <div class="relay-console-status">
-              <span class="tracker-status-dot"></span>
-              <span data-i18n="relay.stat.connected">CONNECTED</span>
-            </div>
-          </div>
-          <div class="relay-stream-body">
-            <div class="relay-analytics-bar">
-              <div class="analytics-stat">
-                <span class="analytics-val">48</span>
-                <span class="analytics-lbl" data-i18n="relay.stat.qpm">Queries / min</span>
-              </div>
-              <div class="analytics-stat">
-                <span class="analytics-val">18.4k</span>
-                <span class="analytics-lbl" data-i18n="relay.stat.total">30d Total</span>
-              </div>
-              <div class="analytics-stat">
-                <span class="analytics-val" style="color:var(--accent);">3.4ms</span>
-                <span class="analytics-lbl" data-i18n="relay.stat.latency">Avg latency</span>
-              </div>
-              <div class="analytics-stat">
-                <span class="analytics-val" style="color:#10b981;">99.9%</span>
-                <span class="analytics-lbl" data-i18n="relay.stat.uptime">Uptime</span>
-              </div>
-            </div>
-            <div class="relay-graph-card">
-              <div class="relay-graph-header">
-                <span class="relay-graph-title" data-i18n="relay.stat.graph_title">Relay Request Usage</span>
-                <div class="relay-time-filters">
-                  <span class="relay-filter">24h</span>
-                  <span class="relay-filter">7d</span>
-                  <span class="relay-filter active">30d</span>
-                </div>
-              </div>
-              <div class="relay-graph-svg-wrap">
-                <svg viewBox="0 0 440 70" preserveAspectRatio="none">
-                  <line x1="0" y1="20" x2="440" y2="20" stroke="currentColor" stroke-opacity="0.07" stroke-dasharray="3 3"/>
-                  <line x1="0" y1="45" x2="440" y2="45" stroke="currentColor" stroke-opacity="0.07" stroke-dasharray="3 3"/>
-                  <rect class="relay-bar" x="8" y="44" width="16" height="24" rx="2"/>
-                  <rect class="relay-bar" x="34" y="38" width="16" height="30" rx="2"/>
-                  <rect class="relay-bar" x="60" y="42" width="16" height="26" rx="2"/>
-                  <rect class="relay-bar" x="86" y="32" width="16" height="36" rx="2"/>
-                  <rect class="relay-bar" x="112" y="36" width="16" height="32" rx="2"/>
-                  <rect class="relay-bar" x="138" y="28" width="16" height="40" rx="2"/>
-                  <rect class="relay-bar" x="164" y="24" width="16" height="44" rx="2"/>
-                  <rect class="relay-bar" x="190" y="30" width="16" height="38" rx="2"/>
-                  <rect class="relay-bar" x="216" y="22" width="16" height="46" rx="2"/>
-                  <rect class="relay-bar" x="242" y="18" width="16" height="50" rx="2"/>
-                  <rect class="relay-bar" x="268" y="25" width="16" height="43" rx="2"/>
-                  <rect class="relay-bar" x="294" y="15" width="16" height="53" rx="2"/>
-                  <rect class="relay-bar" x="320" y="12" width="16" height="56" rx="2"/>
-                  <rect class="relay-bar" x="346" y="18" width="16" height="50" rx="2"/>
-                  <rect class="relay-bar" x="372" y="8" width="16" height="60" rx="2"/>
-                  <rect class="relay-bar peak" x="398" y="4" width="16" height="64" rx="2"/>
-                </svg>
-              </div>
-              <div class="relay-graph-labels">
-                <span data-i18n="relay.graph.label1">30 days ago</span>
-                <span data-i18n="relay.graph.label2">15 days ago</span>
-                <span style="color:var(--accent); font-weight:600;" data-i18n="relay.graph.peak">Peak: 1,842 req/day</span>
-              </div>
-            </div>
-            <div class="relay-queries-list">
-              <div class="relay-query-row">
-                <span class="query-tag user" data-i18n="relay.query.tag.search">Search</span>
-                <span class="query-text" data-i18n="relay.query.text1">"How do I deploy offline with file:// protocol?"</span>
-                <span class="query-count" data-i18n="relay.query.count1">142 asks</span>
-              </div>
-              <div class="relay-query-row">
-                <span class="query-tag agent" data-i18n="relay.query.tag.cursor">Cursor</span>
-                <span class="query-text" data-i18n="relay.query.text2">"Where is the config schema for custom callouts?"</span>
-                <span class="query-count" data-i18n="relay.query.count2">98 asks</span>
-              </div>
-              <div class="relay-query-row">
-                <span class="query-tag missing" data-i18n="relay.query.tag.missing">Missing Doc</span>
-                <span class="query-text" data-i18n="relay.query.text3">"How to migrate from MkDocs Material"</span>
-                <span class="query-badge-alert" data-i18n="relay.query.badge.needs">Needs page</span>
-              </div>
-            </div>
-          </div>
-          <div class="relay-stream-summary">
-            <span data-i18n-html="relay.stream.proxy">AI Proxy: Active (BYOK)</span>
-            <span data-i18n-html="relay.stream.status">Status: Operational</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-<script>
-(() => {
-  const rpsEl = document.getElementById('tracker-rps');
-  const latEl = document.getElementById('tracker-lat');
-  const uptimeEl = document.getElementById('tracker-uptime');
-  if (!rpsEl) return;
 
-  let currentRpm = 450 + Math.floor(Math.random() * 101);
-  rpsEl.textContent = currentRpm;
+<main class="home-main">
 
-  function tickTelemetry() {
-    // Continuous organic variation (-14 to +14) with soft boundary clamping
-    const drift = Math.floor((Math.random() - 0.48) * 28);
-    currentRpm += drift;
+  <!-- 1. HERO: Sharp Proposition + Top-Anchored 3x3 Compiler Tree (Zero Jitter) -->
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div class="home-hero-copy">
+        <h1 class="home-title" data-i18n-html="hero.title">One source.<br><span class="title-accent">Every knowledge surface.</span></h1>
 
-    if (currentRpm < 450 || currentRpm > 550) {
-      currentRpm = 450 + Math.floor(Math.random() * 101);
-    }
-    rpsEl.textContent = currentRpm;
+        <p class="home-sub" data-i18n="hero.sub">Documentation for humans and machines. Point docmd at Markdown files to compile static docs, offline vector search, AI feeds, and a local MCP server in milliseconds.</p>
 
-    if (latEl) {
-      const lat = (2.9 + Math.random() * 1.2).toFixed(1);
-      latEl.textContent = lat + 'ms';
-    }
-    if (uptimeEl) {
-      uptimeEl.textContent = '99.9%';
-    }
+        <div class="hero-cta-row">
+          <a href="https://docs.docmd.io/getting-started/quick-start" class="btn-primary btn-primary--accent" data-i18n="hero.cta">Get Started</a>
+          <button type="button" class="cmd-pill" onclick="copyCmd(this)" data-cmd="npx @docmd/core dev" aria-label="Copy npx @docmd/core dev">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <span class="cmd-text" translate="no">npx @docmd/core dev</span>
+            <span class="copy-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </span>
+          </button>
+        </div>
 
-    // Dynamic arrival interval (1800ms - 2800ms) matching live socket traffic
-    const nextInterval = 1800 + Math.floor(Math.random() * 1000);
-    setTimeout(tickTelemetry, nextInterval);
-  }
+        <div class="hero-meta-row">
+          <span data-i18n="hero.metaMit">MIT open source</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span data-i18n="hero.metaZeroJs">0 KB framework JS</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <a href="https://live.docmd.io" target="_blank" rel="noopener" class="hero-meta-link" data-i18n="hero.tryLive">Try live editor ↗</a>
+        </div>
+      </div>
 
-  setTimeout(tickTelemetry, 2200);
-})();
-</script>
-<section class="philosophy-section" aria-label="Open Source Philosophy and Contributors">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-tag" data-i18n="oss.tag">OPEN SOURCE SOVEREIGNTY</div>
-      <h2 class="section-title" data-i18n="oss.title">Built in the open. Owned by developers.</h2>
-      <p class="section-sub" data-i18n="oss.sub">Documentation belongs in Git, not behind proprietary SaaS walled gardens.</p>
+      <!-- Top-Anchored 3x3 Architectural Tree (9 Surfaces, Zero Crossing Lines, Fixed Caption Height) -->
+      <div class="hero-tree-col" aria-label="Markdown compiles downward into nine knowledge surfaces">
+        <div class="hero-tree hero-tree--3x3" id="hero-tree">
+          <svg class="hero-tree-svg" viewBox="0 0 540 430" fill="none" aria-hidden="true">
+            <!-- Trunk & three clean vertical columns -->
+            <path class="tree-track" d="M 270 50 L 270 84" />
+            <path class="tree-track" d="M 270 84 C 270 106, 90 90, 90 120" />
+            <path class="tree-track" d="M 270 84 L 270 120" />
+            <path class="tree-track" d="M 270 84 C 270 106, 450 90, 450 120" />
+
+            <!-- Row 1 -> Row 2 -->
+            <path class="tree-track" d="M 90 184 L 90 232" />
+            <path class="tree-track" d="M 270 184 L 270 232" />
+            <path class="tree-track" d="M 450 184 L 450 232" />
+
+            <!-- Row 2 -> Row 3 -->
+            <path class="tree-track" d="M 90 296 L 90 344" />
+            <path class="tree-track" d="M 270 296 L 270 344" />
+            <path class="tree-track" d="M 450 296 L 450 344" />
+
+            <!-- Smooth downward light streams -->
+            <path id="beam-html" class="tree-beam tree-beam--sky is-lit" pathLength="100" d="M 270 50 L 270 84 C 270 106, 90 90, 90 120" />
+            <path id="beam-search" class="tree-beam tree-beam--violet" pathLength="100" d="M 270 50 L 270 120" />
+            <path id="beam-assistant" class="tree-beam tree-beam--indigo" pathLength="100" d="M 270 50 L 270 84 C 270 106, 450 90, 450 120" />
+
+            <path id="beam-llms" class="tree-beam tree-beam--emerald tree-beam--d2" pathLength="100" d="M 270 50 L 270 84 C 270 106, 90 90, 90 120 M 90 184 L 90 232" />
+            <path id="beam-mcp" class="tree-beam tree-beam--amber tree-beam--d3" pathLength="100" d="M 270 50 L 270 120 M 270 184 L 270 232" />
+            <path id="beam-okf" class="tree-beam tree-beam--teal tree-beam--d4" pathLength="100" d="M 270 50 L 270 84 C 270 106, 450 90, 450 120 M 450 184 L 450 232" />
+
+            <path id="beam-openapi" class="tree-beam tree-beam--sky tree-beam--d2" pathLength="100" d="M 90 184 L 90 232 M 90 296 L 90 344" />
+            <path id="beam-pwa" class="tree-beam tree-beam--teal tree-beam--d3" pathLength="100" d="M 270 184 L 270 232 M 270 296 L 270 344" />
+            <path id="beam-seo" class="tree-beam tree-beam--emerald tree-beam--d4" pathLength="100" d="M 450 184 L 450 232 M 450 296 L 450 344" />
+          </svg>
+
+          <div class="tree-root">
+            <span class="tree-root-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span class="tree-root-text">
+              <span class="tree-label" translate="no">Markdown</span>
+              <span class="tree-caption" data-i18n="tree.source">Single source</span>
+            </span>
+          </div>
+
+          <!-- Row 1 -->
+          <button type="button" class="tree-node tree-node--sky is-active" style="--nx: 16.7%; --ny: 36%;" data-beam="beam-html">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" translate="no">HTML / SPA</span></span>
+            <span class="tree-caption" data-i18n="tree.html">Static docs</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.html">Static HTML and instant SPA navigation with 0 KB of React or Vue runtime.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--violet" style="--nx: 50%; --ny: 36%;" data-beam="beam-search">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" data-i18n="tree.searchLabel">Search</span></span>
+            <span class="tree-caption" data-i18n="tree.search">Offline vectors</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.search">Offline hybrid vector and keyword search running locally in a 3.2 KB client.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--indigo" style="--nx: 83.3%; --ny: 36%;" data-beam="beam-assistant">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" data-i18n="tree.aiLabel">AI Assistant</span></span>
+            <span class="tree-caption" data-i18n="tree.ai">Grounded RAG</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.assistant">Grounded AI assistant loading a 4.0 KB shell with BYOK relay or local Ollama.</span>
+          </button>
+
+          <!-- Row 2 -->
+          <button type="button" class="tree-node tree-node--emerald" style="--nx: 16.7%; --ny: 62%;" data-beam="beam-llms">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" data-i18n="tree.feedsLabel">AI Feeds</span></span>
+            <span class="tree-caption" translate="no">llms.txt</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.llms">Auto-generated llms.txt and llms-full.txt feeds cleaned for LLM context windows.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--amber" style="--nx: 50%; --ny: 62%;" data-beam="beam-mcp">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" translate="no">MCP Server</span></span>
+            <span class="tree-caption" data-i18n="tree.mcp">IDE &amp; agents</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.mcp">Built-in JSON-RPC MCP server answering IDE queries from cache in under 2 ms.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--teal" style="--nx: 83.3%; --ny: 62%;" data-beam="beam-okf">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" translate="no">OKF Graph</span></span>
+            <span class="tree-caption" data-i18n="tree.okf">Structured YAML</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.okf">Deterministic Open Knowledge Format YAML graph linking concepts and anchors.</span>
+          </button>
+
+          <!-- Row 3 -->
+          <button type="button" class="tree-node tree-node--sky" style="--nx: 16.7%; --ny: 88%;" data-beam="beam-openapi">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" translate="no">OpenAPI</span></span>
+            <span class="tree-caption" data-i18n="tree.openapi">REST explorer</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.openapi">Interactive OpenAPI and Swagger endpoint documentation rendered directly from YAML or JSON.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--teal" style="--nx: 50%; --ny: 88%;" data-beam="beam-pwa">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" translate="no">PWA &amp; Offline</span></span>
+            <span class="tree-caption" data-i18n="tree.pwa">Installable app</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.pwa">Service worker, web manifest, and file:// offline builds that work without a network.</span>
+          </button>
+
+          <button type="button" class="tree-node tree-node--emerald" style="--nx: 83.3%; --ny: 88%;" data-beam="beam-seo">
+            <span class="tree-node-top"><span class="tree-dot" aria-hidden="true"></span><span class="tree-label" data-i18n="tree.seoLabel">SEO &amp; Skills</span></span>
+            <span class="tree-caption" translate="no">JSON-LD · SKILL.md</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.seo">Automatic Open Graph tags, JSON-LD structured data, sitemaps, and SKILL.md agent rules.</span>
+          </button>
+        </div>
+
+        <p class="hero-tree-caption" id="hero-tree-whisper" data-i18n="hero.whisper.html">Static HTML and instant SPA navigation with 0 KB of React or Vue runtime.</p>
+      </div>
     </div>
-    <div class="philosophy-manifesto">
-      <div class="manifesto-badge">
-        <span class="manifesto-badge-dot"></span>
-        <span data-i18n="oss.manifesto.badge">OPEN SOURCE COMMITMENT</span>
-      </div>
-      <blockquote class="manifesto-quote" data-i18n="oss.manifesto.quote">“Your documentation is the intellectual heart of your project. It belongs in plain Markdown files in your Git repository - portable, version-controlled and auditable. The docmd compiler and official core plugins are MIT licensed and will remain free to use, with no paywalled compiler features.”</blockquote>
-      <div class="manifesto-signoff" data-i18n="oss.manifesto.signoff">The docmd Open Source Manifesto</div>
-    </div>
-    <div class="tenets-grid">
-      <div class="tenet-card">
-        <div class="tenet-num" data-i18n="oss.tenet1.num">01 / SOVEREIGNTY</div>
-        <h4 data-i18n="oss.tenet1.title">Data Sovereignty</h4>
-        <p data-i18n="oss.tenet1.desc">Your documentation is plain Markdown in your Git repo. No proprietary databases or schemas. If you ever switch, you take all your content with you cleanly.</p>
-      </div>
-      <div class="tenet-card">
-        <div class="tenet-num" data-i18n="oss.tenet2.num">02 / INDEPENDENCE</div>
-        <h4 data-i18n="oss.tenet2.title">Zero Vendor Lock-in</h4>
-        <p data-i18n="oss.tenet2.desc">Compile to standard static HTML. Host on any static cloud or CDN for $0. Zero monthly fees, zero runtime dependencies, zero surprises.</p>
-      </div>
-      <div class="tenet-card">
-        <div class="tenet-num" data-i18n="oss.tenet3.num">03 / OPENNESS</div>
-        <h4 data-i18n="oss.tenet3.title">Permissive MIT License</h4>
-        <p data-i18n="oss.tenet3.desc">Free for personal, open-source, and commercial use. Built by engineers who believe documentation infrastructure should be open to all.</p>
-      </div>
-    </div>
-    <div class="community-showcase">
-      <div class="community-header">
-        <div class="community-header-left">
-          <span class="community-pill" data-i18n="community.pill">ECOSYSTEM &amp; COMMUNITY</span>
-          <h3 class="community-title" data-i18n="community.title">Built together with the open source community</h3>
-          <p class="community-sub" data-i18n="community.sub">Powered by independent developers, code contributors, and sponsors around the world.</p>
-        </div>
-        <div class="community-header-actions">
-          <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" class="btn-community-gh">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span data-i18n="community.btn.github">Contribute on GitHub</span>
-          </a>
-          <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="btn-community-sponsor">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            <span data-i18n="community.btn.sponsor">Become a Sponsor</span>
-          </a>
-        </div>
-      </div>
-      <div class="community-subpanel">
-        <div class="subpanel-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span data-i18n="community.contributors.title">Code Contributors</span>
-        </div>
-        <div id="contributors-grid" class="contributors-grid">
-          <a href="https://github.com/mgks" target="_blank" rel="noopener" class="contributor-item" title="mgks · 2448 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/5517406?v=4)"></div>
-            <span class="contributor-name">mgks</span>
-            <span class="contributor-handle">@mgks</span>
-          </a>
-          <a href="https://github.com/svallory" target="_blank" rel="noopener" class="contributor-item" title="svallory · 16 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/117560?v=4)"></div>
-            <span class="contributor-name">svallory</span>
-            <span class="contributor-handle">@svallory</span>
-          </a>
-          <a href="https://github.com/sinsombat" target="_blank" rel="noopener" class="contributor-item" title="sinsombat · 10 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/32062005?v=4)"></div>
-            <span class="contributor-name">sinsombat</span>
-            <span class="contributor-handle">@sinsombat</span>
-          </a>
-          <a href="https://github.com/yuciferr" target="_blank" rel="noopener" class="contributor-item" title="yuciferr · 6 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/94411717?v=4)"></div>
-            <span class="contributor-name">yuciferr</span>
-            <span class="contributor-handle">@yuciferr</span>
-          </a>
-          <a href="https://github.com/tonidy" target="_blank" rel="noopener" class="contributor-item" title="tonidy · 4 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/823034?v=4)"></div>
-            <span class="contributor-name">tonidy</span>
-            <span class="contributor-handle">@tonidy</span>
-          </a>
-          <a href="https://github.com/cdervis" target="_blank" rel="noopener" class="contributor-item" title="cdervis · 2 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/198066854?v=4)"></div>
-            <span class="contributor-name">cdervis</span>
-            <span class="contributor-handle">@cdervis</span>
-          </a>
-          <a href="https://github.com/ghunteranderson" target="_blank" rel="noopener" class="contributor-item" title="ghunteranderson · 2 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/10344028?v=4)"></div>
-            <span class="contributor-name">ghunteranderson</span>
-            <span class="contributor-handle">@ghunteranderson</span>
-          </a>
-          <a href="https://github.com/chocolatecake777" target="_blank" rel="noopener" class="contributor-item" title="chocolatecake777 · 2 contributions">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/285001473?v=4)"></div>
-            <span class="contributor-name">chocolatecake777</span>
-            <span class="contributor-handle">@chocolatecake777</span>
-          </a>
-          <a href="https://github.com/MSOB7YY" target="_blank" rel="noopener" class="contributor-item" title="MSOB7YY · 1 contribution">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/85245079?v=4)"></div>
-            <span class="contributor-name">MSOB7YY</span>
-            <span class="contributor-handle">@MSOB7YY</span>
-          </a>
-          <a href="https://github.com/w666" target="_blank" rel="noopener" class="contributor-item" title="w666 · 1 contribution">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/2047943?v=4)"></div>
-            <span class="contributor-name">w666</span>
-            <span class="contributor-handle">@w666</span>
-          </a>
-          <a href="https://github.com/eeshsaxena" target="_blank" rel="noopener" class="contributor-item" title="eeshsaxena · 1 contribution">
-            <div class="contributor-avatar" style="background-image:url(https://avatars.githubusercontent.com/u/139802361?v=4)"></div>
-            <span class="contributor-name">eeshsaxena</span>
-            <span class="contributor-handle">@eeshsaxena</span>
-          </a>
-        </div>
-      </div>
-      <div class="community-subpanel sponsors-subpanel">
-        <div class="subpanel-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#ec4899;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          <span data-i18n="community.sponsors.title">Community Sponsors &amp; Backers</span>
-        </div>
-        <div class="sponsors-wrapper">
-          <div id="sponsors-grid" class="sponsors-grid"></div>
-          <p class="sponsors-note" data-i18n="community.sponsors.note">Help keep docmd compiler free and open source. All sponsor funds directly support ongoing compiler performance, agent protocol standards, and serverless relay infrastructure.</p>
+  </section>
+
+
+  <!-- 1B. GRAND PRODUCT PREVIEW STAGE (Split Light/Dark docmd Showcase) -->
+  <section class="preview-horizon" aria-label="docmd interface preview">
+    <div class="container">
+      <div class="preview-stage-wrap">
+        <div class="preview-frame">
+          <img src="/assets/images/preview.webp" alt="docmd documentation interface in light and dark modes with workspace switcher, version selector, copy context button, and floating AI assistant bar" width="1600" height="940" loading="eager" decoding="async" />
         </div>
       </div>
     </div>
-  </div>
-</section>
-<section class="faq-section" aria-label="Frequently asked questions">
-  <div class="container">
-    <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
-    <p class="section-sub" style="margin-bottom:28px; text-align:center;" data-i18n="faq.sub">Everything you need to know about docmd.</p>
-    <details class="faq-item">
-      <summary data-i18n="faq.q1">What is docmd?</summary>
-      <div class="faq-answer" data-i18n-html="faq.a1">docmd is an open-source documentation compiler. You give it a folder of Markdown files, run one command, and it produces a website, search index, AI context, and knowledge formats – all together, no configuration needed.</div>
-    </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q2">How is docmd different from Docusaurus, MkDocs, or Mintlify?</summary>
-      <div class="faq-answer" data-i18n-html="faq.a2">docmd requires no configuration, no React, no Vue, and no framework knowledge. One command produces website, local vector search, llms.txt, OKF bundles, sitemap, SEO meta, and MCP server. The output is pure static HTML that works even offline via file://.</div>
-    </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q3">Do I need React or any front-end framework?</summary>
-      <div class="faq-answer" data-i18n="faq.a3">No. docmd is entirely framework-free. You write Markdown, run one command, and get a production-ready website. The output is plain HTML with minimal vanilla JavaScript.</div>
-    </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q4">How does AI agent integration work?</summary>
-      <div class="faq-answer" data-i18n-html="faq.a4">docmd includes a built-in MCP server that lets AI coding tools like Claude, Cursor, and Windsurf search and read your documentation directly. It also auto-generates llms.txt and SKILL.md files so any language model can understand your docs.</div>
-    </details>
-    <details class="faq-item">
-      <summary data-i18n="faq.q8">What are Agent Skills (SKILL.md) and how do I install them?</summary>
-      <div class="faq-answer" data-i18n-html="faq.a8">Agent Skills are instruction files that AI coding assistants (Claude, Cursor, Windsurf) can read to understand how to work with your project. Install official docmd skills into your workspace with: npx docmd-skills [target-directory]</div>
-    </details>
-  </div>
-</section>
-<section class="cta-section" aria-label="Get started">
-  <div class="container">
-    <div class="cta-card">
-      <h2 data-i18n="cta.title">Start building in minutes</h2>
-      <p class="section-sub" style="margin-bottom:28px;" data-i18n="cta.desc">Open source, MIT licensed. One command to your first documentation site, or experiment live in your browser.</p>
-      <div class="cta-actions">
-        <a href="https://docs.docmd.io" class="btn-primary" data-i18n="cta.docs">Read Documentation</a>
-        <a href="https://live.docmd.io" target="_blank" rel="noopener" class="btn-secondary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span data-i18n="cta.editor">Try Live Editor</span> ↗
-        </a>
-        <a href="https://github.com/docmd-io/docmd" class="btn-secondary" target="_blank" rel="noopener" data-i18n="cta.github">Star on GitHub</a>
+
+    <!-- Full-Bleed Edge-to-Edge Moving Logo Strip (Placeholder entries ready to swap) -->
+    <div class="logo-horizon" aria-label="Teams and open-source tools using docmd">
+      <p class="logo-horizon-label" data-i18n="logos.label">Powering docs for developer tools &amp; open-source teams</p>
+      <div class="logo-marquee">
+        <div class="logo-marquee-track">
+          <!-- Real adopter + placeholder developer tool wordmarks (replace with confirmed logos anytime) -->
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4a4 4 0 0 0-4 4v8a4 4 0 0 1-8 0"/><circle cx="18" cy="4" r="2"/></svg> <span translate="no">Lefthook</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg> <span translate="no">Kestrel DB</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg> <span translate="no">Northstar CLI</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> <span translate="no">Aether Runtime</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17 10 5l4 8 6-6"/></svg> <span translate="no">Vektor SDK</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/></svg> <span translate="no">Stratum Cloud</span></span>
+          <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg> <span translate="no">Pulse Grid</span></span>
+          <!-- Seamless loop duplicate -->
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4a4 4 0 0 0-4 4v8a4 4 0 0 1-8 0"/><circle cx="18" cy="4" r="2"/></svg> <span translate="no">Lefthook</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg> <span translate="no">Kestrel DB</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg> <span translate="no">Northstar CLI</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> <span translate="no">Aether Runtime</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17 10 5l4 8 6-6"/></svg> <span translate="no">Vektor SDK</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/></svg> <span translate="no">Stratum Cloud</span></span>
+          <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg> <span translate="no">Pulse Grid</span></span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- 1C. BEYOND-THE-HORIZON USER STORIES CAROUSEL -->
+  <section class="home-section stories-section reveal-on-scroll" aria-label="User stories">
+    <div class="container">
+      <div class="section-top-row">
+        <div>
+          <span class="section-kicker section-kicker--sky" data-i18n="stories.kicker">In Production</span>
+          <h2 class="editorial-heading" data-i18n-html="stories.heading">Shipped in the open.<br><span class="title-muted">How developer teams run on docmd.</span></h2>
+        </div>
+        <div class="stories-nav">
+          <button type="button" class="story-arrow" id="story-prev" aria-label="Previous stories">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="story-arrow" id="story-next" aria-label="Next stories">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stories-horizon" id="stories-track">
+      <article class="story-card">
+        <div class="story-cover"><img src="/assets/images/stories/lefthook.svg" alt="Lefthook documentation showcase" loading="lazy" /></div>
+        <div class="story-body">
+          <span class="story-tag" translate="no">Lefthook · Git Hooks</span>
+          <h3>Instant static docs with zero build bloat</h3>
+          <p>Fast Markdown authoring with crisp navigation and instant local rebuilds for contributors.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-cover"><img src="/assets/images/stories/kestrel.svg" alt="Kestrel DB documentation showcase" loading="lazy" /></div>
+        <div class="story-body">
+          <span class="story-tag" translate="no">Kestrel DB · Sample Story</span>
+          <h3>Air-gapped intranet docs over file://</h3>
+          <p>Ships self-contained HTML and offline semantic search directly inside enterprise bundles.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-cover"><img src="/assets/images/stories/northstar.svg" alt="Northstar CLI documentation showcase" loading="lazy" /></div>
+        <div class="story-body">
+          <span class="story-tag" translate="no">Northstar CLI · Sample Story</span>
+          <h3>One repo feeding readers and coding agents</h3>
+          <p>Publishes versioned docs alongside llms.txt feeds and local MCP queries in a single CI pass.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-cover"><img src="/assets/images/stories/aether.svg" alt="Aether Runtime documentation showcase" loading="lazy" /></div>
+        <div class="story-body">
+          <span class="story-tag" translate="no">Aether Runtime · Sample Story</span>
+          <h3>Multi-project workspaces across languages</h3>
+          <p>Unified navigation, OpenAPI specs, and full RTL layouts from plain Markdown folders.</p>
+        </div>
+      </article>
+
+      <article class="story-card">
+        <div class="story-cover"><img src="/assets/images/stories/stratum.svg" alt="Stratum Cloud documentation showcase" loading="lazy" /></div>
+        <div class="story-body">
+          <span class="story-tag" translate="no">Stratum Cloud · Sample Story</span>
+          <h3>Grounded AI answers with KMS key privacy</h3>
+          <p>Runs docmd Assistant on static pages without exposing provider API keys to the browser.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. VISUAL COMPONENT BENTO GALLERY (Tactile Mini-UI Scenes, Dot-Matrix Textures, Minimal Prose) -->
+  <section class="home-section band-melt band-melt--ocean reveal-on-scroll" aria-label="Built-in components and authoring">
+    <div class="container">
+      <div class="section-top-row">
+        <div>
+          <span class="section-kicker section-kicker--sky" data-i18n="builtin.kicker">Authoring &amp; Built-Ins</span>
+          <h2 class="editorial-heading" data-i18n-html="builtin.heading">Every component built in.<br><span class="title-muted">Write plain Markdown, ship rich UI.</span></h2>
+        </div>
+        <a href="/plugins/" class="section-corner-link" data-i18n="builtin.link">Browse all plugins ↗</a>
+      </div>
+
+      <!-- Visual Asymmetric Bento Grid of Live Mini-UI Scenes -->
+      <div class="visual-bento">
+
+        <!-- Tile A (Wide): Live Markdown UI Containers on Subtle Dot-Matrix Canvas -->
+        <div class="bento-tile bento-tile--wide bento-tile--dots">
+          <div class="bento-tile-head">
+            <h3 data-i18n="bento.containers.title">Rich Markdown containers</h3>
+            <p data-i18n="bento.containers.sub">Callouts, tabs, steps, cards, collapsibles, buttons, and changelogs with nothing to import.</p>
+          </div>
+          <div class="mini-ui-canvas">
+            <div class="mini-tabs-bar">
+              <span class="is-on" translate="no">npm</span>
+              <span translate="no">pnpm</span>
+              <span translate="no">bun</span>
+            </div>
+            <div class="mini-callout-demo">
+              <span class="mini-callout-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Auto-pruned per page</strong>
+                <span>Unused assets never ship in your HTML bundle.</span>
+              </div>
+            </div>
+            <div class="mini-steps-line">
+              <span><b>1</b> Init</span>
+              <i></i>
+              <span><b>2</b> Write</span>
+              <i></i>
+              <span><b>3</b> Ship</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile B (Teal Tinted): Diagrams, Math & OpenAPI -->
+        <div class="bento-tile bento-tile--teal">
+          <div class="bento-tile-head">
+            <h3 data-i18n="bento.tech.title">Diagrams, math &amp; OpenAPI</h3>
+            <p data-i18n="bento.tech.sub">Mermaid, server-rendered KaTeX, REST specs, and zero-runtime MDX.</p>
+          </div>
+          <div class="mini-tech-visual">
+            <div class="mini-api-pill"><span class="http-get">GET</span> <code translate="no">/v1/docs/search</code></div>
+            <div class="mini-api-pill"><span class="http-post">POST</span> <code translate="no">/v1/ai/chat</code></div>
+            <div class="mini-math-line" translate="no">cos(θ) = (A · B) / (‖A‖ ‖B‖)</div>
+          </div>
+        </div>
+
+        <!-- Tile C (Warm Amber Tinted): Threads Inline Review -->
+        <div class="bento-tile bento-tile--amber">
+          <div class="bento-tile-head">
+            <h3 data-i18n="bento.threads.title">Git-synced Threads</h3>
+            <p data-i18n="bento.threads.sub">Inline review discussions stored straight alongside your Markdown.</p>
+          </div>
+          <div class="mini-thread-card">
+            <div class="mini-thread-row">
+              <span class="mini-avatar">P</span>
+              <div>
+                <strong>@priya</strong>
+                <span>Verified RTL routes — ready to merge.</span>
+              </div>
+            </div>
+            <div class="mini-thread-foot">
+              <span class="mini-status-ok">Resolved</span>
+              <code translate="no">.docmd/threads/rtl.md</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile D (Sky Tinted): Workspaces, Versioning & RTL -->
+        <div class="bento-tile bento-tile--sky">
+          <div class="bento-tile-head">
+            <h3 data-i18n="bento.scale.title">Workspaces, versions &amp; RTL</h3>
+            <p data-i18n="bento.scale.sub">Multi-project hubs, version switchers, and native bidirectional layouts.</p>
+          </div>
+          <div class="mini-rtl-visual">
+            <div class="mini-ws-pills">
+              <span class="is-on" translate="no">Core</span>
+              <span translate="no">Search</span>
+              <span translate="no">Assistant</span>
+              <span class="mini-ver" translate="no">v0.10</span>
+            </div>
+            <div class="mini-rtl-sample" dir="rtl" lang="ar">
+              <strong>توثيق متعدد اللغات</strong>
+              <span>تخطيط كامل من اليمين إلى اليسار تلقائياً.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tile E (Emerald Tinted): Instant Add-Ons via CLI -->
+        <div class="bento-tile bento-tile--emerald bento-tile--dots">
+          <div class="bento-tile-head">
+            <h3 data-i18n="bento.add.title">Extend in one command</h3>
+            <p data-i18n="bento.add.sub">Core capabilities ship built-in. Add optional extensions anytime.</p>
+          </div>
+          <div class="mini-cli-card">
+            <div class="mini-cli-line"><span class="cmd-prompt">$</span> <code translate="no">docmd add math pwa threads</code></div>
+            <div class="mini-cli-out">✓ Registered in docmd.config.json</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Silky-Slow Ambient Capability Strip (Hover to Pause, Zero Buttons) -->
+      <div class="cap-marquee" aria-label="Included docmd capabilities">
+        <div class="cap-marquee-track">
+          <span class="cap-chip">Callouts</span>
+          <span class="cap-chip">Tabs</span>
+          <span class="cap-chip">Steps</span>
+          <span class="cap-chip">Cards &amp; Grids</span>
+          <span class="cap-chip">Buttons</span>
+          <span class="cap-chip">Collapsible</span>
+          <span class="cap-chip">Changelog</span>
+          <span class="cap-chip">Hero Blocks</span>
+          <span class="cap-chip">Mermaid Diagrams</span>
+          <span class="cap-chip">KaTeX Math</span>
+          <span class="cap-chip">OpenAPI Explorer</span>
+          <span class="cap-chip">Zero-Runtime MDX</span>
+          <span class="cap-chip">Threads</span>
+          <span class="cap-chip">Workspaces</span>
+          <span class="cap-chip">Versioning</span>
+          <span class="cap-chip">Native i18n &amp; RTL</span>
+          <span class="cap-chip">PWA Offline</span>
+          <span class="cap-chip">Git History</span>
+          <span class="cap-chip">SEO &amp; JSON-LD</span>
+          <span class="cap-chip">Iconify Icons</span>
+          <!-- Seamless loop duplicate -->
+          <span class="cap-chip" aria-hidden="true">Callouts</span>
+          <span class="cap-chip" aria-hidden="true">Tabs</span>
+          <span class="cap-chip" aria-hidden="true">Steps</span>
+          <span class="cap-chip" aria-hidden="true">Cards &amp; Grids</span>
+          <span class="cap-chip" aria-hidden="true">Buttons</span>
+          <span class="cap-chip" aria-hidden="true">Collapsible</span>
+          <span class="cap-chip" aria-hidden="true">Changelog</span>
+          <span class="cap-chip" aria-hidden="true">Hero Blocks</span>
+          <span class="cap-chip" aria-hidden="true">Mermaid Diagrams</span>
+          <span class="cap-chip" aria-hidden="true">KaTeX Math</span>
+          <span class="cap-chip" aria-hidden="true">OpenAPI Explorer</span>
+          <span class="cap-chip" aria-hidden="true">Zero-Runtime MDX</span>
+          <span class="cap-chip" aria-hidden="true">Threads</span>
+          <span class="cap-chip" aria-hidden="true">Workspaces</span>
+          <span class="cap-chip" aria-hidden="true">Versioning</span>
+          <span class="cap-chip" aria-hidden="true">Native i18n &amp; RTL</span>
+          <span class="cap-chip" aria-hidden="true">PWA Offline</span>
+          <span class="cap-chip" aria-hidden="true">Git History</span>
+          <span class="cap-chip" aria-hidden="true">SEO &amp; JSON-LD</span>
+          <span class="cap-chip" aria-hidden="true">Iconify Icons</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DUAL-READER ARCHITECTURE (Open Canvas, Tight Captions) -->
+  <section class="home-section reveal-on-scroll" aria-label="Human and machine outputs">
+    <div class="container">
+      <div class="section-top-row">
+        <div>
+          <span class="section-kicker section-kicker--teal" data-i18n="stage.kicker">Dual Output Compiler</span>
+          <h2 class="editorial-heading" data-i18n-html="stage.heading">Readable by people.<br><span class="title-muted">Queryable by coding agents.</span></h2>
+        </div>
+        <a href="https://docs.docmd.io/guides/ai/mcp-and-agent-skills" class="section-corner-link" data-i18n="stage.link">Explore AI surfaces ↗</a>
+      </div>
+
+      <div class="dual-window">
+        <div class="dual-pane dual-pane--human">
+          <div class="dual-pane-bar">
+            <span class="dual-pane-title" data-i18n="stage.humanLabel">Human View</span>
+            <span class="dual-pane-meta" translate="no">/configuration/zero-config/</span>
+          </div>
+          <div class="dual-human-body">
+            <div class="dual-human-sidebar" aria-hidden="true">
+              <div class="dh-search"><span>Search</span><kbd>⌘K</kbd></div>
+              <span class="dh-item">Quick start</span>
+              <span class="dh-item is-current">Zero-config</span>
+              <span class="dh-item">Workspaces</span>
+              <span class="dh-item">Localisation</span>
+              <span class="dh-item">MCP server</span>
+            </div>
+            <div class="dual-human-doc">
+              <h3>Zero-config routing</h3>
+              <p>Drop Markdown into <code>docs/</code>. Navigation, themes, RTL layout, and search indexes build automatically.</p>
+              <div class="dh-callout">
+                <strong>Smart ownership</strong>
+                <span>Auto-generated <code>docmd.config.json</code> tracks updates until edited by hand.</span>
+              </div>
+              <div class="dh-meta-strip">
+                <span>45 ms rebuild</span>
+                <span>0 KB framework JS</span>
+                <span>file:// offline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dual-pane dual-pane--agent">
+          <div class="dual-pane-bar">
+            <div class="agent-tabs" role="tablist" aria-label="Machine output formats">
+              <button type="button" class="agent-tab active" role="tab" aria-selected="true" data-agent="llms" translate="no">llms.txt</button>
+              <button type="button" class="agent-tab" role="tab" aria-selected="false" data-agent="mcp" translate="no">MCP</button>
+              <button type="button" class="agent-tab" role="tab" aria-selected="false" data-agent="okf" translate="no">OKF</button>
+            </div>
+            <span class="dual-pane-meta" id="agent-pane-file" translate="no">site/llms-full.txt</span>
+          </div>
+
+          <div class="agent-panel active" id="agent-llms">
+            <div class="machine-kv">
+              <div class="mkv-row"><span class="mkv-k"># Title</span><span class="mkv-v">Zero-config routing</span></div>
+              <div class="mkv-row"><span class="mkv-k">Source</span><span class="mkv-v" translate="no">docs/configuration/zero-config.md</span></div>
+              <div class="mkv-row"><span class="mkv-k">Tokens</span><span class="mkv-v">Clean Markdown — 68% fewer tokens than HTML</span></div>
+            </div>
+          </div>
+
+          <div class="agent-panel" id="agent-mcp">
+            <div class="machine-kv">
+              <div class="mkv-row"><span class="mkv-k">Command</span><span class="mkv-v" translate="no">docmd mcp (stdio JSON-RPC)</span></div>
+              <div class="mkv-row"><span class="mkv-k">Tools</span><span class="mkv-v" translate="no">search_docs · read_doc · list_docs</span></div>
+              <div class="mkv-row"><span class="mkv-k">Latency</span><span class="mkv-v">1.4 ms from in-memory cache</span></div>
+            </div>
+          </div>
+
+          <div class="agent-panel" id="agent-okf">
+            <div class="machine-kv">
+              <div class="mkv-row"><span class="mkv-k">Bundle</span><span class="mkv-v" translate="no">site/okf/index.yaml</span></div>
+              <div class="mkv-row"><span class="mkv-k">Concept</span><span class="mkv-v" translate="no">zero-config-routing</span></div>
+              <div class="mkv-row"><span class="mkv-k">Anchors</span><span class="mkv-v" translate="no">workspaces · versioning · ownership</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="four-col-strip">
+        <div class="strip-col">
+          <h3 data-i18n="stage.c1.title">llms.txt feeds</h3>
+          <p data-i18n="stage.c1.desc">Clean Markdown streams emitted on every build.</p>
+        </div>
+        <div class="strip-col">
+          <h3 data-i18n="stage.c2.title">Local MCP server</h3>
+          <p data-i18n="stage.c2.desc">Cursor &amp; Claude query your docs in under 2 ms.</p>
+        </div>
+        <div class="strip-col">
+          <h3 data-i18n="stage.c3.title">OKF knowledge graph</h3>
+          <p data-i18n="stage.c3.desc">Structured YAML concepts for RAG pipelines.</p>
+        </div>
+        <div class="strip-col">
+          <h3 data-i18n="stage.c4.title">Agent skills</h3>
+          <p data-i18n="stage.c4.desc">Ship <code>SKILL.md</code> rules for AI contributors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INDEPENDENT SECTION: docmd Search (Dotted Violet Canvas, Metric Pills, Live Palette) -->
+  <section class="home-section band-search reveal-on-scroll" id="search-engine" aria-label="docmd Search">
+    <div class="container">
+      <div class="product-section-grid">
+        <div class="product-section-copy">
+          <span class="section-kicker section-kicker--violet" translate="no">docmd Search</span>
+          <h2 class="editorial-heading" data-i18n-html="searchSec.heading">Search by meaning,<br><span class="title-muted">right inside the browser.</span></h2>
+          <p class="section-lead" data-i18n="searchSec.desc">Compile int8 vectors at build time and fuse them with keyword search in a tiny client — zero cloud APIs, zero query logs, full offline support.</p>
+
+          <div class="metric-row">
+            <div class="metric-chip metric-chip--violet">
+              <strong>&lt; 1 ms</strong>
+              <span>In-memory query</span>
+            </div>
+            <div class="metric-chip metric-chip--violet">
+              <strong>3.2 KB</strong>
+              <span>Gzipped client</span>
+            </div>
+            <div class="metric-chip metric-chip--violet">
+              <strong>Offline</strong>
+              <span>Multilingual &amp; private</span>
+            </div>
+          </div>
+
+          <div class="product-section-actions">
+            <button type="button" class="cmd-pill cmd-pill--violet" onclick="copyCmd(this)" data-cmd="npm install docmd-search" aria-label="Copy npm install docmd-search">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <span class="cmd-text" translate="no">npm install docmd-search</span>
+              <span class="copy-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </span>
+            </button>
+            <a href="https://docs.docmd.io/search/" class="section-corner-link section-corner-link--violet" data-i18n="searchSec.link">Read Search docs ↗</a>
+          </div>
+        </div>
+
+        <div class="product-section-demo">
+          <div class="live-search-box live-search-box--violet">
+            <div class="live-search-input-row">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="home-live-search" value="offline vector" aria-label="Try live semantic search" placeholder="Try: mcp, rtl, docusaurus…">
+              <span class="live-search-ms" id="home-live-ms">0.3 ms</span>
+            </div>
+            <div class="search-preset-chips" aria-label="Sample search queries">
+              <button type="button" class="preset-chip active" data-q="offline vector">offline vector</button>
+              <button type="button" class="preset-chip" data-q="mcp server">mcp server</button>
+              <button type="button" class="preset-chip" data-q="arabic rtl">arabic rtl</button>
+              <button type="button" class="preset-chip" data-q="docusaurus">docusaurus</button>
+            </div>
+            <div class="live-search-list" id="home-live-results">
+              <div class="ls-hit">
+                <div><strong>Offline semantic vector search</strong><span>/plugins/search · Int8 embeddings + BM25</span></div>
+                <span class="ls-score">98%</span>
+              </div>
+              <div class="ls-hit">
+                <div><strong>Air-gapped &amp; file:// builds</strong><span>/deployment/offline · Self-contained output</span></div>
+                <span class="ls-score">92%</span>
+              </div>
+              <div class="ls-hit">
+                <div><strong>Multilingual embedding models</strong><span>/search/models · MiniLM L12 &amp; MPNet</span></div>
+                <span class="ls-score">87%</span>
+              </div>
+            </div>
+            <div class="demo-panel-foot">
+              <span>Hybrid BM25 + Cosine Vector</span>
+              <span>Zero telemetry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INDEPENDENT SECTION: docmd Assistant (Indigo/Emerald Reversed Visual Stage) -->
+  <section class="home-section band-assistant reveal-on-scroll" id="ai-assistant" aria-label="docmd Assistant">
+    <div class="container">
+      <div class="product-section-grid product-section-grid--reverse">
+        <div class="product-section-demo">
+          <div class="live-ai-box live-ai-box--indigo">
+            <div class="live-ai-top">
+              <span class="live-ai-status"><span class="status-pulse" aria-hidden="true"></span> Grounded RAG Console</span>
+              <span class="live-ai-size" translate="no">4.0 KB lazy shell</span>
+            </div>
+            <div class="live-ai-prompts" role="tablist" aria-label="Assistant deployment modes">
+              <button type="button" class="live-ai-btn active" role="tab" aria-selected="true" data-ai="ollama">Local Ollama</button>
+              <button type="button" class="live-ai-btn" role="tab" aria-selected="false" data-ai="byok">Cloud BYOK Relay</button>
+              <button type="button" class="live-ai-btn" role="tab" aria-selected="false" data-ai="mcp">MCP &amp; Tools</button>
+            </div>
+            <div class="live-ai-stage" id="home-ai-output">
+              <p class="live-ai-lead">Run embeddings and completions locally via <code>http://localhost:11434</code> with Llama, Qwen, or Mistral.</p>
+              <pre class="live-ai-snippet" translate="no"><code>new DocmdAssistantEngine({
+  provider: 'ollama',
+  model: 'llama3.3',
+  baseUrl: 'http://localhost:11434'
+});</code></pre>
+              <div class="live-ai-sources">
+                <span>Sources</span>
+                <code translate="no">/assistant/ollama.md</code>
+                <code translate="no">/aiplug/providers.md</code>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-section-copy">
+          <span class="section-kicker section-kicker--indigo" translate="no">docmd Assistant</span>
+          <h2 class="editorial-heading" data-i18n-html="assistantSec.heading">Grounded AI answers.<br><span class="title-muted">Your keys never touch the browser.</span></h2>
+          <p class="section-lead" data-i18n="assistantSec.desc">Retrieves exact passages from your compiled index and cites every reply back to source pages — locally with Ollama or across cloud providers via <code>aiplug</code>.</p>
+
+          <div class="metric-row">
+            <div class="metric-chip metric-chip--indigo">
+              <strong>4.0 KB</strong>
+              <span>Lazy initial shell</span>
+            </div>
+            <div class="metric-chip metric-chip--indigo">
+              <strong>BYOK KMS</strong>
+              <span>Static host relay</span>
+            </div>
+            <div class="metric-chip metric-chip--indigo">
+              <strong>Local</strong>
+              <span>Ollama &amp; custom APIs</span>
+            </div>
+          </div>
+
+          <div class="product-section-actions">
+            <button type="button" class="cmd-pill cmd-pill--indigo" onclick="copyCmd(this)" data-cmd="npm install docmd-assistant" aria-label="Copy npm install docmd-assistant">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <span class="cmd-text" translate="no">npm install docmd-assistant</span>
+              <span class="copy-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </span>
+            </button>
+            <a href="https://docs.docmd.io/assistant/" class="section-corner-link section-corner-link--indigo" data-i18n="assistantSec.link">Read Assistant docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VISUAL CHARTS & GRAPHS COMPARISON (#compare — NO BORING TABLE!) -->
+  <section class="home-section band-melt band-melt--slate reveal-on-scroll" id="compare" aria-label="Visual comparison charts">
+    <div class="container">
+      <div class="section-top-row">
+        <div>
+          <span class="section-kicker section-kicker--sky" data-i18n="compare.kicker">Visual Comparison</span>
+          <h2 class="editorial-heading" data-i18n-html="compare.heading">How docmd stacks up.<br><span class="title-muted">Purpose-built compiler, measured side by side.</span></h2>
+        </div>
+        <a href="https://docs.docmd.io/comparison/" class="section-corner-link" data-i18n="compare.link">Full comparison report ↗</a>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Chart 1: Client JS Runtime Shipped -->
+        <div class="chart-card chart-card--dots">
+          <div class="chart-head">
+            <h3 data-i18n="chart.js.title">Framework JS shipped to readers</h3>
+            <span class="chart-unit" data-i18n="chart.js.unit">Lower is faster</span>
+          </div>
+          <div class="bar-chart" role="img" aria-label="docmd ships 0 KB framework JS compared to Starlight, VitePress, Docusaurus, and Mintlify">
+            <div class="bar-row is-hero">
+              <span class="bar-label" translate="no">docmd</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--hero" style="--w: 3%;"></div></div>
+              <span class="bar-val">0 KB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">Starlight</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 16%;"></div></div>
+              <span class="bar-val">~18 KB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">VitePress</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 38%;"></div></div>
+              <span class="bar-val">~48 KB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">Docusaurus</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 72%;"></div></div>
+              <span class="bar-val">~95 KB</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">Mintlify</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 96%;"></div></div>
+              <span class="bar-val">~140 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 2: Incremental Dev Rebuild -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3 data-i18n="chart.speed.title">Incremental dev rebuild</h3>
+            <span class="chart-unit" data-i18n="chart.speed.unit">Milliseconds per edit</span>
+          </div>
+          <div class="bar-chart" role="img" aria-label="docmd rebuilds in 45 ms compared to VitePress, Starlight, and Docusaurus">
+            <div class="bar-row is-hero">
+              <span class="bar-label" translate="no">docmd</span>
+              <div class="bar-track"><div class="bar-fill bar-fill--emerald" style="--w: 8%;"></div></div>
+              <span class="bar-val">45 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">VitePress</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 22%;"></div></div>
+              <span class="bar-val">120 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">Starlight</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 42%;"></div></div>
+              <span class="bar-val">240 ms</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" translate="no">Docusaurus</span>
+              <div class="bar-track"><div class="bar-fill" style="--w: 94%;"></div></div>
+              <span class="bar-val">680 ms</span>
+            </div>
+          </div>
+          <p class="chart-foot-note" data-i18n="chart.speed.note">Measured locally on incremental Markdown edits with cold-boot cache warmed.</p>
+        </div>
+
+        <!-- Chart 3: Native Built-In Capabilities Ring Matrix -->
+        <div class="chart-card chart-card--wide">
+          <div class="chart-head">
+            <h3 data-i18n="chart.cov.title">What ships built-in out of the box</h3>
+            <div class="chart-legend">
+              <span><i class="dot-yes"></i> Built-in</span>
+              <span><i class="dot-part"></i> Plugin / Paid</span>
+              <span><i class="dot-no"></i> None</span>
+            </div>
+          </div>
+          <div class="ring-matrix">
+            <div class="rm-row rm-row--head">
+              <span></span>
+              <span class="rm-docmd" translate="no">docmd</span>
+              <span translate="no">Docusaurus</span>
+              <span translate="no">VitePress</span>
+              <span translate="no">Starlight</span>
+              <span translate="no">Mintlify</span>
+            </div>
+            <div class="rm-row">
+              <strong>Offline vector search</strong>
+              <span class="rm-docmd"><i class="dot-yes" title="Built-in"></i></span>
+              <span><i class="dot-part" title="Plugin / Paid"></i></span>
+              <span><i class="dot-no" title="None"></i></span>
+              <span><i class="dot-no" title="None"></i></span>
+              <span><i class="dot-part" title="Paid cloud"></i></span>
+            </div>
+            <div class="rm-row">
+              <strong>Local MCP, llms.txt &amp; OKF</strong>
+              <span class="rm-docmd"><i class="dot-yes" title="All built-in"></i></span>
+              <span><i class="dot-part" title="Plugin"></i></span>
+              <span><i class="dot-no" title="None"></i></span>
+              <span><i class="dot-part" title="Plugin"></i></span>
+              <span><i class="dot-part" title="Paid tier"></i></span>
+            </div>
+            <div class="rm-row">
+              <strong>Zero-config &amp; file:// offline</strong>
+              <span class="rm-docmd"><i class="dot-yes" title="Built-in"></i></span>
+              <span><i class="dot-no" title="None"></i></span>
+              <span><i class="dot-no" title="None"></i></span>
+              <span><i class="dot-part" title="Partial"></i></span>
+              <span><i class="dot-no" title="Cloud only"></i></span>
+            </div>
+            <div class="rm-row">
+              <strong>MIT self-hosted freedom</strong>
+              <span class="rm-docmd"><i class="dot-yes" title="MIT"></i></span>
+              <span><i class="dot-yes" title="MIT"></i></span>
+              <span><i class="dot-yes" title="MIT"></i></span>
+              <span><i class="dot-yes" title="MIT"></i></span>
+              <span><i class="dot-no" title="Proprietary"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ONE-COMMAND MIGRATION + INDEPENDENT MICRO-LIBRARIES -->
+  <section class="home-section reveal-on-scroll" aria-label="Migration and independent micro-libraries">
+    <div class="container">
+      <div class="migrate-banner bento-tile--dots">
+        <div class="migrate-left">
+          <span class="section-kicker section-kicker--emerald" data-i18n="migrate.kicker">Zero-Friction Switch</span>
+          <h2 class="editorial-heading" data-i18n-html="migrate.heading">Bring your existing docs.<br><span class="title-muted">Keep your Markdown, history, and URLs.</span></h2>
+          <p class="migrate-desc" id="mig-desc" data-i18n="migrate.desc">Converts sidebars, preserves assets, rewrites admonitions to callouts, and writes a clean config.</p>
+          <div class="migrate-tabs" role="tablist" aria-label="Migrate from">
+            <button type="button" class="mig-tab active" role="tab" aria-selected="true" data-mig="docusaurus">Docusaurus</button>
+            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="vitepress">VitePress</button>
+            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="mkdocs">MkDocs</button>
+            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="starlight">Starlight</button>
+          </div>
+        </div>
+
+        <div class="migrate-right">
+          <button type="button" class="cmd-pill cmd-pill--wide" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate" id="mig-cmd-btn" aria-label="Copy migration command">
+            <span class="cmd-prompt" aria-hidden="true">$</span>
+            <span class="cmd-text" id="mig-cmd-text" translate="no">npx @docmd/core migrate</span>
+            <span class="copy-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </span>
+          </button>
+          <ul class="migrate-checks" id="mig-checks">
+            <li>Preserves <code>static/</code> assets and image paths</li>
+            <li>Converts <code>sidebars.js</code> into clean navigation</li>
+            <li>Maps Docusaurus admonitions to native callouts</li>
+          </ul>
+          <a href="https://docs.docmd.io/migration/overview" class="section-corner-link" data-i18n="migrate.link">Migration guides ↗</a>
+        </div>
+      </div>
+
+      <div class="libs-directory">
+        <div class="libs-dir-head">
+          <div>
+            <h3 data-i18n="libs.title">Independent micro-libraries that power docmd</h3>
+            <p data-i18n="libs.sub">Published standalone under MIT — use them inside docmd or directly in your own stack.</p>
+          </div>
+          <a href="https://docs.docmd.io/supporting-libraries/" class="section-corner-link" data-i18n="libs.link">All libraries ↗</a>
+        </div>
+        <div class="libs-grid">
+          <a href="https://docs.docmd.io/lite-template/" class="lib-row lib-row--sky" target="_blank" rel="noopener">
+            <strong translate="no">lite-template</strong>
+            <span>470k renders/sec · LRU-cached EJS</span>
+          </a>
+          <a href="https://docs.docmd.io/lite-matter/" class="lib-row lib-row--violet" target="_blank" rel="noopener">
+            <strong translate="no">lite-matter</strong>
+            <span>114k docs/sec · O(1) frontmatter</span>
+          </a>
+          <a href="https://docs.docmd.io/lite-hl/" class="lib-row lib-row--amber" target="_blank" rel="noopener">
+            <strong translate="no">lite-hl</strong>
+            <span>250k blocks/sec · Zero-dep highlighter</span>
+          </a>
+          <a href="https://docs.docmd.io/lite-mdx/" class="lib-row lib-row--teal" target="_blank" rel="noopener">
+            <strong translate="no">lite-mdx</strong>
+            <span>877k pages/sec · Hardened MDX</span>
+          </a>
+          <a href="https://docs.docmd.io/embed-lite/" class="lib-row lib-row--emerald" target="_blank" rel="noopener">
+            <strong translate="no">embed-lite</strong>
+            <span>Privacy-first media embeds</span>
+          </a>
+          <a href="https://docs.docmd.io/aiplug/" class="lib-row lib-row--indigo" target="_blank" rel="noopener">
+            <strong translate="no">aiplug</strong>
+            <span>Unified LLM SDK &amp; server</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COMMUNITY, FAQ & CLOSING -->
+  <section class="home-section band-melt band-melt--quiet reveal-on-scroll" aria-label="Community and FAQ">
+    <div class="container">
+      <div class="community-row">
+        <div class="community-contributors">
+          <h3 data-i18n="community.contributors">Built with open-source contributors</h3>
+          <div class="contributors-grid" id="contributors-container"></div>
+        </div>
+        <div class="community-sponsors">
+          <div class="sponsors-head">
+            <h3 data-i18n="community.sponsors">Supported by sponsors</h3>
+            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" data-i18n="community.becomeSponsor">Sponsor on GitHub ↗</a>
+          </div>
+          <div class="sponsors-grid" id="sponsors-container"></div>
+        </div>
+      </div>
+
+      <div class="faq-block">
+        <h2 class="editorial-heading" data-i18n="faq.title">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary data-i18n="faq.q1">How is docmd different from Docusaurus, VitePress, or Starlight?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a1">Those tools bundle a React, Vue, or Astro runtime and lean on external services for semantic search and AI. docmd compiles every surface from one Markdown folder with its own fast engine and 0 KB of framework JS.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Do I need a config file to start?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a2">No. Run <code>npx @docmd/core dev</code> in any folder containing Markdown files. Navigation, themes, and search build automatically.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">How do Cursor, Claude Code, and Windsurf read my docs?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a3">Point your IDE at <code>npx @docmd/core mcp</code> to query your Markdown locally in under 2 ms, alongside generated <code>llms.txt</code> and <code>OKF</code> bundles.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Can my site run completely offline or air-gapped?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a4">Yes. Compiled sites open over <code>file://</code>, semantic search runs in browser memory, and docmd Assistant connects straight to local Ollama.</div>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">Is docmd free for commercial projects?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a5">Yes. The compiler, plugins, and companion micro-libraries are all open source under MIT.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CLOSING BANNER -->
+  <section class="home-closing" aria-label="Get started">
+    <div class="container">
+      <div class="closing-box bento-tile--dots">
+        <div class="closing-copy">
+          <h2 class="editorial-heading" data-i18n="closing.title">Start from a single Markdown folder.</h2>
+          <p data-i18n="closing.sub">Compile static docs, offline semantic search, llms.txt feeds, and a local MCP server in seconds. Free and open source under MIT.</p>
+          <div class="hero-cta-row">
+            <a href="https://docs.docmd.io/getting-started/quick-start" class="btn-primary btn-primary--accent" data-i18n="hero.cta">Get Started</a>
+            <button type="button" class="cmd-pill" onclick="copyCmd(this)" data-cmd="npx @docmd/core init" aria-label="Copy npx @docmd/core init">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <span class="cmd-text" translate="no">npx @docmd/core init</span>
+              <span class="copy-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </span>
+            </button>
+            <a href="https://cloud.docmd.io/#early-access" class="hero-text-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Join Cloud Access ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
+
 <footer class="footer">
-  <div class="container footer-inner">
-    <div class="footer-brand">
-      <a href="/" class="nav-logo" aria-label="docmd">
-        <span class="nav-logo-icon">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-        </span>
-        docmd
-      </a>
-      <p data-i18n-html="footer.tagline">Documentation for humans and machines.<br>Open source under MIT License.</p>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.gettingStarted">Getting started</h4>
+        <a href="https://docs.docmd.io/getting-started/quick-start" data-i18n="footer.quickstart">Quick start</a>
+        <a href="https://docs.docmd.io/configuration/zero-config" data-i18n="footer.zeroconfig">Zero-config</a>
+        <a href="https://docs.docmd.io/configuration/overview" data-i18n="footer.configuration">Configuration</a>
+        <a href="https://docs.docmd.io/configuration/workspaces" data-i18n="footer.workspaces">Workspaces</a>
+        <a href="https://docs.docmd.io/configuration/versioning" data-i18n="footer.versioning">Versioning</a>
+        <a href="https://docs.docmd.io/configuration/localisation" data-i18n="footer.localisation">Localisation &amp; RTL</a>
+        <a href="/#compare" data-i18n="footer.comparison">Comparison</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.products">Products</h4>
+        <a href="https://docs.docmd.io/reference/cli-commands" data-i18n="footer.cli">docmd CLI</a>
+        <a href="https://docs.docmd.io/search/" data-i18n="footer.search">docmd Search</a>
+        <a href="https://docs.docmd.io/assistant/" data-i18n="footer.assistant">docmd Assistant</a>
+        <a href="/plugins/" data-i18n="footer.plugins">Plugin Marketplace</a>
+        <a href="https://live.docmd.io" target="_blank" rel="noopener" data-i18n="footer.liveEditor">Live Editor</a>
+        <a href="https://cloud.docmd.io" target="_blank" rel="noopener" data-i18n="footer.cloud">docmd Cloud</a>
+        <a href="https://github.com/docmd-io/docmd-skills" target="_blank" rel="noopener" data-i18n="footer.skills">Agent Skills</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.authoring">Authoring</h4>
+        <a href="https://docs.docmd.io/content/syntax/" data-i18n="footer.syntax">Markdown syntax</a>
+        <a href="https://docs.docmd.io/content/containers/" data-i18n="footer.containers">UI containers</a>
+        <a href="https://docs.docmd.io/content/mdx" data-i18n="footer.mdx">MDX components</a>
+        <a href="https://docs.docmd.io/plugins/mermaid" data-i18n="footer.mermaid">Mermaid diagrams</a>
+        <a href="https://docs.docmd.io/plugins/openapi" data-i18n="footer.openapi">OpenAPI specs</a>
+        <a href="https://docs.docmd.io/plugins/threads" data-i18n="footer.threads">Threads review</a>
+        <a href="https://docs.docmd.io/theming/templates" data-i18n="footer.theming">Themes &amp; templates</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.aiDeploy">AI &amp; deployment</h4>
+        <a href="https://docs.docmd.io/plugins/llms" data-i18n="footer.llms">llms.txt feeds</a>
+        <a href="https://docs.docmd.io/reference/mcp-server" data-i18n="footer.mcp">MCP server</a>
+        <a href="https://docs.docmd.io/plugins/okf" data-i18n="footer.okf">OKF knowledge graph</a>
+        <a href="https://docs.docmd.io/deployment/docmd-serve" data-i18n="footer.serve">Production server</a>
+        <a href="https://docs.docmd.io/deployment/docker" data-i18n="footer.docker">Docker image</a>
+        <a href="https://docs.docmd.io/migration/docusaurus" data-i18n="footer.migrateDocusaurus">Migrate Docusaurus</a>
+        <a href="https://docs.docmd.io/migration/overview" data-i18n="footer.migrateAll">VitePress &amp; MkDocs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.libraries">Libraries</h4>
+        <a href="https://docs.docmd.io/supporting-libraries/" data-i18n="footer.libOverview">Overview</a>
+        <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
+        <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
+        <a href="https://docs.docmd.io/lite-hl/" target="_blank" rel="noopener" translate="no">lite-hl</a>
+        <a href="https://docs.docmd.io/lite-mdx/" target="_blank" rel="noopener" translate="no">lite-mdx</a>
+        <a href="https://docs.docmd.io/embed-lite/" target="_blank" rel="noopener" translate="no">embed-lite</a>
+        <a href="https://docs.docmd.io/aiplug/" target="_blank" rel="noopener" translate="no">aiplug</a>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.col.community">Community</h4>
+        <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/orgs/docmd-io/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a>
+        <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" data-i18n="footer.sponsor">Sponsor</a>
+        <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" data-i18n="footer.releases">Release notes</a>
+        <a href="/privacy/" data-i18n="footer.privacy">Privacy policy</a>
+        <a href="/terms/" data-i18n="footer.terms">Terms of service</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.product">Product</h4>
-      <a href="https://docs.docmd.io/getting-started/installation/" data-i18n="footer.installation">Installation</a>
-      <a href="https://docs.docmd.io/configuration/overview/" data-i18n="footer.configuration">Configuration</a>
-      <a href="https://docs.docmd.io/reference/cli-commands/" data-i18n="footer.cli">CLI Reference</a>
-      <a href="/search/" data-i18n="footer.search">docmd Search</a>
-      <a href="/assistant/" data-i18n="footer.assistant">docmd Assistant</a>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <a href="/" class="nav-logo nav-logo--sm" aria-label="docmd">
+          <span class="nav-logo-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+          </span>
+          <span class="nav-logo-word" translate="no">docmd</span>
+        </a>
+      </div>
+      <div class="footer-bottom-center">
+        <span>© 2026 docmd.io.</span>
+        <span data-i18n="footer.license">MIT Licence.</span>
+      </div>
+      <div class="footer-bottom-right">
+        <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a href="https://www.npmjs.com/package/@docmd/core" target="_blank" rel="noopener" aria-label="npm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M7 7h10v10h-3v-7h-4v7H7z"/></svg>
+        </a>
+        <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" aria-label="Sponsor">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.features">Features</h4>
-      <a href="https://docs.docmd.io/content/containers/" data-i18n="footer.containers">UI Containers</a>
-      <a href="https://docs.docmd.io/theming/available-themes/" data-i18n="footer.theming">Theming</a>
-      <a href="/plugins/" data-i18n="footer.plugins">Plugins</a>
-      <a href="https://docs.docmd.io/content/markdown-syntax/" data-i18n="footer.syntax">Markdown Syntax</a>
-      <a href="https://docs.docmd.io/guides/ai/mcp-and-agent-skills/" data-i18n="footer.skills">Agent Skills &amp; MCP</a>
-    </div>
-    <div class="footer-col">
-      <h4 data-i18n="footer.ecosystem">Ecosystem</h4>
-      <a href="https://github.com/docmd-io/docmd">GitHub</a>
-      <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" data-i18n="footer.sponsor">Sponsor</a>
-      <a href="https://cloud.docmd.io" data-i18n="footer.cloud">Cloud Relay</a>
-      <a href="https://live.docmd.io" data-i18n="footer.liveEditor">Live Editor</a>
-      <a href="https://github.com/docmd-io/docmd/releases" data-i18n="footer.releases">Releases</a>
-      <a href="/terms/" data-i18n="footer.terms">Terms of Service</a>
-      <a href="/privacy/" data-i18n="footer.privacy">Privacy Policy</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>2026 © docmd.io</span>
-    <span data-i18n="footer.license">MIT License</span>
   </div>
 </footer>
 <script src="/assets/js/script.js"></script>
