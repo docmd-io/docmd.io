@@ -2,7 +2,7 @@
   "nav.ecosystem": "Экосистема",
   "nav.plugins": "Плагины",
   "nav.docs": "Документация",
-  "nav.compare": "Сравнение",
+  "nav.compare": "Бенчмарки",
   "nav.releases": "Релизы",
   "nav.search": "Семантический поиск",
   "nav.searchDesc": "Offline semantic vector & keyword search",
@@ -14,7 +14,7 @@
   "nav.cloudDesc": "Zero-infra KMS BYOK relay & previews",
   "nav.libraries": "Библиотеки",
   "hero.badge": "Релиз docmd 0.10.3-beta",
-  "hero.title": "Один источник.<br><span class=\"title-accent\">Любая поверхность знаний.</span>",
+  "hero.title": "Компилятор документации<br><span class=\"display-sub\">для людей и агентов.</span>",
   "hero.sub": "Пишите чистый Markdown один раз. Компилируйте быстрый сайт, офлайн векторный поиск, потоки llms.txt и инструменты MCP за миллисекунды.",
   "hero.cta": "Начать",
   "hero.readDocs": "Читать документацию",
@@ -682,7 +682,7 @@
   "hero.whisper.okf": "Детерминированный YAML-граф Open Knowledge Format со связями концепций.",
   "nav.cloudAccess": "Доступ к Cloud",
   "compare.heading": "Сравнение docmd.<br><span class=\"title-muted\">Собственный компилятор без тяжёлого SPA.</span>",
-  "closing.title": "Начните с одной папки Markdown.",
+  "closing.title": "Документация, быстрая на любом масштабе.",
   "tree.openapi": "REST-обозреватель",
   "tree.pwa": "Офлайн-приложение",
   "tree.seoLabel": "SEO и Skills",
@@ -693,5 +693,6 @@
   "libs.title": "Независимые микробиблиотеки в основе docmd",
   "logos.label": "Документация для инструментов разработки и open-source команд",
   "stories.kicker": "В продакшене",
-  "stories.heading": "Работает в открытую.<br><span class=\"title-muted\">Как команды используют docmd.</span>"
+  "stories.heading": "Работает в открытую.<br><span class=\"title-muted\">Как команды используют docmd.</span>",
+  "nav.migrate": "Миграция"
 }

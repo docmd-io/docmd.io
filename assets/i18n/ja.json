@@ -2,7 +2,7 @@
   "nav.ecosystem": "エコシステム",
   "nav.plugins": "プラグイン",
   "nav.docs": "ドキュメント",
-  "nav.compare": "比較",
+  "nav.compare": "ベンチマーク",
   "nav.releases": "リリース",
   "nav.search": "セマンティック検索",
   "nav.searchDesc": "Offline semantic vector & keyword search",
@@ -14,7 +14,7 @@
   "nav.cloudDesc": "Zero-infra KMS BYOK relay & previews",
   "nav.libraries": "ライブラリ",
   "hero.badge": "docmd 0.10.3-beta リリース",
-  "hero.title": "ひとつのソース。<br><span class=\"title-accent\">すべての知識サーフェスへ。</span>",
+  "hero.title": "人とエージェントのための<br><span class=\"display-sub\">ドキュメントコンパイラ。</span>",
   "hero.sub": "プレーンな Markdown を一度書くだけ。高速な静的サイト、オフライン・ベクトル検索、llms.txt、MCP ツールをミリ秒単位でコンパイルします。",
   "hero.cta": "はじめる",
   "hero.readDocs": "ドキュメントを読む",
@@ -682,7 +682,7 @@
   "hero.whisper.okf": "概念とアンカーを結び付ける決定論的な Open Knowledge Format YAML グラフ。",
   "nav.cloudAccess": "Cloud アクセス",
   "compare.heading": "docmd の比較。<br><span class=\"title-muted\">重い SPA ラッパーではない専用コンパイラ。</span>",
-  "closing.title": "ひとつの Markdown フォルダから始めましょう。",
+  "closing.title": "あらゆる規模で高速に保たれるドキュメントを。",
   "tree.openapi": "REST エクスプローラー",
   "tree.pwa": "オフライン対応アプリ",
   "tree.seoLabel": "SEO と Skills",
@@ -693,5 +693,6 @@
   "libs.title": "docmd を支える独立したマイクロライブラリ",
   "logos.label": "開発者ツールとオープンソースチームのドキュメントを支える",
   "stories.kicker": "導入事例",
-  "stories.heading": "オープンに公開。<br><span class=\"title-muted\">開発チームの docmd 活用事例。</span>"
+  "stories.heading": "オープンに公開。<br><span class=\"title-muted\">開発チームの docmd 活用事例。</span>",
+  "nav.migrate": "移行"
 }

@@ -225,6 +225,7 @@ function initAgentTabs() {
   if (!tabs.length) return;
 
   const fileMap = {
+    ui: 'site/zero-config/index.html',
     llms: 'site/llms-full.txt',
     mcp: 'docmd mcp · JSON-RPC 2.0',
     okf: 'site/okf/index.yaml'

@@ -2,7 +2,7 @@
   "nav.ecosystem": "Ecosistema",
   "nav.plugins": "Plugins",
   "nav.docs": "Docs",
-  "nav.compare": "Comparar",
+  "nav.compare": "Benchmarks",
   "nav.releases": "Versiones",
   "nav.search": "docmd Search",
   "nav.searchDesc": "Búsqueda vectorial semántica offline",
@@ -14,7 +14,7 @@
   "nav.cloudDesc": "Relay BYOK cifrado con KMS sin servidor",
   "nav.libraries": "Librerías",
   "hero.badge": "Presentamos docmd 0.10.3-beta",
-  "hero.title": "Una fuente.<br><span class=\"title-accent\">Cada superficie de conocimiento.</span>",
+  "hero.title": "El compilador de documentación<br><span class=\"display-sub\">para humanos y agentes.</span>",
   "hero.sub": "Documentación para humanos y máquinas. Apunta docmd a una carpeta de Markdown para compilar un sitio estático, búsqueda vectorial offline, llms.txt y un servidor MCP local en milisegundos.",
   "hero.cta": "Empezar",
   "hero.readDocs": "Leer la documentación",
@@ -682,7 +682,7 @@
   "hero.whisper.okf": "Grafo YAML determinista en Open Knowledge Format con conceptos y anclas.",
   "nav.cloudAccess": "Acceso Cloud",
   "compare.heading": "Cómo se compara docmd.<br><span class=\"title-muted\">Compilador propio, sin envoltorio SPA pesado.</span>",
-  "closing.title": "Empieza con una sola carpeta Markdown.",
+  "closing.title": "Documentación rápida a cualquier escala.",
   "tree.openapi": "Explorador REST",
   "tree.pwa": "App sin conexión",
   "tree.seoLabel": "SEO y Skills",
@@ -693,5 +693,6 @@
   "libs.title": "Micro-librerías independientes que impulsan docmd",
   "logos.label": "Impulsando la documentación de herramientas y equipos open source",
   "stories.kicker": "En producción",
-  "stories.heading": "Publicado en abierto.<br><span class=\"title-muted\">Cómo trabajan los equipos con docmd.</span>"
+  "stories.heading": "Publicado en abierto.<br><span class=\"title-muted\">Cómo trabajan los equipos con docmd.</span>",
+  "nav.migrate": "Migrar"
 }

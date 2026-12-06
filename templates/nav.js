@@ -3,60 +3,62 @@ module.exports = `<header class="site-header" id="site-header">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
         <span class="nav-logo-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
         </span>
         <span class="nav-logo-word" translate="no">docmd</span>
       </a>
-      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="docmd v0.10.3-beta release notes">v0.10.3-beta</a>
+      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.10.3-beta">v0.10.3-beta</a>
     </div>
 
-    <nav class="nav-center" aria-label="Main navigation">
+    <nav class="nav-center" aria-label="Primary navigation">
+      <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
+      <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
       <div class="nav-flyout-wrap" id="nav-ecosystem-wrap">
         <button type="button" class="nav-link nav-flyout-trigger" id="nav-ecosystem-btn" aria-expanded="false">
           <span data-i18n="nav.ecosystem">Ecosystem</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="nav-flyout" id="nav-ecosystem-menu" role="menu">
           <div class="nav-flyout-grid">
             <a href="https://docs.docmd.io/search/" class="nav-flyout-item">
-              <span class="nav-flyout-icon nav-flyout-icon--search" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="nav-flyout-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               </span>
               <span>
                 <strong data-i18n="nav.search">docmd Search</strong>
-                <small data-i18n="nav.searchDesc">Offline semantic vector &amp; keyword search</small>
+                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search engine</small>
               </span>
             </a>
             <a href="https://docs.docmd.io/assistant/" class="nav-flyout-item">
-              <span class="nav-flyout-icon nav-flyout-icon--assistant" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span class="nav-flyout-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
               </span>
               <span>
                 <strong data-i18n="nav.assistant">docmd Assistant</strong>
-                <small data-i18n="nav.assistantDesc">Grounded BYOK &amp; local Ollama AI assistant</small>
+                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or KMS BYOK</small>
               </span>
             </a>
             <a href="https://live.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
-              <span class="nav-flyout-icon nav-flyout-icon--live" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span class="nav-flyout-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               </span>
               <span>
-                <strong data-i18n="nav.editor">Live Editor</strong>
-                <small data-i18n="nav.editorDesc">Interactive Markdown sandbox in the browser</small>
+                <strong data-i18n="nav.editor">Live Playground</strong>
+                <small data-i18n="nav.editorDesc">Test Markdown &amp; containers in browser</small>
               </span>
             </a>
             <a href="https://cloud.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
-              <span class="nav-flyout-icon nav-flyout-icon--cloud" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span class="nav-flyout-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </span>
               <span>
                 <strong data-i18n="nav.cloud">docmd Cloud</strong>
-                <small data-i18n="nav.cloudDesc">KMS-encrypted BYOK relay for static hosts</small>
+                <small data-i18n="nav.cloudDesc">Encrypted BYOK relay for static hosts</small>
               </span>
             </a>
           </div>
           <div class="nav-flyout-foot">
-            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Libraries</span>
+            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Core libraries</span>
             <div class="nav-flyout-libs">
               <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
               <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
@@ -68,9 +70,8 @@ module.exports = `<header class="site-header" id="site-header">
           </div>
         </div>
       </div>
-      <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
-      <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
-      <a href="/#compare" class="nav-link" data-i18n="nav.compare">Compare</a>
+      <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
+      <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
     </nav>
 
     <div class="nav-right">
@@ -115,7 +116,8 @@ module.exports = `<header class="site-header" id="site-header">
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle colour theme">
         <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span>
       </button>
-      <a href="https://cloud.docmd.io/#early-access" class="nav-cloud-btn" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Join Cloud Access</a>
+      <a href="https://cloud.docmd.io/#early-access" class="nav-cloud-link" target="_blank" rel="noopener" data-i18n="nav.cloudShort">Cloud</a>
+      <a href="https://docs.docmd.io/getting-started/quick-start" class="nav-cta-btn" data-i18n="hero.cta">Get started</a>
       <button class="nav-dropdown-toggle" type="button" aria-label="Open menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
@@ -123,15 +125,14 @@ module.exports = `<header class="site-header" id="site-header">
   </div>
 
   <div class="nav-dropdown-menu">
+    <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
+    <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
     <a href="https://docs.docmd.io/search/" class="nav-link" data-i18n="nav.search">docmd Search</a>
     <a href="https://docs.docmd.io/assistant/" class="nav-link" data-i18n="nav.assistant">docmd Assistant</a>
-    <a href="/plugins/" class="nav-link" data-i18n="nav.plugins">Plugins</a>
-    <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
-    <a href="https://cloud.docmd.io" class="nav-link" data-i18n="nav.cloud" target="_blank" rel="noopener">docmd Cloud</a>
+    <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
+    <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
     <span class="nav-divider"></span>
-    <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
-    <a href="/#compare" class="nav-link" data-i18n="nav.compare">Compare</a>
-    <a href="https://docs.docmd.io/supporting-libraries/" class="nav-link" data-i18n="nav.libraries">Libraries</a>
-    <a href="https://cloud.docmd.io/#early-access" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Join Cloud Access</a>
+    <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Playground</a>
+    <a href="https://cloud.docmd.io/#early-access" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">docmd Cloud</a>
   </div>
 </header>`;
