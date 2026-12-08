@@ -1,5 +1,5 @@
 ---
-title: "Sitemap plugin for docmd"
+title: "Sitemap — docmd Extension"
 description: "sitemap.xml and robots.txt at the site root."
 titleAppend: false
 noStyle: true
@@ -39,7 +39,7 @@ customHead: |
       <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.10.3-beta">v0.10.3-beta</a>
     </div>
 
-    <nav class="nav-center" aria-label="Primary navigation">
+    <nav class="nav-center" aria-label="Primary">
       <a href="https://docs.docmd.io/" class="nav-link" data-i18n="nav.docs">Docs</a>
       <a href="/plugins/" class="nav-link active active-plugins" data-i18n="nav.plugins">Plugins</a>
       <div class="nav-flyout-wrap" id="nav-ecosystem-wrap">
@@ -170,109 +170,176 @@ customHead: |
 <section class="mp-detail">
   <div class="container">
     <a href="/plugins/" class="mp-detail-back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      <span data-i18n="marketplace.detail.allPlugins">All plugins</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      <span data-i18n="marketplace.detail.allPlugins">All extensions</span>
     </a>
-    <div class="mp-detail-hero">
-      <div class="mp-detail-hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
-      <div>
-        <h1 data-i18n="marketplace.plugin.sitemap.name">Sitemap</h1>
-        <p data-i18n="marketplace.plugin.sitemap.tagline">sitemap.xml and robots.txt at the site root.</p>
-        <div class="mp-detail-meta">
-          <span class="mp-card-kind mp-card-kind-builtin" data-i18n="marketplace.filter.builtin">Built-in</span>
-          <span class="mp-tag"><code>@docmd/plugin-sitemap</code></span>
+
+    <div class="mp-detail-header">
+      <div class="mp-detail-hero">
+        <div class="mp-detail-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+        <div>
+          <div class="mp-detail-title-line">
+            <h1 data-i18n="marketplace.plugin.sitemap.name">Sitemap</h1>
+            <span class="mp-badge mp-badge--core" data-i18n="marketplace.filter.builtin">Core</span>
+            <span class="mp-ver-pill" translate="no">v0.10.3</span>
+          </div>
+          <p class="mp-detail-tagline" data-i18n="marketplace.plugin.sitemap.tagline">sitemap.xml and robots.txt at the site root.</p>
         </div>
+      </div>
+
+      <div class="mp-detail-actions">
+        <a class="btn-secondary mp-action-btn" href="https://github.com/docmd-io/docmd/tree/main/packages/plugins/sitemap" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span data-i18n="marketplace.detail.source">Source</span>
+        </a>
+        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/@docmd/plugin-sitemap" target="_blank" rel="noopener" translate="no">npm ↗</a>
       </div>
     </div>
 
     <div class="mp-detail-body">
-      <div>
+      <div class="mp-detail-main">
         <div class="mp-detail-section">
           <h2 data-i18n="marketplace.detail.overview">Overview</h2>
           <p data-i18n="marketplace.plugin.sitemap.desc">Walks the rendered output and writes a standards-compliant sitemap.xml and robots.txt. Respects page-level noindex frontmatter and uses canonical URLs configured in docmd.config.json.</p>
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.installation">Installation</h2>
-          <pre class="mp-code"><code><span class="tok-cmt"># Sitemap ships with docmd — nothing to install.</span>
-<span class="tok-cmd">docmd build</span></code></pre>
-          <p class="hero-sub" style="font-size:0.85rem;">This plugin is built into docmd — nothing to install.</p>
+          <h2 data-i18n="marketplace.detail.installation">Setup &amp; configuration</h2>
+          <div class="mp-code-window">
+            <div class="mp-code-bar">
+              <span class="mp-code-file" translate="no">docmd.config.json</span>
+              <button class="mp-code-copy" data-copy-target="install-sitemap" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="marketplace.detail.copy">Copy</span>
+              </button>
+            </div>
+            <pre class="mp-code" id="install-sitemap" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>
+<span class="tok-cmt"># Optional customisation in docmd.config.json:</span>
+{
+  <span class="tok-cmd">"plugins"</span>: {
+    <span class="tok-cmd">"sitemap"</span>: {}
+  }
+}</code></pre>
+          </div>
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.permissions">Permissions</h2>
-          <p data-i18n="marketplace.detail.permissionsDesc">Runtime behaviour of this plugin during a build:</p>
-          <table class="mp-perm-table">
-            <thead><tr><th data-i18n="marketplace.perm.capability">Capability</th><th data-i18n="marketplace.perm.used">Used</th></tr></thead>
-            <tbody>
-      <tr><td data-i18n="marketplace.perm.readsProject">Reads project files</td><td><span class="mp-perm-yes" data-i18n="marketplace.perm.yes">Yes</span></td></tr>
-      <tr><td data-i18n="marketplace.perm.writesSite">Writes to site/</td><td><span class="mp-perm-yes" data-i18n="marketplace.perm.yes">Yes</span></td></tr>
-      <tr><td data-i18n="marketplace.perm.network">Network requests</td><td><span class="mp-perm-no" data-i18n="marketplace.perm.no">No</span></td></tr>
-      <tr><td data-i18n="marketplace.perm.subprocess">Runs subprocess</td><td><span class="mp-perm-no" data-i18n="marketplace.perm.no">No</span></td></tr>
-            </tbody>
-          </table>
+          <h2 data-i18n="marketplace.detail.pipeline">Compiler lifecycle hooks</h2>
+          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this extension executes inside the docmd pipeline:</p>
+          <div class="mp-pipeline" role="list" aria-label="Compiler build stages">
+            <div class="mp-pipe-step">
+              <span class="mp-pipe-idx">1</span>
+              <code translate="no">init</code>
+            </div>
+            <div class="mp-pipe-step">
+              <span class="mp-pipe-idx">2</span>
+              <code translate="no">markdown</code>
+            </div>
+            <div class="mp-pipe-step">
+              <span class="mp-pipe-idx">3</span>
+              <code translate="no">head / body</code>
+            </div>
+            <div class="mp-pipe-step">
+              <span class="mp-pipe-idx">4</span>
+              <code translate="no">assets</code>
+            </div>
+            <div class="mp-pipe-step is-active">
+              <span class="mp-pipe-idx">5</span>
+              <code translate="no">post-build</code>
+            </div>
+          </div>
+          <div class="mp-cap-list"><code class="mp-cap-pill" translate="no">post-build</code></div>
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.capabilities">Capabilities</h2>
-          <p data-i18n="marketplace.detail.capabilitiesDesc">docmd hooks this plugin registers:</p>
-          <p><code>post-build</code></p>
-        </div>
-
-        <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.tags">Tags</h2>
-          <div class="mp-card-tags"><span class="mp-tag">sitemap</span><span class="mp-tag">seo</span><span class="mp-tag">xml</span></div>
-        </div>
-
-        <div class="mp-related">
-          <h2 data-i18n="marketplace.detail.otherPlugins">Other plugins</h2>
-          <div class="mp-related-grid">
-    <a class="mp-card" href="/plugins/search/">
-      <div class="mp-card-head">
-        <div class="mp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-        <div>
-          <h3 class="mp-card-title" data-i18n="marketplace.plugin.search.name">Search</h3>
-        </div>
-      </div>
-      <p class="mp-card-desc" data-i18n="marketplace.plugin.search.tagline">Full-text search with MiniSearch, built at compile time.</p>
-    </a>
-    <a class="mp-card" href="/plugins/mdx/">
-      <div class="mp-card-head">
-        <div class="mp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
-        <div>
-          <h3 class="mp-card-title" data-i18n="marketplace.plugin.mdx.name">MDX Components</h3>
-        </div>
-      </div>
-      <p class="mp-card-desc" data-i18n="marketplace.plugin.mdx.tagline">Interactive MDX and JSX components with zero client overhead.</p>
-    </a>
-    <a class="mp-card" href="/plugins/ai/">
-      <div class="mp-card-head">
-        <div class="mp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg></div>
-        <div>
-          <h3 class="mp-card-title" data-i18n="marketplace.plugin.ai.name">AI Chat</h3>
-        </div>
-      </div>
-      <p class="mp-card-desc" data-i18n="marketplace.plugin.ai.tagline">Interactive AI chat grounded in your docs.</p>
-    </a>
+          <h2 data-i18n="marketplace.detail.permissions">Build sandbox permissions</h2>
+          <p data-i18n="marketplace.detail.permissionsDesc">Static boundary guarantees during compilation:</p>
+          <div class="mp-sandbox-grid">
+            <div class="mp-sandbox-tile is-used">
+              <span class="mp-sandbox-label" data-i18n="marketplace.perm.readsProject">Reads project files</span>
+              <span class="mp-sandbox-state mp-perm-yes" data-i18n="marketplace.perm.yes">Active</span>
+            </div>
+            <div class="mp-sandbox-tile is-used">
+              <span class="mp-sandbox-label" data-i18n="marketplace.perm.writesSite">Writes to site/</span>
+              <span class="mp-sandbox-state mp-perm-yes" data-i18n="marketplace.perm.yes">Active</span>
+            </div>
+            <div class="mp-sandbox-tile">
+              <span class="mp-sandbox-label" data-i18n="marketplace.perm.network">Network requests</span>
+              <span class="mp-sandbox-state mp-perm-no" data-i18n="marketplace.perm.no">Isolated</span>
+            </div>
+            <div class="mp-sandbox-tile">
+              <span class="mp-sandbox-label" data-i18n="marketplace.perm.subprocess">Runs subprocess</span>
+              <span class="mp-sandbox-state mp-perm-no" data-i18n="marketplace.perm.no">Isolated</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <aside class="mp-detail-aside">
-        <h3 data-i18n="marketplace.detail.package">Package</h3>
-        <dl>
-          <dt data-i18n="marketplace.detail.name">Name</dt><dd><code>@docmd/plugin-sitemap</code></dd>
-          <dt data-i18n="marketplace.detail.version">Version</dt><dd>v0.10.3</dd>
-          <dt data-i18n="marketplace.detail.kind">Kind</dt><dd><span data-i18n="marketplace.filter.builtin">Built-in</span></dd>
+      <aside class="mp-detail-aside arch-cell--dots">
+        <h3 data-i18n="marketplace.detail.package">Specification</h3>
+        <dl class="mp-spec-dl">
+          <div><dt data-i18n="marketplace.detail.name">Package</dt><dd><code translate="no">@docmd/plugin-sitemap</code></dd></div>
+          <div><dt data-i18n="marketplace.detail.version">Version</dt><dd translate="no">v0.10.3</dd></div>
+          <div><dt data-i18n="marketplace.detail.kind">Delivery</dt><dd><span data-i18n="marketplace.filter.coreTab">Core built-ins</span></dd></div>
+          <div><dt data-i18n="marketplace.detail.licence">Licence</dt><dd translate="no">MIT</dd></div>
         </dl>
-        <div class="mp-btn-row">
-          <a class="btn-primary mp-detail-btn" href="https://github.com/docmd-io/docmd/tree/main/packages/plugins/sitemap" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            <span data-i18n="marketplace.detail.source">Source</span>
-          </a>
-          <a class="btn-secondary mp-detail-btn" href="https://www.npmjs.com/package/@docmd/plugin-sitemap" target="_blank" rel="noopener">npm</a>
+        <div class="mp-aside-tags">
+          <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
+          <div class="mp-card-tags"><span class="mp-tag" translate="no">sitemap</span><span class="mp-tag" translate="no">seo</span><span class="mp-tag" translate="no">xml</span></div>
         </div>
+        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/sitemap" data-i18n="marketplace.detail.docsLink">Read plugin documentation →</a>
       </aside>
+    </div>
+
+    <div class="mp-related">
+      <h2 data-i18n="marketplace.detail.otherPlugins">Related extensions</h2>
+      <div class="mp-grid">
+      <article class="mp-card" data-slug="seo" data-name="SEO" data-desc="Meta tags, Open Graph, Twitter cards, JSON-LD." data-kind="builtin" data-cat="delivery" data-tags="seo,meta,opengraph" data-install="">
+        <div class="mp-card-top">
+          <div class="mp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <span class="mp-badge mp-badge--core" data-i18n="marketplace.filter.builtin">Core</span>
+        </div>
+        <div class="mp-card-body">
+          <h3 class="mp-card-title"><a class="mp-card-link" href="/plugins/seo/" data-i18n="marketplace.plugin.seo.name">SEO</a></h3>
+          <p class="mp-card-desc" data-i18n="marketplace.plugin.seo.tagline">Meta tags, Open Graph, Twitter cards, JSON-LD.</p>
+        </div>
+        <div class="mp-card-hooks" aria-label="Registered lifecycle hooks"><span class="mp-hook-chip" translate="no">head</span><span class="mp-hook-chip" translate="no">body</span></div>
+        <div class="mp-card-foot">
+          <code class="mp-pkg-name" translate="no">@docmd/plugin-seo</code>
+          <span class="mp-foot-built" data-i18n="marketplace.card.zeroConfig">Zero-config</span>
+        </div>
+      </article>
+      <article class="mp-card" data-slug="analytics" data-name="Analytics" data-desc="Inject analytics scripts without editing templates." data-kind="builtin" data-cat="delivery" data-tags="analytics,tracking,metrics" data-install="">
+        <div class="mp-card-top">
+          <div class="mp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <span class="mp-badge mp-badge--core" data-i18n="marketplace.filter.builtin">Core</span>
+        </div>
+        <div class="mp-card-body">
+          <h3 class="mp-card-title"><a class="mp-card-link" href="/plugins/analytics/" data-i18n="marketplace.plugin.analytics.name">Analytics</a></h3>
+          <p class="mp-card-desc" data-i18n="marketplace.plugin.analytics.tagline">Inject analytics scripts without editing templates.</p>
+        </div>
+        <div class="mp-card-hooks" aria-label="Registered lifecycle hooks"><span class="mp-hook-chip" translate="no">head</span><span class="mp-hook-chip" translate="no">body</span></div>
+        <div class="mp-card-foot">
+          <code class="mp-pkg-name" translate="no">@docmd/plugin-analytics</code>
+          <span class="mp-foot-built" data-i18n="marketplace.card.zeroConfig">Zero-config</span>
+        </div>
+      </article>
+      <article class="mp-card mp-card--addon" data-slug="pwa" data-name="PWA" data-desc="Service worker, manifest, and offline caching." data-kind="installable" data-cat="delivery" data-tags="pwa,offline,service-worker" data-install="docmd add pwa">
+        <div class="mp-card-top">
+          <div class="mp-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></div>
+          <span class="mp-badge mp-badge--addon" data-i18n="marketplace.filter.installable">Add-on</span>
+        </div>
+        <div class="mp-card-body">
+          <h3 class="mp-card-title"><a class="mp-card-link" href="/plugins/pwa/" data-i18n="marketplace.plugin.pwa.name">PWA</a></h3>
+          <p class="mp-card-desc" data-i18n="marketplace.plugin.pwa.tagline">Service worker, manifest, and offline caching.</p>
+        </div>
+        <div class="mp-card-hooks" aria-label="Registered lifecycle hooks"><span class="mp-hook-chip" translate="no">assets</span><span class="mp-hook-chip" translate="no">post-build</span></div>
+        <div class="mp-card-foot">
+          <code class="mp-pkg-name" translate="no">@docmd/plugin-pwa</code>
+          <button type="button" class="mp-inline-cmd" onclick="copyCmd(this)" data-cmd="docmd add pwa" aria-label="Copy docmd add pwa"><span translate="no">$ docmd add pwa</span></button>
+        </div>
+      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -287,7 +354,7 @@ customHead: |
           </span>
           <span class="nav-logo-word" translate="no">docmd</span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Open-source documentation compiler for humans and machines.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Open-source documentation compiler built for readers and machines.</p>
         <div class="footer-socials">
           <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" aria-label="GitHub">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>

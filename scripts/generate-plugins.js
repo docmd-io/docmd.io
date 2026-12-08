@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
  * Reads data/plugins.json and generates:
- *   - docs/plugins.md                  (marketplace listing, English)
- *   - docs/plugins/<slug>.md           (detail page, one per plugin, English)
+ *   - docs/plugins.md                  (extensions registry listing, English)
+ *   - docs/plugins/<slug>.md           (architectural spec page per extension, English)
  *
- * Populates translation keys for plugins and the marketplace into assets/i18n/*.json
+ * Populates translation keys for plugins and the registry into assets/i18n/*.json
  * for all 7 supported locales (en, de, es, fr, ja, ru, zh).
- * docmd stringMode and rewrite-links cleanly localize these via data-i18n.
  *
  * Run as part of predev / prebuild so docmd picks up generated files.
  */
@@ -43,327 +42,425 @@ const footerNote = require('../templates/footer-note.js');
 
 const LOCALES = ['en', 'de', 'es', 'fr', 'ja', 'ru', 'zh'];
 
+const CATEGORY_BY_SLUG = {
+  search: 'ai-search',
+  ai: 'ai-search',
+  llms: 'ai-search',
+  okf: 'ai-search',
+  mdx: 'authoring',
+  playground: 'authoring',
+  iconify: 'authoring',
+  math: 'authoring',
+  openapi: 'specs',
+  mermaid: 'specs',
+  seo: 'delivery',
+  sitemap: 'delivery',
+  analytics: 'delivery',
+  pwa: 'delivery',
+  git: 'workflow',
+  threads: 'workflow'
+};
+
+function resolveCategory(p) {
+  if (CATEGORY_BY_SLUG[p.slug]) return CATEGORY_BY_SLUG[p.slug];
+  const tags = (p.tags || []).join(' ').toLowerCase();
+  if (/(ai|search|llm|rag|agent)/.test(tags)) return 'ai-search';
+  if (/(openapi|swagger|diagram|mermaid)/.test(tags)) return 'specs';
+  if (/(seo|sitemap|pwa|offline|analytics)/.test(tags)) return 'delivery';
+  if (/(git|comment|thread|review)/.test(tags)) return 'workflow';
+  return 'authoring';
+}
+
 const MARKETPLACE_I18N = {
   en: {
-    'marketplace.title': 'Plugin marketplace.',
-    'marketplace.sub': 'Every official plugin for docmd in one place. Built-ins ship with the core and prune automatically when unused. Installable plugins add in one command.',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> tags',
-    'marketplace.search.placeholder': 'Search plugins…',
+    'marketplace.eyebrow': 'Official Extensions Registry',
+    'marketplace.title': 'Built into the compiler.<br><span class="display-sub">Extendable in one command.</span>',
+    'marketplace.sub': 'Core capabilities compile directly inside docmd and tree-shake to 0 KB when unused. Optional CLI add-ons install and register in docmd.config.json in seconds.',
+    'marketplace.terminal.title': 'Quick-add CLI',
+    'marketplace.terminal.hint': 'Hover any add-on to preview',
+    'marketplace.submitPlugin': 'Submit a plugin ↗',
+    'marketplace.search.placeholder': 'Filter extensions by name, hook, or capability…',
+    'marketplace.filter.all': 'All',
     'marketplace.filter.type': 'Type',
-    'marketplace.filter.builtin': 'Built-in',
-    'marketplace.filter.installable': 'Installable',
-    'marketplace.filter.core': 'Built-in',
-    'marketplace.filter.optional': 'Installable',
+    'marketplace.filter.builtin': 'Core',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Core',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': 'Core built-ins',
+    'marketplace.filter.addonTab': 'CLI add-ons',
+    'marketplace.cat.all': 'All capabilities',
+    'marketplace.cat.aiSearch': 'Search & AI',
+    'marketplace.cat.authoring': 'Authoring & UI',
+    'marketplace.cat.specs': 'APIs & Diagrams',
+    'marketplace.cat.delivery': 'SEO & Offline',
+    'marketplace.cat.workflow': 'Git & Review',
+    'marketplace.card.zeroConfig': 'Zero-config',
     'marketplace.filter.tags': 'Tags',
-    'marketplace.filter.clear': 'Clear filters',
+    'marketplace.filter.clear': 'Reset',
     'marketplace.filter.showing': 'Showing',
     'marketplace.filter.of': 'of',
-    'marketplace.filter.contribute': 'Want to list your plugin? Open a PR adding it to <code>data/plugins.json</code>.',
-    'marketplace.filter.empty': 'No plugins match the current filters.',
-    'marketplace.core': 'Built-in',
-    'marketplace.detail.allPlugins': 'All plugins',
+    'marketplace.filter.empty': 'No extensions match your current filter.',
+    'marketplace.core': 'Core',
+    'marketplace.detail.allPlugins': 'All extensions',
     'marketplace.detail.overview': 'Overview',
-    'marketplace.detail.installation': 'Installation',
-    'marketplace.detail.permissions': 'Permissions',
-    'marketplace.detail.permissionsDesc': 'Runtime behaviour of this plugin during a build:',
+    'marketplace.detail.installation': 'Setup & configuration',
+    'marketplace.detail.pipeline': 'Compiler lifecycle hooks',
+    'marketplace.detail.pipelineDesc': 'Build stages where this extension executes inside the docmd pipeline:',
+    'marketplace.detail.permissions': 'Build sandbox permissions',
+    'marketplace.detail.permissionsDesc': 'Static boundary guarantees during compilation:',
     'marketplace.detail.capabilities': 'Capabilities',
     'marketplace.detail.capabilitiesDesc': 'docmd hooks this plugin registers:',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Other plugins',
-    'marketplace.detail.package': 'Package',
-    'marketplace.detail.name': 'Name',
+    'marketplace.detail.otherPlugins': 'Related extensions',
+    'marketplace.detail.package': 'Specification',
+    'marketplace.detail.name': 'Package',
     'marketplace.detail.version': 'Version',
-    'marketplace.detail.kind': 'Kind',
+    'marketplace.detail.kind': 'Delivery',
+    'marketplace.detail.licence': 'Licence',
     'marketplace.detail.source': 'Source',
+    'marketplace.detail.docsLink': 'Read plugin documentation →',
     'marketplace.detail.copy': 'Copy',
-    'marketplace.perm.capability': 'Capability',
-    'marketplace.perm.used': 'Used',
     'marketplace.perm.readsProject': 'Reads project files',
     'marketplace.perm.writesSite': 'Writes to site/',
     'marketplace.perm.network': 'Network requests',
     'marketplace.perm.subprocess': 'Runs subprocess',
-    'marketplace.perm.yes': 'Yes',
-    'marketplace.perm.no': 'No',
-    'plugins.explore.cta': 'Explore Plugin Marketplace',
-    'plugins.mobile.cta': 'Explore Plugin Marketplace'
+    'marketplace.perm.yes': 'Active',
+    'marketplace.perm.no': 'Isolated',
+    'plugins.explore.cta': 'Explore Extensions',
+    'plugins.mobile.cta': 'Explore Extensions'
   },
   de: {
-    'marketplace.title': 'Plugin-Marketplace.',
-    'marketplace.sub': 'Alle offiziellen Plugins für docmd an einem Ort. Integrierte Funktionen werden mit dem Core ausgeliefert. Installierbare Plugins lassen sich mit einem Befehl hinzufügen. Nach Tag oder Funktion filtern, um Installationsanleitungen und Berechtigungen anzuzeigen.',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> Plugins`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> Tags',
-    'marketplace.search.placeholder': 'Plugins durchsuchen…',
+    'marketplace.eyebrow': 'Offizielles Erweiterungs-Verzeichnis',
+    'marketplace.title': 'Im Compiler integriert.<br><span class="display-sub">Mit einem Befehl erweiterbar.</span>',
+    'marketplace.sub': 'Kernfunktionen kompilieren direkt in docmd mit 0 KB Overhead bei Nichtgebrauch. Optionale CLI-Add-ons werden in Sekunden installiert und registriert.',
+    'marketplace.terminal.title': 'Schnellinstallation',
+    'marketplace.terminal.hint': 'Add-on für Vorschau überfahren',
+    'marketplace.submitPlugin': 'Plugin einreichen ↗',
+    'marketplace.search.placeholder': 'Nach Name, Hook oder Funktion filtern…',
+    'marketplace.filter.all': 'Alle',
     'marketplace.filter.type': 'Typ',
-    'marketplace.filter.builtin': 'Integriert',
-    'marketplace.filter.installable': 'Installierbar',
-    'marketplace.filter.core': 'Integriert',
-    'marketplace.filter.optional': 'Installierbar',
+    'marketplace.filter.builtin': 'Kern',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Kern',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': 'Integriert',
+    'marketplace.filter.addonTab': 'CLI-Add-ons',
+    'marketplace.cat.all': 'Alle Bereiche',
+    'marketplace.cat.aiSearch': 'Suche & KI',
+    'marketplace.cat.authoring': 'Markdown & UI',
+    'marketplace.cat.specs': 'APIs & Diagramme',
+    'marketplace.cat.delivery': 'SEO & Offline',
+    'marketplace.cat.workflow': 'Git & Review',
+    'marketplace.card.zeroConfig': 'Zero-Config',
     'marketplace.filter.tags': 'Tags',
-    'marketplace.filter.clear': 'Filter zurücksetzen',
+    'marketplace.filter.clear': 'Zurücksetzen',
     'marketplace.filter.showing': 'Zeige',
     'marketplace.filter.of': 'von',
-    'marketplace.filter.contribute': 'Möchten Sie Ihr Plugin listen? Öffnen Sie einen PR und fügen Sie es zu <code>data/plugins.json</code> hinzu.',
-    'marketplace.filter.empty': 'Keine Plugins entsprechen den aktuellen Filtern.',
-    'marketplace.core': 'Integriert',
-    'marketplace.detail.allPlugins': 'Alle Plugins',
+    'marketplace.filter.empty': 'Keine Erweiterungen entsprechen dem aktuellen Filter.',
+    'marketplace.core': 'Kern',
+    'marketplace.detail.allPlugins': 'Alle Erweiterungen',
     'marketplace.detail.overview': 'Übersicht',
-    'marketplace.detail.installation': 'Installation',
-    'marketplace.detail.permissions': 'Berechtigungen',
-    'marketplace.detail.permissionsDesc': 'Laufzeitverhalten dieses Plugins während des Builds:',
-    'marketplace.detail.capabilities': 'Funktionen',
-    'marketplace.detail.capabilitiesDesc': 'docmd-Hooks, die dieses Plugin registriert:',
+    'marketplace.detail.installation': 'Installation & Konfiguration',
+    'marketplace.detail.pipeline': 'Compiler-Lifecycle-Hooks',
+    'marketplace.detail.pipelineDesc': 'Build-Phasen, in denen diese Erweiterung ausgeführt wird:',
+    'marketplace.detail.permissions': 'Build-Sandbox-Berechtigungen',
+    'marketplace.detail.permissionsDesc': 'Statische Sicherheitsgrenzen während der Kompilierung:',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Weitere Plugins',
-    'marketplace.detail.package': 'Paket',
-    'marketplace.detail.name': 'Name',
+    'marketplace.detail.otherPlugins': 'Verwandte Erweiterungen',
+    'marketplace.detail.package': 'Spezifikation',
+    'marketplace.detail.name': 'Paket',
     'marketplace.detail.version': 'Version',
-    'marketplace.detail.kind': 'Art',
-    'marketplace.detail.source': 'Quelle',
+    'marketplace.detail.kind': 'Bereitstellung',
+    'marketplace.detail.licence': 'Lizenz',
+    'marketplace.detail.source': 'Quellcode',
+    'marketplace.detail.docsLink': 'Plugin-Dokumentation lesen →',
     'marketplace.detail.copy': 'Kopieren',
-    'marketplace.perm.capability': 'Funktion',
-    'marketplace.perm.used': 'Verwendet',
     'marketplace.perm.readsProject': 'Liest Projektdateien',
     'marketplace.perm.writesSite': 'Schreibt in site/',
     'marketplace.perm.network': 'Netzwerkanfragen',
-    'marketplace.perm.subprocess': 'Führt Subprozesse aus',
-    'marketplace.perm.yes': 'Ja',
-    'marketplace.perm.no': 'Nein',
-    'plugins.explore.cta': 'Plugin-Marketplace erkunden',
-    'plugins.mobile.cta': 'Plugin-Marketplace erkunden'
+    'marketplace.perm.subprocess': 'Startet Subprozesse',
+    'marketplace.perm.yes': 'Aktiv',
+    'marketplace.perm.no': 'Isoliert',
+    'plugins.explore.cta': 'Erweiterungen entdecken',
+    'plugins.mobile.cta': 'Erweiterungen entdecken'
   },
   es: {
-    'marketplace.title': 'Marketplace de plugins.',
-    'marketplace.sub': 'Todos los plugins oficiales de docmd en un solo lugar. Los integrados vienen con el núcleo. Los plugins instalables se agregan con un comando. Filtra por etiqueta o capacidad para ver las instrucciones y los permisos.',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> etiquetas',
-    'marketplace.search.placeholder': 'Buscar plugins…',
+    'marketplace.eyebrow': 'Registro Oficial de Extensiones',
+    'marketplace.title': 'Integrado en el compilador.<br><span class="display-sub">Ampliable con un solo comando.</span>',
+    'marketplace.sub': 'Las capacidades base compilan dentro de docmd con 0 KB si no se usan. Los complementos CLI opcionales se instalan y registran en segundos.',
+    'marketplace.terminal.title': 'Instalación rápida CLI',
+    'marketplace.terminal.hint': 'Pasa el cursor sobre un add-on',
+    'marketplace.submitPlugin': 'Enviar un plugin ↗',
+    'marketplace.search.placeholder': 'Filtrar por nombre, hook o capacidad…',
+    'marketplace.filter.all': 'Todos',
     'marketplace.filter.type': 'Tipo',
-    'marketplace.filter.builtin': 'Integrado',
-    'marketplace.filter.installable': 'Instalable',
-    'marketplace.filter.core': 'Integrado',
-    'marketplace.filter.optional': 'Instalable',
+    'marketplace.filter.builtin': 'Core',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Core',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': 'Integrados',
+    'marketplace.filter.addonTab': 'Add-ons CLI',
+    'marketplace.cat.all': 'Todas las áreas',
+    'marketplace.cat.aiSearch': 'Búsqueda e IA',
+    'marketplace.cat.authoring': 'Autoría y UI',
+    'marketplace.cat.specs': 'APIs y Diagramas',
+    'marketplace.cat.delivery': 'SEO y Offline',
+    'marketplace.cat.workflow': 'Git y Revisión',
+    'marketplace.card.zeroConfig': 'Zero-config',
     'marketplace.filter.tags': 'Etiquetas',
-    'marketplace.filter.clear': 'Limpiar filtros',
+    'marketplace.filter.clear': 'Restablecer',
     'marketplace.filter.showing': 'Mostrando',
     'marketplace.filter.of': 'de',
-    'marketplace.filter.contribute': '¿Quieres incluir tu plugin? Abre un PR agregándolo a <code>data/plugins.json</code>.',
-    'marketplace.filter.empty': 'Ningún plugin coincide con los filtros actuales.',
-    'marketplace.core': 'Integrado',
-    'marketplace.detail.allPlugins': 'Todos los plugins',
+    'marketplace.filter.empty': 'Ninguna extensión coincide con el filtro actual.',
+    'marketplace.core': 'Core',
+    'marketplace.detail.allPlugins': 'Todas las extensiones',
     'marketplace.detail.overview': 'Descripción general',
-    'marketplace.detail.installation': 'Instalación',
-    'marketplace.detail.permissions': 'Permisos',
-    'marketplace.detail.permissionsDesc': 'Comportamiento en tiempo de ejecución durante la compilación:',
-    'marketplace.detail.capabilities': 'Capacidades',
-    'marketplace.detail.capabilitiesDesc': 'Hooks de docmd que registra este plugin:',
+    'marketplace.detail.installation': 'Instalación y configuración',
+    'marketplace.detail.pipeline': 'Hooks del ciclo de compilación',
+    'marketplace.detail.pipelineDesc': 'Etapas de compilación donde interviene esta extensión:',
+    'marketplace.detail.permissions': 'Permisos de compilación',
+    'marketplace.detail.permissionsDesc': 'Garantías de aislamiento durante el build:',
     'marketplace.detail.tags': 'Etiquetas',
-    'marketplace.detail.otherPlugins': 'Otros plugins',
-    'marketplace.detail.package': 'Paquete',
-    'marketplace.detail.name': 'Nombre',
+    'marketplace.detail.otherPlugins': 'Extensiones relacionadas',
+    'marketplace.detail.package': 'Especificación',
+    'marketplace.detail.name': 'Paquete',
     'marketplace.detail.version': 'Versión',
-    'marketplace.detail.kind': 'Tipo',
-    'marketplace.detail.source': 'Fuente',
+    'marketplace.detail.kind': 'Entrega',
+    'marketplace.detail.licence': 'Licencia',
+    'marketplace.detail.source': 'Código',
+    'marketplace.detail.docsLink': 'Leer documentación del plugin →',
     'marketplace.detail.copy': 'Copiar',
-    'marketplace.perm.capability': 'Capacidad',
-    'marketplace.perm.used': 'Usado',
     'marketplace.perm.readsProject': 'Lee archivos del proyecto',
     'marketplace.perm.writesSite': 'Escribe en site/',
     'marketplace.perm.network': 'Peticiones de red',
     'marketplace.perm.subprocess': 'Ejecuta subprocesos',
-    'marketplace.perm.yes': 'Sí',
-    'marketplace.perm.no': 'No',
-    'plugins.explore.cta': 'Explorar Marketplace de plugins',
-    'plugins.mobile.cta': 'Explorar Marketplace de plugins'
+    'marketplace.perm.yes': 'Activo',
+    'marketplace.perm.no': 'Aislado',
+    'plugins.explore.cta': 'Explorar extensiones',
+    'plugins.mobile.cta': 'Explorar extensiones'
   },
   fr: {
-    'marketplace.title': 'Marketplace des plugins.',
-    'marketplace.sub': 'Tous les plugins officiels pour docmd en un seul endroit. Les plugins intégrés sont fournis avec le core. Les plugins installables s\'ajoutent en une commande. Filtrez par tag ou capacité pour afficher les détails et permissions.',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> plugins`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> tags',
-    'marketplace.search.placeholder': 'Rechercher des plugins…',
+    'marketplace.eyebrow': 'Registre Officiel des Extensions',
+    'marketplace.title': 'Intégré au compilateur.<br><span class="display-sub">Extensible en une commande.</span>',
+    'marketplace.sub': 'Les fonctions natives compilent dans docmd et pèsent 0 Ko lorsqu\'inutilisées. Les modules CLI s\'ajoutent dans docmd.config.json en quelques secondes.',
+    'marketplace.terminal.title': 'Ajout rapide CLI',
+    'marketplace.terminal.hint': 'Survolez un module pour prévisualiser',
+    'marketplace.submitPlugin': 'Soumettre un plugin ↗',
+    'marketplace.search.placeholder': 'Filtrer par nom, hook ou capacité…',
+    'marketplace.filter.all': 'Tous',
     'marketplace.filter.type': 'Type',
-    'marketplace.filter.builtin': 'Intégré',
-    'marketplace.filter.installable': 'Installable',
-    'marketplace.filter.core': 'Intégré',
-    'marketplace.filter.optional': 'Installable',
+    'marketplace.filter.builtin': 'Core',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Core',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': 'Intégrés',
+    'marketplace.filter.addonTab': 'Modules CLI',
+    'marketplace.cat.all': 'Toutes capacités',
+    'marketplace.cat.aiSearch': 'Recherche & IA',
+    'marketplace.cat.authoring': 'Rédaction & UI',
+    'marketplace.cat.specs': 'APIs & Diagrammes',
+    'marketplace.cat.delivery': 'SEO & Hors-ligne',
+    'marketplace.cat.workflow': 'Git & Revue',
+    'marketplace.card.zeroConfig': 'Zéro-config',
     'marketplace.filter.tags': 'Tags',
-    'marketplace.filter.clear': 'Effacer les filtres',
-    'marketplace.filter.showing': 'Affichage de',
+    'marketplace.filter.clear': 'Réinitialiser',
+    'marketplace.filter.showing': 'Affichage',
     'marketplace.filter.of': 'sur',
-    'marketplace.filter.contribute': 'Vous voulez lister votre plugin ? Ouvrez une PR en l\'ajoutant à <code>data/plugins.json</code>.',
-    'marketplace.filter.empty': 'Aucun plugin ne correspond aux filtres actuels.',
-    'marketplace.core': 'Intégré',
-    'marketplace.detail.allPlugins': 'Tous les plugins',
+    'marketplace.filter.empty': 'Aucune extension ne correspond au filtre actuel.',
+    'marketplace.core': 'Core',
+    'marketplace.detail.allPlugins': 'Toutes les extensions',
     'marketplace.detail.overview': 'Aperçu',
-    'marketplace.detail.installation': 'Installation',
-    'marketplace.detail.permissions': 'Autorisations',
-    'marketplace.detail.permissionsDesc': 'Comportement d\'exécution de ce plugin lors du build :',
-    'marketplace.detail.capabilities': 'Capacités',
-    'marketplace.detail.capabilitiesDesc': 'Hooks docmd enregistrés par ce plugin :',
+    'marketplace.detail.installation': 'Installation et configuration',
+    'marketplace.detail.pipeline': 'Hooks du cycle de compilation',
+    'marketplace.detail.pipelineDesc': 'Étapes du build où cette extension intervient :',
+    'marketplace.detail.permissions': 'Permissions du bac à sable',
+    'marketplace.detail.permissionsDesc': 'Garanties d\'isolation pendant la compilation :',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Autres plugins',
-    'marketplace.detail.package': 'Paquet',
-    'marketplace.detail.name': 'Nom',
+    'marketplace.detail.otherPlugins': 'Extensions associées',
+    'marketplace.detail.package': 'Spécification',
+    'marketplace.detail.name': 'Paquet',
     'marketplace.detail.version': 'Version',
-    'marketplace.detail.kind': 'Type',
+    'marketplace.detail.kind': 'Distribution',
+    'marketplace.detail.licence': 'Licence',
     'marketplace.detail.source': 'Source',
+    'marketplace.detail.docsLink': 'Lire la documentation du plugin →',
     'marketplace.detail.copy': 'Copier',
-    'marketplace.perm.capability': 'Capacité',
-    'marketplace.perm.used': 'Utilisé',
     'marketplace.perm.readsProject': 'Lit les fichiers du projet',
     'marketplace.perm.writesSite': 'Écrit dans site/',
     'marketplace.perm.network': 'Requêtes réseau',
-    'marketplace.perm.subprocess': 'Exécute des sous-processus',
-    'marketplace.perm.yes': 'Oui',
-    'marketplace.perm.no': 'Non',
-    'plugins.explore.cta': 'Explorer la Marketplace des plugins',
-    'plugins.mobile.cta': 'Explorer la Marketplace des plugins'
+    'marketplace.perm.subprocess': 'Exécute un sous-processus',
+    'marketplace.perm.yes': 'Actif',
+    'marketplace.perm.no': 'Isolé',
+    'plugins.explore.cta': 'Explorer les extensions',
+    'plugins.mobile.cta': 'Explorer les extensions'
   },
   ja: {
-    'marketplace.title': 'プラグインマーケットプレイス。',
-    'marketplace.sub': 'docmd のすべての公式プラグインを一箇所に。ビルトインはコアに同梱され、インストール可能なプラグインは1つのコマンドで追加できます。タグや機能で絞り込み、インストール手順や権限一覧を確認できます。',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> プラグイン`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> タグ',
-    'marketplace.search.placeholder': 'プラグインを検索…',
-    'marketplace.filter.type': 'タイプ',
-    'marketplace.filter.builtin': 'ビルトイン',
-    'marketplace.filter.installable': 'インストール可能',
-    'marketplace.filter.core': 'ビルトイン',
-    'marketplace.filter.optional': 'インストール可能',
+    'marketplace.eyebrow': '公式エクステンション・レジストリ',
+    'marketplace.title': 'コンパイラに標準統合。<br><span class="display-sub">1コマンドで自在に拡張。</span>',
+    'marketplace.sub': 'コア機能は docmd に内蔵され、未使用時は 0 KB に最適化されます。追加アドオンも CLI 1つでインストールと設定が完了します。',
+    'marketplace.terminal.title': 'クイック追加 CLI',
+    'marketplace.terminal.hint': 'アドオンにホバーしてコマンド確認',
+    'marketplace.submitPlugin': 'プラグインを登録 ↗',
+    'marketplace.search.placeholder': '名前、フック、機能でフィルタ…',
+    'marketplace.filter.all': 'すべて',
+    'marketplace.filter.type': '種別',
+    'marketplace.filter.builtin': 'Core',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Core',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': '標準ビルトイン',
+    'marketplace.filter.addonTab': 'CLI アドオン',
+    'marketplace.cat.all': 'すべての機能',
+    'marketplace.cat.aiSearch': '検索 & AI',
+    'marketplace.cat.authoring': '執筆 & UI',
+    'marketplace.cat.specs': 'API & 図解',
+    'marketplace.cat.delivery': 'SEO & オフライン',
+    'marketplace.cat.workflow': 'Git & レビュー',
+    'marketplace.card.zeroConfig': '設定不要',
     'marketplace.filter.tags': 'タグ',
-    'marketplace.filter.clear': 'フィルターをクリア',
-    'marketplace.filter.showing': '表示中',
+    'marketplace.filter.clear': 'リセット',
+    'marketplace.filter.showing': '表示',
     'marketplace.filter.of': '/',
-    'marketplace.filter.contribute': 'プラグインを掲載したいですか？<code>data/plugins.json</code> に追加してPRを作成してください。',
-    'marketplace.filter.empty': '現在のフィルターに一致するプラグインはありません。',
-    'marketplace.core': 'ビルトイン',
-    'marketplace.detail.allPlugins': 'すべてのプラグイン',
+    'marketplace.filter.empty': '条件に一致する拡張機能が見つかりません。',
+    'marketplace.core': 'Core',
+    'marketplace.detail.allPlugins': 'すべての拡張機能',
     'marketplace.detail.overview': '概要',
-    'marketplace.detail.installation': 'インストール',
-    'marketplace.detail.permissions': '権限',
-    'marketplace.detail.permissionsDesc': 'ビルド中のこのプラグインの実行時動作:',
-    'marketplace.detail.capabilities': '機能',
-    'marketplace.detail.capabilitiesDesc': 'このプラグインが登録するdocmdフック:',
+    'marketplace.detail.installation': 'セットアップと設定',
+    'marketplace.detail.pipeline': 'コンパイラ・ライフサイクルフック',
+    'marketplace.detail.pipelineDesc': 'ビルドパイプライン内で実行されるステージ:',
+    'marketplace.detail.permissions': 'ビルド・サンドボックス権限',
+    'marketplace.detail.permissionsDesc': 'コンパイル時の動作境界:',
     'marketplace.detail.tags': 'タグ',
-    'marketplace.detail.otherPlugins': 'その他のプラグイン',
-    'marketplace.detail.package': 'パッケージ',
-    'marketplace.detail.name': '名前',
+    'marketplace.detail.otherPlugins': '関連する拡張機能',
+    'marketplace.detail.package': '仕様',
+    'marketplace.detail.name': 'パッケージ',
     'marketplace.detail.version': 'バージョン',
-    'marketplace.detail.kind': '種別',
+    'marketplace.detail.kind': '提供形態',
+    'marketplace.detail.licence': 'ライセンス',
     'marketplace.detail.source': 'ソース',
+    'marketplace.detail.docsLink': 'プラグインのドキュメントを読む →',
     'marketplace.detail.copy': 'コピー',
-    'marketplace.perm.capability': '機能',
-    'marketplace.perm.used': '使用',
-    'marketplace.perm.readsProject': 'プロジェクトファイルの読み取り',
+    'marketplace.perm.readsProject': 'プロジェクト読み取り',
     'marketplace.perm.writesSite': 'site/ への書き込み',
-    'marketplace.perm.network': 'ネットワークリクエスト',
-    'marketplace.perm.subprocess': 'サブプロセスの実行',
-    'marketplace.perm.yes': 'はい',
-    'marketplace.perm.no': 'いいえ',
-    'plugins.explore.cta': 'プラグインマーケットプレイスを見る',
-    'plugins.mobile.cta': 'プラグインマーケットプレイスを見る'
+    'marketplace.perm.network': 'ネットワーク通信',
+    'marketplace.perm.subprocess': 'サブプロセス実行',
+    'marketplace.perm.yes': '使用',
+    'marketplace.perm.no': '分離',
+    'plugins.explore.cta': '拡張機能を見る',
+    'plugins.mobile.cta': '拡張機能を見る'
   },
   ru: {
-    'marketplace.title': 'Маркетплейс плагинов.',
-    'marketplace.sub': 'Все официальные плагины для docmd в одном месте. Встроенные поставляются с ядром. Устанавливаемые плагины добавляются одной командой. Фильтруйте по тегам и возможностям для просмотра инструкций и таблицы разрешений.',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> плагинов`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> тегов',
-    'marketplace.search.placeholder': 'Поиск плагинов…',
+    'marketplace.eyebrow': 'Официальный реестр расширений',
+    'marketplace.title': 'Встроено в компилятор.<br><span class="display-sub">Расширяется одной командой.</span>',
+    'marketplace.sub': 'Базовые модули встроены в ядро docmd и не добавляют ни байта, если не используются. Дополнительные CLI-аддоны подключаются за секунды.',
+    'marketplace.terminal.title': 'Быстрая установка CLI',
+    'marketplace.terminal.hint': 'Наведите на аддон для предпросмотра',
+    'marketplace.submitPlugin': 'Предложить плагин ↗',
+    'marketplace.search.placeholder': 'Фильтр по имени, хуку или функции…',
+    'marketplace.filter.all': 'Все',
     'marketplace.filter.type': 'Тип',
-    'marketplace.filter.builtin': 'Встроенный',
-    'marketplace.filter.installable': 'Устанавливаемый',
-    'marketplace.filter.core': 'Встроенный',
-    'marketplace.filter.optional': 'Устанавливаемый',
+    'marketplace.filter.builtin': 'Core',
+    'marketplace.filter.installable': 'Add-on',
+    'marketplace.filter.core': 'Core',
+    'marketplace.filter.optional': 'Add-on',
+    'marketplace.filter.coreTab': 'Встроенные',
+    'marketplace.filter.addonTab': 'CLI-аддоны',
+    'marketplace.cat.all': 'Все возможности',
+    'marketplace.cat.aiSearch': 'Поиск и ИИ',
+    'marketplace.cat.authoring': 'Разметка и UI',
+    'marketplace.cat.specs': 'API и Диаграммы',
+    'marketplace.cat.delivery': 'SEO и Офлайн',
+    'marketplace.cat.workflow': 'Git и Ревью',
+    'marketplace.card.zeroConfig': 'Zero-config',
     'marketplace.filter.tags': 'Теги',
-    'marketplace.filter.clear': 'Сбросить фильтры',
+    'marketplace.filter.clear': 'Сбросить',
     'marketplace.filter.showing': 'Показано',
     'marketplace.filter.of': 'из',
-    'marketplace.filter.contribute': 'Хотите добавить свой плагин? Создайте PR с добавлением в <code>data/plugins.json</code>.',
-    'marketplace.filter.empty': 'Нет плагинов, соответствующих выбранным фильтрам.',
-    'marketplace.core': 'Встроенный',
-    'marketplace.detail.allPlugins': 'Все плагины',
+    'marketplace.filter.empty': 'Нет расширений, подходящих под выбранный фильтр.',
+    'marketplace.core': 'Core',
+    'marketplace.detail.allPlugins': 'Все расширения',
     'marketplace.detail.overview': 'Обзор',
-    'marketplace.detail.installation': 'Установка',
-    'marketplace.detail.permissions': 'Разрешения',
-    'marketplace.detail.permissionsDesc': 'Поведение плагина во время сборки:',
-    'marketplace.detail.capabilities': 'Возможности',
-    'marketplace.detail.capabilitiesDesc': 'Хуки docmd, которые регистрирует этот плагин:',
+    'marketplace.detail.installation': 'Установка и настройка',
+    'marketplace.detail.pipeline': 'Хуки цикла компиляции',
+    'marketplace.detail.pipelineDesc': 'Этапы сборки, на которых выполняется расширение:',
+    'marketplace.detail.permissions': 'Разрешения песочницы сборки',
+    'marketplace.detail.permissionsDesc': 'Гарантии изоляции во время компиляции:',
     'marketplace.detail.tags': 'Теги',
-    'marketplace.detail.otherPlugins': 'Другие плагины',
-    'marketplace.detail.package': 'Пакет',
-    'marketplace.detail.name': 'Название',
+    'marketplace.detail.otherPlugins': 'Похожие расширения',
+    'marketplace.detail.package': 'Спецификация',
+    'marketplace.detail.name': 'Пакет',
     'marketplace.detail.version': 'Версия',
-    'marketplace.detail.kind': 'Тип',
-    'marketplace.detail.source': 'Исходный код',
+    'marketplace.detail.kind': 'Поставка',
+    'marketplace.detail.licence': 'Лицензия',
+    'marketplace.detail.source': 'Код',
+    'marketplace.detail.docsLink': 'Документация плагина →',
     'marketplace.detail.copy': 'Копировать',
-    'marketplace.perm.capability': 'Возможность',
-    'marketplace.perm.used': 'Используется',
     'marketplace.perm.readsProject': 'Чтение файлов проекта',
     'marketplace.perm.writesSite': 'Запись в site/',
     'marketplace.perm.network': 'Сетевые запросы',
     'marketplace.perm.subprocess': 'Запуск подпроцессов',
-    'marketplace.perm.yes': 'Да',
-    'marketplace.perm.no': 'Нет',
-    'plugins.explore.cta': 'Исследовать маркетплейс плагинов',
-    'plugins.mobile.cta': 'Исследовать маркетплейс плагинов'
+    'marketplace.perm.yes': 'Активно',
+    'marketplace.perm.no': 'Изолировано',
+    'plugins.explore.cta': 'Открыть расширения',
+    'plugins.mobile.cta': 'Открыть расширения'
   },
   zh: {
-    'marketplace.title': '插件市场。',
-    'marketplace.sub': 'docmd 的所有官方插件汇聚于此。内置插件随核心分发，可安装插件一键添加。支持按标签或功能筛选，点击查看安装说明与完整权限表。',
-    'marketplace.stats.plugins': `<strong>${plugins.length}</strong> 个插件`,
-    'marketplace.stats.tags': '<strong>{tagsCount}</strong> 个标签',
-    'marketplace.search.placeholder': '搜索插件…',
+    'marketplace.eyebrow': '官方扩展注册表',
+    'marketplace.title': '原生内建于编译器。<br><span class="display-sub">一行命令按需扩展。</span>',
+    'marketplace.sub': '核心能力随 docmd 编译器直接分发，未使用时自动摇树优化至 0 KB。可选 CLI 扩展只需一行命令即可安装并写入 docmd.config.json。',
+    'marketplace.terminal.title': 'CLI 快速安装',
+    'marketplace.terminal.hint': '悬停任意扩展预览命令',
+    'marketplace.submitPlugin': '提交扩展插件 ↗',
+    'marketplace.search.placeholder': '按名称、编译钩子或功能筛选…',
+    'marketplace.filter.all': '全部',
     'marketplace.filter.type': '类型',
-    'marketplace.filter.builtin': '内置',
-    'marketplace.filter.installable': '可安装',
-    'marketplace.filter.core': '内置',
-    'marketplace.filter.optional': '可安装',
+    'marketplace.filter.builtin': '核心',
+    'marketplace.filter.installable': '扩展',
+    'marketplace.filter.core': '核心',
+    'marketplace.filter.optional': '扩展',
+    'marketplace.filter.coreTab': '内置核心能力',
+    'marketplace.filter.addonTab': 'CLI 可选扩展',
+    'marketplace.cat.all': '全部能力',
+    'marketplace.cat.aiSearch': '搜索与 AI',
+    'marketplace.cat.authoring': '内容创作与 UI',
+    'marketplace.cat.specs': 'API 与图表',
+    'marketplace.cat.delivery': 'SEO 与离线分发',
+    'marketplace.cat.workflow': 'Git 与协作审阅',
+    'marketplace.card.zeroConfig': '零配置即用',
     'marketplace.filter.tags': '标签',
-    'marketplace.filter.clear': '清除筛选',
+    'marketplace.filter.clear': '重置',
     'marketplace.filter.showing': '显示',
-    'marketplace.filter.of': '共',
-    'marketplace.filter.contribute': '想展示您的插件？提交 PR 将其添加到 <code>data/plugins.json</code>。',
-    'marketplace.filter.empty': '没有符合当前筛选条件的插件。',
-    'marketplace.core': '内置',
-    'marketplace.detail.allPlugins': '所有插件',
-    'marketplace.detail.overview': '概览',
-    'marketplace.detail.installation': '安装',
-    'marketplace.detail.permissions': '权限',
-    'marketplace.detail.permissionsDesc': '该插件在构建过程中的运行时行为：',
-    'marketplace.detail.capabilities': '功能特性',
-    'marketplace.detail.capabilitiesDesc': '此插件注册的 docmd 钩子：',
+    'marketplace.filter.of': '/',
+    'marketplace.filter.empty': '没有匹配当前筛选条件的扩展。',
+    'marketplace.core': '核心',
+    'marketplace.detail.allPlugins': '返回全部扩展',
+    'marketplace.detail.overview': '功能概览',
+    'marketplace.detail.installation': '安装与配置',
+    'marketplace.detail.pipeline': '编译器生命周期钩子',
+    'marketplace.detail.pipelineDesc': '该扩展在 docmd 构建流水线中介入的阶段：',
+    'marketplace.detail.permissions': '构建沙盒权限边界',
+    'marketplace.detail.permissionsDesc': '编译期间的静态行为与隔离保证：',
     'marketplace.detail.tags': '标签',
-    'marketplace.detail.otherPlugins': '其他插件',
-    'marketplace.detail.package': '包信息',
-    'marketplace.detail.name': '名称',
+    'marketplace.detail.otherPlugins': '相关扩展',
+    'marketplace.detail.package': '技术规格',
+    'marketplace.detail.name': '包名',
     'marketplace.detail.version': '版本',
-    'marketplace.detail.kind': '类别',
+    'marketplace.detail.kind': '分发模式',
+    'marketplace.detail.licence': '开源许可',
     'marketplace.detail.source': '源码',
+    'marketplace.detail.docsLink': '阅读完整插件文档 →',
     'marketplace.detail.copy': '复制',
-    'marketplace.perm.capability': '权限项',
-    'marketplace.perm.used': '使用状态',
     'marketplace.perm.readsProject': '读取项目文件',
-    'marketplace.perm.writesSite': '写入 site/',
-    'marketplace.perm.network': '网络请求',
-    'marketplace.perm.subprocess': '运行子进程',
-    'marketplace.perm.yes': '是',
-    'marketplace.perm.no': '否',
-    'plugins.explore.cta': '探索插件市场',
-    'plugins.mobile.cta': '探索插件市场'
+    'marketplace.perm.writesSite': '写入 site/ 目录',
+    'marketplace.perm.network': '外部网络请求',
+    'marketplace.perm.subprocess': '调用子进程',
+    'marketplace.perm.yes': '启用',
+    'marketplace.perm.no': '隔离',
+    'plugins.explore.cta': '浏览扩展注册表',
+    'plugins.mobile.cta': '浏览扩展注册表'
   }
 };
 
-const allTags = Array.from(new Set(plugins.flatMap(p => p.tags || []))).sort();
-
-// Interpolate tag count in stats
-for (const loc of LOCALES) {
-  if (MARKETPLACE_I18N[loc]['marketplace.stats.tags']) {
-    MARKETPLACE_I18N[loc]['marketplace.stats.tags'] = MARKETPLACE_I18N[loc]['marketplace.stats.tags'].replace('{tagsCount}', String(allTags.length));
-  }
-}
-
-// Helper to get field value for a locale (defaults to English)
 function getField(val, loc = 'en') {
   if (!val) return '';
   if (typeof val === 'string') return val;
@@ -377,18 +474,16 @@ for (const loc of LOCALES) {
   if (fs.existsSync(filePath)) {
     try {
       dict = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    } catch (e) {
+    } catch (_) {
       dict = {};
     }
   }
 
-  // Inject global marketplace keys
   const globals = MARKETPLACE_I18N[loc] || MARKETPLACE_I18N.en;
   for (const [k, v] of Object.entries(globals)) {
     dict[k] = v;
   }
 
-  // Inject plugin specific keys
   for (const p of plugins) {
     dict[`marketplace.plugin.${p.slug}.name`] = getField(p.name, loc);
     dict[`marketplace.plugin.${p.slug}.tagline`] = getField(p.tagline, loc);
@@ -397,7 +492,7 @@ for (const loc of LOCALES) {
 
   fs.writeFileSync(filePath, JSON.stringify(dict, null, 2) + '\n', 'utf8');
 }
-console.log(`[generate-plugins] Synchronized marketplace and plugin translation keys into assets/i18n/ (${LOCALES.join(', ')}).`);
+console.log(`[generate-plugins] Synchronized registry translation keys into assets/i18n/ (${LOCALES.join(', ')}).`);
 
 // ── 2. Render templates ────────────────────────────────────────────────────────
 
@@ -405,51 +500,105 @@ const permLabels = {
   readsProject: 'Reads project files',
   writesSite: 'Writes to site/',
   network: 'Network requests',
-  subprocess: 'Runs subprocess',
+  subprocess: 'Runs subprocess'
 };
+
+const PIPELINE_STAGES = [
+  { id: 'init', label: 'init', match: ['init', 'build', 'translations'] },
+  { id: 'markdown', label: 'markdown', match: ['markdown'] },
+  { id: 'dom', label: 'head / body', match: ['head', 'body', 'actions'] },
+  { id: 'assets', label: 'assets', match: ['assets'] },
+  { id: 'post', label: 'post-build', match: ['post-build', 'doctor'] }
+];
+
+function renderPluginCard(p, headingTag = 'h2') {
+  const nameEn = getField(p.name, 'en');
+  const taglineEn = getField(p.tagline, 'en');
+  const isBuiltIn = p.kind === 'builtin' || p.kind === 'core';
+  const cat = resolveCategory(p);
+  const hooks = (p.capabilities || []).slice(0, 3)
+    .map(c => `<span class="mp-hook-chip" translate="no">${c}</span>`)
+    .join('');
+
+  const footAction = isBuiltIn
+    ? `<span class="mp-foot-built" data-i18n="marketplace.card.zeroConfig">Zero-config</span>`
+    : `<button type="button" class="mp-inline-cmd" onclick="copyCmd(this)" data-cmd="${p.install || `docmd add ${p.slug}`}" aria-label="Copy ${p.install || `docmd add ${p.slug}`}"><span translate="no">$ ${p.install || `docmd add ${p.slug}`}</span></button>`;
+
+  return `      <article class="mp-card${isBuiltIn ? '' : ' mp-card--addon'}" data-slug="${p.slug}" data-name="${nameEn}" data-desc="${taglineEn.replace(/"/g, '&quot;')}" data-kind="${isBuiltIn ? 'builtin' : 'installable'}" data-cat="${cat}" data-tags="${(p.tags || []).join(',')}" data-install="${p.install || ''}">
+        <div class="mp-card-top">
+          <div class="mp-card-icon" aria-hidden="true">${p.icon}</div>
+          <span class="mp-badge ${isBuiltIn ? 'mp-badge--core' : 'mp-badge--addon'}" data-i18n="${isBuiltIn ? 'marketplace.filter.builtin' : 'marketplace.filter.installable'}">${isBuiltIn ? 'Core' : 'Add-on'}</span>
+        </div>
+        <div class="mp-card-body">
+          <${headingTag} class="mp-card-title"><a class="mp-card-link" href="/plugins/${p.slug}/" data-i18n="marketplace.plugin.${p.slug}.name">${nameEn}</a></${headingTag}>
+          <p class="mp-card-desc" data-i18n="marketplace.plugin.${p.slug}.tagline">${taglineEn}</p>
+        </div>
+        <div class="mp-card-hooks" aria-label="Registered lifecycle hooks">${hooks}</div>
+        <div class="mp-card-foot">
+          <code class="mp-pkg-name" translate="no">${p.npmPackage}</code>
+          ${footAction}
+        </div>
+      </article>`;
+}
 
 function renderDetail(plugin) {
   const isBuiltIn = plugin.kind === 'builtin' || plugin.kind === 'core';
   const nameEn = getField(plugin.name, 'en');
   const taglineEn = getField(plugin.tagline, 'en');
   const descEn = getField(plugin.description, 'en');
+  const pluginCat = resolveCategory(plugin);
+  const caps = new Set(plugin.capabilities || []);
 
-  const installBlock = isBuiltIn
-    ? `<pre class="mp-code"><code><span class="tok-cmt"># ${nameEn} ships with docmd — nothing to install.</span>\n<span class="tok-cmd">docmd build</span></code></pre>`
-    : `<pre class="mp-code" id="install-${plugin.slug}"><code><span class="tok-cmd">${plugin.install || `docmd add ${plugin.slug}`}</span></code></pre>
-<button class="btn-secondary mp-copy-btn" data-copy-target="install-${plugin.slug}" type="button">
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-  <span data-i18n="marketplace.detail.copy">Copy</span>
-</button>`;
+  const codeContent = isBuiltIn
+    ? `<span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>\n<span class="tok-cmt"># Optional customisation in docmd.config.json:</span>\n{\n  <span class="tok-cmd">"plugins"</span>: {\n    <span class="tok-cmd">"${plugin.slug}"</span>: {}\n  }\n}`
+    : `<span class="tok-cmd">${plugin.install || `docmd add ${plugin.slug}`}</span>`;
 
-  const permRows = Object.entries(plugin.permissions || {})
-    .map(([k, v]) => `      <tr><td data-i18n="marketplace.perm.${k}">${permLabels[k] || k}</td><td>${v ? '<span class="mp-perm-yes" data-i18n="marketplace.perm.yes">Yes</span>' : '<span class="mp-perm-no" data-i18n="marketplace.perm.no">No</span>'}</td></tr>`)
-    .join('\n');
+  const codeLabel = isBuiltIn ? 'docmd.config.json' : 'Terminal';
 
-  const capabilityTags = (plugin.capabilities || [])
-    .map(c => `<code>${c}</code>`)
+  const setupWindow = `<div class="mp-code-window">
+            <div class="mp-code-bar">
+              <span class="mp-code-file" translate="no">${codeLabel}</span>
+              <button class="mp-code-copy" data-copy-target="install-${plugin.slug}" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="marketplace.detail.copy">Copy</span>
+              </button>
+            </div>
+            <pre class="mp-code" id="install-${plugin.slug}" translate="no"><code>${codeContent}</code></pre>
+          </div>`;
+
+  const pipelineHtml = PIPELINE_STAGES.map((stage, idx) => {
+    const active = stage.match.some(m => caps.has(m));
+    return `            <div class="mp-pipe-step${active ? ' is-active' : ''}">
+              <span class="mp-pipe-idx">${idx + 1}</span>
+              <code translate="no">${stage.label}</code>
+            </div>`;
+  }).join('\n');
+
+  const hookPills = (plugin.capabilities || [])
+    .map(c => `<code class="mp-cap-pill" translate="no">${c}</code>`)
     .join(' ');
 
+  const sandboxTiles = Object.entries(permLabels).map(([k, label]) => {
+    const used = Boolean((plugin.permissions || {})[k]);
+    return `            <div class="mp-sandbox-tile${used ? ' is-used' : ''}">
+              <span class="mp-sandbox-label" data-i18n="marketplace.perm.${k}">${label}</span>
+              <span class="mp-sandbox-state ${used ? 'mp-perm-yes' : 'mp-perm-no'}" data-i18n="marketplace.perm.${used ? 'yes' : 'no'}">${used ? 'Active' : 'Isolated'}</span>
+            </div>`;
+  }).join('\n');
+
   const tagChips = (plugin.tags || [])
-    .map(tag => `<span class="mp-tag">${tag}</span>`)
+    .map(tag => `<span class="mp-tag" translate="no">${tag}</span>`)
     .join('');
 
-  const related = plugins
-    .filter(p => p.slug !== plugin.slug)
+  const sameCat = plugins.filter(p => p.slug !== plugin.slug && resolveCategory(p) === pluginCat);
+  const others = plugins.filter(p => p.slug !== plugin.slug && resolveCategory(p) !== pluginCat);
+  const related = [...sameCat, ...others]
     .slice(0, 3)
-    .map(p => `    <a class="mp-card" href="/plugins/${p.slug}/">
-      <div class="mp-card-head">
-        <div class="mp-card-icon">${p.icon}</div>
-        <div>
-          <h3 class="mp-card-title" data-i18n="marketplace.plugin.${p.slug}.name">${getField(p.name, 'en')}</h3>
-        </div>
-      </div>
-      <p class="mp-card-desc" data-i18n="marketplace.plugin.${p.slug}.tagline">${getField(p.tagline, 'en')}</p>
-    </a>`)
+    .map(p => renderPluginCard(p, 'h3'))
     .join('\n');
 
   return `---
-title: "${nameEn} plugin for docmd"
+title: "${nameEn} — docmd Extension"
 description: "${taglineEn.replace(/"/g, '&quot;')}"
 titleAppend: false
 noStyle: true
@@ -481,81 +630,83 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 <section class="mp-detail">
   <div class="container">
     <a href="/plugins/" class="mp-detail-back">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-      <span data-i18n="marketplace.detail.allPlugins">All plugins</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      <span data-i18n="marketplace.detail.allPlugins">All extensions</span>
     </a>
-    <div class="mp-detail-hero">
-      <div class="mp-detail-hero-icon">${plugin.icon}</div>
-      <div>
-        <h1 data-i18n="marketplace.plugin.${plugin.slug}.name">${nameEn}</h1>
-        <p data-i18n="marketplace.plugin.${plugin.slug}.tagline">${taglineEn}</p>
-        <div class="mp-detail-meta">
-          ${isBuiltIn ? '<span class="mp-card-kind mp-card-kind-builtin" data-i18n="marketplace.filter.builtin">Built-in</span>' : ''}
-          <span class="mp-tag"><code>${plugin.npmPackage}</code></span>
+
+    <div class="mp-detail-header">
+      <div class="mp-detail-hero">
+        <div class="mp-detail-hero-icon" aria-hidden="true">${plugin.icon}</div>
+        <div>
+          <div class="mp-detail-title-line">
+            <h1 data-i18n="marketplace.plugin.${plugin.slug}.name">${nameEn}</h1>
+            <span class="mp-badge ${isBuiltIn ? 'mp-badge--core' : 'mp-badge--addon'}" data-i18n="${isBuiltIn ? 'marketplace.filter.builtin' : 'marketplace.filter.installable'}">${isBuiltIn ? 'Core' : 'Add-on'}</span>
+            <span class="mp-ver-pill" translate="no">v${plugin.version || '0.10.3'}</span>
+          </div>
+          <p class="mp-detail-tagline" data-i18n="marketplace.plugin.${plugin.slug}.tagline">${taglineEn}</p>
         </div>
+      </div>
+
+      <div class="mp-detail-actions">
+        <a class="btn-secondary mp-action-btn" href="${plugin.repo}" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span data-i18n="marketplace.detail.source">Source</span>
+        </a>
+        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/${plugin.npmPackage}" target="_blank" rel="noopener" translate="no">npm ↗</a>
       </div>
     </div>
 
     <div class="mp-detail-body">
-      <div>
+      <div class="mp-detail-main">
         <div class="mp-detail-section">
           <h2 data-i18n="marketplace.detail.overview">Overview</h2>
           <p data-i18n="marketplace.plugin.${plugin.slug}.desc">${descEn}</p>
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.installation">Installation</h2>
-          ${installBlock}
-          <p class="hero-sub" style="font-size:0.85rem;">${isBuiltIn
-            ? 'This plugin is built into docmd — nothing to install.'
-            : 'Install via the <code>docmd</code> CLI, then enable under <code>plugins.' + plugin.slug + '</code> in <code>docmd.config.json</code>.'}</p>
+          <h2 data-i18n="marketplace.detail.installation">Setup &amp; configuration</h2>
+          ${setupWindow}
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.permissions">Permissions</h2>
-          <p data-i18n="marketplace.detail.permissionsDesc">Runtime behaviour of this plugin during a build:</p>
-          <table class="mp-perm-table">
-            <thead><tr><th data-i18n="marketplace.perm.capability">Capability</th><th data-i18n="marketplace.perm.used">Used</th></tr></thead>
-            <tbody>
-${permRows}
-            </tbody>
-          </table>
+          <h2 data-i18n="marketplace.detail.pipeline">Compiler lifecycle hooks</h2>
+          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this extension executes inside the docmd pipeline:</p>
+          <div class="mp-pipeline" role="list" aria-label="Compiler build stages">
+${pipelineHtml}
+          </div>
+          <div class="mp-cap-list">${hookPills}</div>
         </div>
 
         <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.capabilities">Capabilities</h2>
-          <p data-i18n="marketplace.detail.capabilitiesDesc">docmd hooks this plugin registers:</p>
-          <p>${capabilityTags}</p>
-        </div>
-
-        <div class="mp-detail-section">
-          <h2 data-i18n="marketplace.detail.tags">Tags</h2>
-          <div class="mp-card-tags">${tagChips}</div>
-        </div>
-
-        <div class="mp-related">
-          <h2 data-i18n="marketplace.detail.otherPlugins">Other plugins</h2>
-          <div class="mp-related-grid">
-${related}
+          <h2 data-i18n="marketplace.detail.permissions">Build sandbox permissions</h2>
+          <p data-i18n="marketplace.detail.permissionsDesc">Static boundary guarantees during compilation:</p>
+          <div class="mp-sandbox-grid">
+${sandboxTiles}
           </div>
         </div>
       </div>
 
-      <aside class="mp-detail-aside">
-        <h3 data-i18n="marketplace.detail.package">Package</h3>
-        <dl>
-          <dt data-i18n="marketplace.detail.name">Name</dt><dd><code>${plugin.npmPackage}</code></dd>
-          <dt data-i18n="marketplace.detail.version">Version</dt><dd>v${plugin.version || '0.10.3'}</dd>
-          <dt data-i18n="marketplace.detail.kind">Kind</dt><dd>${isBuiltIn ? '<span data-i18n="marketplace.filter.builtin">Built-in</span>' : '<span data-i18n="marketplace.filter.installable">Installable</span>'}</dd>
+      <aside class="mp-detail-aside arch-cell--dots">
+        <h3 data-i18n="marketplace.detail.package">Specification</h3>
+        <dl class="mp-spec-dl">
+          <div><dt data-i18n="marketplace.detail.name">Package</dt><dd><code translate="no">${plugin.npmPackage}</code></dd></div>
+          <div><dt data-i18n="marketplace.detail.version">Version</dt><dd translate="no">v${plugin.version || '0.10.3'}</dd></div>
+          <div><dt data-i18n="marketplace.detail.kind">Delivery</dt><dd>${isBuiltIn ? '<span data-i18n="marketplace.filter.coreTab">Core built-ins</span>' : '<span data-i18n="marketplace.filter.addonTab">CLI add-ons</span>'}</dd></div>
+          <div><dt data-i18n="marketplace.detail.licence">Licence</dt><dd translate="no">MIT</dd></div>
         </dl>
-        <div class="mp-btn-row">
-          <a class="btn-primary mp-detail-btn" href="${plugin.repo}" target="_blank" rel="noopener">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-            <span data-i18n="marketplace.detail.source">Source</span>
-          </a>
-          <a class="btn-secondary mp-detail-btn" href="https://www.npmjs.com/package/${plugin.npmPackage}" target="_blank" rel="noopener">npm</a>
+        <div class="mp-aside-tags">
+          <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
+          <div class="mp-card-tags">${tagChips}</div>
         </div>
+        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/${plugin.slug}" data-i18n="marketplace.detail.docsLink">Read plugin documentation →</a>
       </aside>
+    </div>
+
+    <div class="mp-related">
+      <h2 data-i18n="marketplace.detail.otherPlugins">Related extensions</h2>
+      <div class="mp-grid">
+${related}
+      </div>
     </div>
   </div>
 </section>
@@ -565,42 +716,18 @@ ${footerNote}
 }
 
 function renderListing() {
-  const builtInCount = plugins.filter(p => p.kind === 'builtin' || p.kind === 'core').length;
-  const installableCount = plugins.filter(p => p.kind === 'installable' || p.kind === 'optional').length;
-
-  const cards = plugins.map(p => {
-    const nameEn = getField(p.name, 'en');
-    const taglineEn = getField(p.tagline, 'en');
-    const isBuiltIn = p.kind === 'builtin' || p.kind === 'core';
-
-    return `      <a class="mp-card" href="/plugins/${p.slug}/" data-name="${nameEn}" data-desc="${taglineEn.replace(/"/g, '&quot;')}" data-kind="${isBuiltIn ? 'builtin' : 'installable'}" data-tags="${(p.tags || []).join(',')}">
-        <div class="mp-card-head">
-          <div class="mp-card-icon">${p.icon}</div>
-          <div class="mp-card-title-row">
-            <h2 class="mp-card-title" data-i18n="marketplace.plugin.${p.slug}.name">${nameEn}</h2>
-            ${isBuiltIn ? `<span class="mp-card-kind mp-card-kind-builtin" data-i18n="marketplace.filter.builtin">Built-in</span>` : ''}
-          </div>
-        </div>
-        <p class="mp-card-desc" data-i18n="marketplace.plugin.${p.slug}.tagline">${taglineEn}</p>
-        <div class="mp-card-tags">${(p.tags || []).slice(0, 4).map(tag => `<span class="mp-tag">${tag}</span>`).join('')}</div>
-      </a>`;
-  }).join('\n');
-
-  const tagFilters = allTags.map(tag => {
-    const count = plugins.filter(p => (p.tags || []).includes(tag)).length;
-    return `            <li><label class="mp-filter-option"><input type="checkbox" data-group="tag" value="${tag}"/> ${tag}<span class="mp-filter-count">${count}</span></label></li>`;
-  }).join('\n');
+  const cards = plugins.map(p => renderPluginCard(p, 'h2')).join('\n');
 
   return `---
-title: "docmd Plugins – Marketplace"
-description: "Browse every official docmd plugin. Search, filter by tag, and view capabilities, permissions, and install instructions."
+title: "docmd Extensions — Core Capabilities & CLI Add-ons"
+description: "Browse official docmd compiler extensions. Core capabilities ship built-in with zero overhead when unused; CLI add-ons install in one command."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
   - "plugins"
-  - "marketplace"
-  - "documentation"
+  - "extensions"
+  - "documentation compiler"
 components:
   meta: true
   favicon: true
@@ -613,8 +740,8 @@ customHead: |
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
-  <meta property="og:title" content="docmd Plugins Marketplace">
-  <meta property="og:description" content="Browse ${plugins.length} official docmd plugins. Search, filter by tag, view capabilities and permissions.">
+  <meta property="og:title" content="docmd Extensions — Core Capabilities & CLI Add-ons">
+  <meta property="og:description" content="Official compiler capabilities and one-command CLI extensions for docmd.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -624,68 +751,74 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 
 <main>
 <header class="mp-hero">
-  <div class="container">
-    <h1 data-i18n-html="marketplace.title">Plugin marketplace.</h1>
-    <p class="hero-sub" data-i18n="marketplace.sub">Every official plugin for docmd, in one place. Built-ins ship with the core. Installable plugins add with one command. Filter by tag or capability, then click through for install instructions and the full permission table.</p>
-    <div class="mp-hero-actions">
-      <a class="btn-primary mp-hero-add-btn" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        <span data-i18n="marketplace.submitPlugin">Submit Plugin</span>
-      </a>
+  <div class="container mp-hero-grid">
+    <div class="mp-hero-copy">
+      <span class="eyebrow" data-i18n="marketplace.eyebrow">Official Extensions Registry</span>
+      <h1 data-i18n-html="marketplace.title">Built into the compiler.<br><span class="display-sub">Extendable in one command.</span></h1>
+      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core capabilities compile directly inside docmd and tree-shake to 0 KB when unused. Optional CLI add-ons install and register in docmd.config.json in seconds.</p>
     </div>
-    <div class="mp-hero-stats">
-      <span data-i18n-html="marketplace.stats.plugins"><strong>${plugins.length}</strong> plugins</span>
-      <span data-i18n-html="marketplace.stats.tags"><strong>${allTags.length}</strong> tags</span>
+
+    <div class="mp-terminal-card arch-cell--dots">
+      <div class="mp-term-bar">
+        <span class="mp-term-label" data-i18n="marketplace.terminal.title">Quick-add CLI</span>
+        <span class="mp-term-hint" id="mp-term-hint" data-i18n="marketplace.terminal.hint">Hover any add-on to preview</span>
+      </div>
+      <button type="button" class="cmd-pill cmd-pill--wide" id="mp-quick-cmd" onclick="copyCmd(this)" data-cmd="npx @docmd/core add math pwa threads" aria-label="Copy CLI add command">
+        <span class="cmd-prompt" aria-hidden="true">$</span>
+        <span class="cmd-text" id="mp-quick-cmd-text" translate="no">npx @docmd/core add math pwa threads</span>
+        <span class="copy-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        </span>
+      </button>
+      <div class="mp-term-foot">
+        <span>Registry source · <code translate="no">data/plugins.json</code></span>
+        <a class="text-arrow" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener" data-i18n="marketplace.submitPlugin">Submit a plugin ↗</a>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="container">
-  <div class="mp-layout">
-    <aside class="mp-sidebar" aria-label="Plugin filters">
-      <div class="mp-search">
-        <span class="mp-search-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </span>
-        <input id="mp-search-input" type="search" placeholder="Search plugins…" aria-label="Search plugins" data-i18n-placeholder="marketplace.search.placeholder"/>
+<section class="mp-registry-section" aria-label="Extensions catalogue">
+  <div class="container">
+    <div class="mp-toolbar">
+      <div class="mp-toolbar-row">
+        <div class="mp-search">
+          <label for="mp-search-input" class="sr-only">Filter extensions</label>
+          <span class="mp-search-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="mp-search-input" type="search" placeholder="Filter extensions by name, hook, or capability…" data-i18n-placeholder="marketplace.search.placeholder"/>
+          <kbd class="mp-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <div class="mp-seg-group" role="group" aria-label="Filter by delivery mode">
+          <button type="button" class="mp-seg-btn is-active" data-kind-filter="all" aria-pressed="true"><span data-i18n="marketplace.filter.all">All</span></button>
+          <button type="button" class="mp-seg-btn" data-kind-filter="builtin" aria-pressed="false"><span data-i18n="marketplace.filter.coreTab">Core built-ins</span></button>
+          <button type="button" class="mp-seg-btn" data-kind-filter="installable" aria-pressed="false"><span data-i18n="marketplace.filter.addonTab">CLI add-ons</span></button>
+        </div>
+
+        <div class="mp-toolbar-meta">
+          <span class="mp-showing"><span data-i18n="marketplace.filter.showing">Showing</span> <strong id="mp-count">${plugins.length}</strong></span>
+          <button id="mp-clear" class="mp-clear" type="button" hidden data-i18n="marketplace.filter.clear">Reset</button>
+        </div>
       </div>
 
-      <div class="mp-filter-group">
-        <h2 class="mp-filter-title" data-i18n="marketplace.filter.type">Type</h2>
-        <ul class="mp-filter-list">
-          <li><label class="mp-filter-option"><input type="checkbox" data-group="kind" value="builtin"/> <span data-i18n="marketplace.filter.builtin">Built-in</span><span class="mp-filter-count">${builtInCount}</span></label></li>
-          <li><label class="mp-filter-option"><input type="checkbox" data-group="kind" value="installable"/> <span data-i18n="marketplace.filter.installable">Installable</span><span class="mp-filter-count">${installableCount}</span></label></li>
-        </ul>
+      <div class="mp-cat-row" role="group" aria-label="Filter by capability category">
+        <button type="button" class="mp-cat-pill is-active" data-cat-filter="all" aria-pressed="true" data-i18n="marketplace.cat.all">All capabilities</button>
+        <button type="button" class="mp-cat-pill" data-cat-filter="ai-search" aria-pressed="false" data-i18n="marketplace.cat.aiSearch">Search &amp; AI</button>
+        <button type="button" class="mp-cat-pill" data-cat-filter="authoring" aria-pressed="false" data-i18n="marketplace.cat.authoring">Authoring &amp; UI</button>
+        <button type="button" class="mp-cat-pill" data-cat-filter="specs" aria-pressed="false" data-i18n="marketplace.cat.specs">APIs &amp; Diagrams</button>
+        <button type="button" class="mp-cat-pill" data-cat-filter="delivery" aria-pressed="false" data-i18n="marketplace.cat.delivery">SEO &amp; Offline</button>
+        <button type="button" class="mp-cat-pill" data-cat-filter="workflow" aria-pressed="false" data-i18n="marketplace.cat.workflow">Git &amp; Review</button>
       </div>
-
-      <div class="mp-filter-group">
-        <h2 class="mp-filter-title" data-i18n="marketplace.filter.tags">Tags</h2>
-        <ul class="mp-filter-list">
-${tagFilters}
-        </ul>
-      </div>
-
-      <button id="mp-clear" class="mp-clear" type="button" data-i18n="marketplace.filter.clear">Clear filters</button>
-
-      <div class="mp-filter-group" style="margin-top:auto;">
-        <a class="btn-primary mp-sidebar-add" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          <span data-i18n="marketplace.submitPlugin">Submit Plugin</span>
-        </a>
-        <p class="mp-sidebar-info">
-          <span data-i18n="marketplace.filter.showing">Showing</span> <strong id="mp-count" style="color:var(--mp-text-primary);">${plugins.length}</strong> <span data-i18n="marketplace.filter.of">of</span> ${plugins.length}.
-          <br/><br/>
-          <span data-i18n-html="marketplace.filter.contribute">Want to list your plugin? Click &ldquo;Submit Plugin&rdquo; above or open a PR adding it to <code>data/plugins.json</code>.</span>
-        </p>
-      </div>
-    </aside>
+    </div>
 
     <div class="mp-grid" id="mp-grid">
 ${cards}
-      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No plugins match the current filters.</div>
+      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No extensions match your current filter.</div>
     </div>
   </div>
-</div>
+</section>
 </main>
 ${footerNote}
 `;
@@ -700,4 +833,4 @@ for (const plugin of plugins) {
 }
 fs.writeFileSync(path.join(docsDir, 'plugins.md'), renderListing());
 
-console.log(`[generate-plugins] Wrote ${written} detail pages and docs/plugins.md (${plugins.length} plugins).`);
+console.log(`[generate-plugins] Wrote ${written} detail pages and docs/plugins.md (${plugins.length} extensions).`);

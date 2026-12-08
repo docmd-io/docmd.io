@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMarqueeToggle();
   initVerticalShowcase();
   initAgentTabs();
+  initAuthoringGrid();
   initMigrationPicker();
   initHomeLiveSearch();
   initHomeAiChips();
@@ -219,8 +220,9 @@ function initVerticalShowcase() {
 }
 
 function initAgentTabs() {
-  const tabs = document.querySelectorAll('.agent-tab[data-agent]');
-  const panels = document.querySelectorAll('.agent-panel');
+  const workbench = document.getElementById('compiler-workbench');
+  const tabs = Array.from(document.querySelectorAll('.agent-tab[data-agent]'));
+  const panels = Array.from(document.querySelectorAll('.agent-panel'));
   const fileEl = document.getElementById('agent-pane-file');
   if (!tabs.length) return;
 
@@ -231,19 +233,204 @@ function initAgentTabs() {
     okf: 'site/okf/index.yaml'
   };
 
-  tabs.forEach((tab) => {
+  let activeIdx = 0;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function syncCycleClass() {
+    if (workbench) workbench.classList.toggle('is-cycling', !paused);
+  }
+  syncCycleClass();
+
+  function selectTab(idx, focusTab = false) {
+    activeIdx = (idx + tabs.length) % tabs.length;
+    const selected = tabs[activeIdx];
+    const key = selected.dataset.agent;
+    const targetId = `agent-${key}`;
+
+    tabs.forEach((t, i) => {
+      const cur = i === activeIdx;
+      t.classList.toggle('active', cur);
+      t.setAttribute('aria-selected', String(cur));
+      t.setAttribute('tabindex', cur ? '0' : '-1');
+    });
+    panels.forEach((p) => {
+      const show = p.id === targetId;
+      p.classList.toggle('active', show);
+      p.hidden = !show;
+    });
+    if (fileEl && fileMap[key]) fileEl.textContent = fileMap[key];
+    if (focusTab) selected.focus();
+  }
+
+  tabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
-      const key = tab.dataset.agent;
-      const targetId = `agent-${key}`;
-      tabs.forEach((t) => {
-        const cur = t === tab;
-        t.classList.toggle('active', cur);
-        t.setAttribute('aria-selected', String(cur));
-      });
-      panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
-      if (fileEl && fileMap[key]) fileEl.textContent = fileMap[key];
+      paused = true;
+      syncCycleClass();
+      selectTab(idx);
+    });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        paused = true;
+        syncCycleClass();
+        selectTab(idx + 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        paused = true;
+        syncCycleClass();
+        selectTab(idx - 1, true);
+      }
     });
   });
+
+  if (workbench) {
+    workbench.addEventListener('mouseenter', () => { paused = true; syncCycleClass(); });
+    workbench.addEventListener('mouseleave', () => {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        paused = false;
+        syncCycleClass();
+      }
+    });
+    workbench.addEventListener('focusin', () => { paused = true; syncCycleClass(); });
+
+    const srcBlocks = Array.from(workbench.querySelectorAll('[data-src-part]'));
+    const outTargets = Array.from(workbench.querySelectorAll('[data-out-part]'));
+
+    function syncPart(part) {
+      srcBlocks.forEach((b) => b.classList.toggle('is-synced', b.dataset.srcPart === part));
+      outTargets.forEach((t) => t.classList.toggle('is-synced', t.dataset.outPart === part));
+    }
+
+    srcBlocks.forEach((block) => {
+      const part = block.dataset.srcPart;
+      block.addEventListener('mouseenter', () => syncPart(part));
+      block.addEventListener('focus', () => syncPart(part));
+      block.addEventListener('click', () => syncPart(part));
+    });
+
+    outTargets.forEach((target) => {
+      const part = target.dataset.outPart;
+      target.addEventListener('mouseenter', () => syncPart(part));
+    });
+  }
+
+  setInterval(() => {
+    if (!paused) selectTab(activeIdx + 1);
+  }, 5200);
+}
+
+function initAuthoringGrid() {
+  // Cell 1: Package tabs + Callout tones
+  const pkgBtns = document.querySelectorAll('#cell-containers [data-pkg-cmd]');
+  const pkgCode = document.getElementById('cell-pkg-code');
+  const toneBtns = document.querySelectorAll('#cell-containers [data-tone]');
+  const pkgOut = document.getElementById('cell-pkg-out');
+  const toneNote = document.getElementById('cell-tone-note');
+  const toneText = {
+    info: 'Synced tab state across every page',
+    tip: 'Zero client bundle until an interactive tab exists',
+    warn: 'Custom config locks smart-ownership overrides'
+  };
+
+  pkgBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      pkgBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (pkgCode) pkgCode.textContent = `$ ${btn.dataset.pkgCmd}`;
+    });
+  });
+
+  toneBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tone = btn.dataset.tone;
+      toneBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (pkgOut) pkgOut.dataset.toneState = tone;
+      if (toneNote && toneText[tone]) toneNote.textContent = toneText[tone];
+    });
+  });
+
+  // Cell 2: Flowchart / KaTeX toggle
+  const techBtns = document.querySelectorAll('#cell-diagrams [data-tech-view]');
+  const flowEl = document.getElementById('cell-tech-flow');
+  const mathEl = document.getElementById('cell-tech-math');
+  techBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isFlow = btn.dataset.techView === 'flow';
+      techBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (flowEl) flowEl.hidden = !isFlow;
+      if (mathEl) mathEl.hidden = isFlow;
+    });
+  });
+
+  // Cell 3: OpenAPI endpoints
+  const apiBtns = document.querySelectorAll('#cell-openapi [data-api-res]');
+  const apiOut = document.getElementById('cell-api-out');
+  apiBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      apiBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (apiOut) apiOut.textContent = btn.dataset.apiRes;
+    });
+  });
+
+  // Cell 4: Workspaces & version switcher
+  const wsBtns = document.querySelectorAll('#cell-workspaces [data-ws]');
+  const verBtn = document.getElementById('cell-ver-btn');
+  const routeEl = document.getElementById('cell-ws-route');
+  let curWs = 'core';
+  let curVer = 'v0.10';
+  const syncRoute = () => {
+    if (routeEl) routeEl.textContent = `docs.docmd.io/${curVer}/${curWs}/ · isolated index`;
+  };
+  wsBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      curWs = btn.dataset.ws;
+      wsBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      syncRoute();
+    });
+  });
+  if (verBtn) {
+    verBtn.addEventListener('click', () => {
+      curVer = curVer === 'v0.10' ? 'v0.9' : 'v0.10';
+      verBtn.dataset.ver = curVer;
+      verBtn.textContent = `${curVer} ↻`;
+      syncRoute();
+    });
+  }
+
+  // Cell 5: Localisation & native RTL flip
+  const locBtns = document.querySelectorAll('#cell-i18n [data-loc-lang]');
+  const locCard = document.getElementById('cell-loc-card');
+  const locH = document.getElementById('cell-loc-h');
+  const locP = document.getElementById('cell-loc-p');
+  locBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      locBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (locCard) {
+        locCard.setAttribute('dir', btn.dataset.locDir);
+        locCard.setAttribute('lang', btn.dataset.locLang);
+      }
+      if (locH) locH.textContent = btn.dataset.locH;
+      if (locP) locP.textContent = btn.dataset.locP;
+    });
+  });
+
+  // Cell 6: Threads reaction & resolve toggle
+  const reactBtn = document.getElementById('cell-react-btn');
+  const resolveBtn = document.getElementById('cell-resolve-btn');
+  if (reactBtn) {
+    reactBtn.addEventListener('click', () => {
+      const on = reactBtn.classList.toggle('is-on');
+      reactBtn.setAttribute('aria-pressed', String(on));
+      const num = reactBtn.querySelector('span');
+      if (num) num.textContent = on ? '4' : '3';
+    });
+  }
+  if (resolveBtn) {
+    resolveBtn.addEventListener('click', () => {
+      const on = resolveBtn.classList.toggle('is-resolved');
+      resolveBtn.setAttribute('aria-pressed', String(on));
+      resolveBtn.textContent = on ? '✓ Resolved' : 'Resolve';
+    });
+  }
 }
 
 function initMigrationPicker() {
@@ -2441,72 +2628,144 @@ function initCodeWindowCopy() {
   });
 }
 
-/* --- Marketplace filters (plugin listing page) --- */
+/* --- Extensions Registry filters & quick-add CLI preview (/plugins/) --- */
 function initMarketplace() {
   const grid = document.getElementById('mp-grid');
   if (!grid) return;
 
-  const cards = Array.from(grid.querySelectorAll('.mp-card'));
+  const cards = Array.from(grid.querySelectorAll('.mp-card[data-kind]'));
   const searchInput = document.getElementById('mp-search-input');
   const clearBtn = document.getElementById('mp-clear');
   const countEl = document.getElementById('mp-count');
   const emptyEl = document.getElementById('mp-empty');
+  const kindBtns = Array.from(document.querySelectorAll('[data-kind-filter]'));
+  const catBtns = Array.from(document.querySelectorAll('[data-cat-filter]'));
+  const quickCmdBtn = document.getElementById('mp-quick-cmd');
+  const quickCmdText = document.getElementById('mp-quick-cmd-text');
+  const termHint = document.getElementById('mp-term-hint');
+  const defaultHint = termHint ? termHint.textContent : '';
 
   const state = {
     query: '',
-    kinds: new Set(),
-    tags: new Set(),
+    kind: 'all',
+    cat: 'all'
   };
 
   function applyFilters() {
     let visible = 0;
     const q = state.query.trim().toLowerCase();
 
-    cards.forEach(card => {
+    cards.forEach((card) => {
       const titleText = card.querySelector('.mp-card-title')?.textContent || '';
       const descText = card.querySelector('.mp-card-desc')?.textContent || '';
-      const name = (card.dataset.name + ' ' + titleText).toLowerCase();
-      const desc = (card.dataset.desc + ' ' + descText).toLowerCase();
+      const hooksText = card.querySelector('.mp-card-hooks')?.textContent || '';
+      const name = ((card.dataset.name || '') + ' ' + titleText + ' ' + (card.dataset.slug || '')).toLowerCase();
+      const desc = ((card.dataset.desc || '') + ' ' + descText + ' ' + hooksText).toLowerCase();
       const kind = card.dataset.kind || '';
+      const cat = card.dataset.cat || '';
       const tags = (card.dataset.tags || '').split(',').filter(Boolean);
 
-      const matchQuery = !q || name.includes(q) || desc.includes(q) || tags.some(t => t.includes(q));
-      const matchKind = state.kinds.size === 0 || state.kinds.has(kind);
-      const matchTags = state.tags.size === 0 || tags.some(t => state.tags.has(t));
+      const matchQuery = !q || name.includes(q) || desc.includes(q) || tags.some((t) => t.includes(q));
+      const matchKind = state.kind === 'all' || kind === state.kind;
+      const matchCat = state.cat === 'all' || cat === state.cat;
 
-      const visible_ = matchQuery && matchKind && matchTags;
-      card.style.display = visible_ ? '' : 'none';
-      if (visible_) visible++;
+      const show = matchQuery && matchKind && matchCat;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
     });
 
     if (countEl) countEl.textContent = String(visible);
     if (emptyEl) emptyEl.style.display = visible === 0 ? '' : 'none';
+    if (clearBtn) {
+      const hasActive = Boolean(q) || state.kind !== 'all' || state.cat !== 'all';
+      clearBtn.hidden = !hasActive;
+    }
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', e => {
+    searchInput.addEventListener('input', (e) => {
       state.query = e.target.value;
       applyFilters();
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && !document.activeElement?.isContentEditable) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        if (searchInput.value) {
+          searchInput.value = '';
+          state.query = '';
+          applyFilters();
+        }
+        searchInput.blur();
+      }
+    });
   }
 
-  document.querySelectorAll('.mp-filter-option input[type="checkbox"]').forEach(input => {
-    input.addEventListener('change', e => {
-      const group = e.target.dataset.group; // 'kind' or 'tag'
-      const value = e.target.value;
-      const set = group === 'kind' ? state.kinds : state.tags;
-      if (e.target.checked) set.add(value); else set.delete(value);
+  kindBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.kind = btn.dataset.kindFilter || 'all';
+      kindBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       applyFilters();
     });
+  });
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.cat = btn.dataset.catFilter || 'all';
+      catBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      applyFilters();
+    });
+  });
+
+  // Live hover/focus preview in the Quick-Add CLI card
+  cards.forEach((card) => {
+    const preview = () => {
+      if (!quickCmdBtn || !quickCmdText) return;
+      const title = card.querySelector('.mp-card-title')?.textContent?.trim() || card.dataset.name;
+      const installCmd = card.dataset.install;
+      if (installCmd) {
+        const fullCmd = `npx @docmd/core ${installCmd.replace(/^docmd\s+/, '')}`;
+        quickCmdBtn.dataset.cmd = fullCmd;
+        quickCmdText.textContent = fullCmd;
+        if (termHint) termHint.textContent = `${title} · CLI add-on`;
+      } else if (termHint) {
+        termHint.textContent = `${title} · Built into @docmd/core`;
+      }
+    };
+    card.addEventListener('mouseenter', preview);
+    card.addEventListener('focusin', preview);
   });
 
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       state.query = '';
-      state.kinds.clear();
-      state.tags.clear();
+      state.kind = 'all';
+      state.cat = 'all';
       if (searchInput) searchInput.value = '';
-      document.querySelectorAll('.mp-filter-option input[type="checkbox"]').forEach(i => { i.checked = false; });
+      kindBtns.forEach((b) => {
+        const on = b.dataset.kindFilter === 'all';
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      catBtns.forEach((b) => {
+        const on = b.dataset.catFilter === 'all';
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (termHint) termHint.textContent = defaultHint;
       applyFilters();
     });
   }
