@@ -73,12 +73,11 @@ function resolveCategory(p) {
 
 const MARKETPLACE_I18N = {
   en: {
-    'marketplace.eyebrow': 'Official Extensions Registry',
-    'marketplace.title': 'Built into the compiler.<br><span class="display-sub">Extendable in one command.</span>',
-    'marketplace.sub': 'Core capabilities compile directly inside docmd and tree-shake to 0 KB when unused. Optional CLI add-ons install and register in docmd.config.json in seconds.',
+    'marketplace.title': 'Built-in capabilities.<br><span class="display-sub">One-command extensions.</span>',
+    'marketplace.sub': 'Core features ship inside docmd with 0 KB unused overhead; optional CLI add-ons register in seconds.',
     'marketplace.terminal.title': 'Quick-add CLI',
-    'marketplace.terminal.hint': 'Hover any add-on to preview',
-    'marketplace.submitPlugin': 'Submit a plugin ↗',
+    'marketplace.terminal.hint': 'Hover an add-on to preview',
+    'marketplace.submitPlugin': 'Submit a plugin',
     'marketplace.search.placeholder': 'Filter extensions by name, hook, or capability…',
     'marketplace.filter.all': 'All',
     'marketplace.filter.type': 'Type',
@@ -118,7 +117,7 @@ const MARKETPLACE_I18N = {
     'marketplace.detail.kind': 'Delivery',
     'marketplace.detail.licence': 'Licence',
     'marketplace.detail.source': 'Source',
-    'marketplace.detail.docsLink': 'Read plugin documentation →',
+    'marketplace.detail.docsLink': 'Read plugin documentation',
     'marketplace.detail.copy': 'Copy',
     'marketplace.perm.readsProject': 'Reads project files',
     'marketplace.perm.writesSite': 'Writes to site/',
@@ -652,7 +651,10 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           <span data-i18n="marketplace.detail.source">Source</span>
         </a>
-        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/${plugin.npmPackage}" target="_blank" rel="noopener" translate="no">npm ↗</a>
+        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/${plugin.npmPackage}" target="_blank" rel="noopener" translate="no">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M7 7h10v10h-3v-7h-4v7H7z"/></svg>
+          <span>npm</span>
+        </a>
       </div>
     </div>
 
@@ -698,7 +700,7 @@ ${sandboxTiles}
           <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
           <div class="mp-card-tags">${tagChips}</div>
         </div>
-        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/${plugin.slug}" data-i18n="marketplace.detail.docsLink">Read plugin documentation →</a>
+        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/${plugin.slug}" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
       </aside>
     </div>
 
@@ -719,8 +721,8 @@ function renderListing() {
   const cards = plugins.map(p => renderPluginCard(p, 'h2')).join('\n');
 
   return `---
-title: "docmd Extensions — Core Capabilities & CLI Add-ons"
-description: "Browse official docmd compiler extensions. Core capabilities ship built-in with zero overhead when unused; CLI add-ons install in one command."
+title: "docmd Plugins — Built-in Capabilities & CLI Extensions"
+description: "Browse official docmd plugins and extensions. Core capabilities ship built-in with zero unused overhead; CLI add-ons install in one command."
 titleAppend: false
 noStyle: true
 keywords:
@@ -753,15 +755,14 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 <header class="mp-hero">
   <div class="container mp-hero-grid">
     <div class="mp-hero-copy">
-      <span class="eyebrow" data-i18n="marketplace.eyebrow">Official Extensions Registry</span>
-      <h1 data-i18n-html="marketplace.title">Built into the compiler.<br><span class="display-sub">Extendable in one command.</span></h1>
-      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core capabilities compile directly inside docmd and tree-shake to 0 KB when unused. Optional CLI add-ons install and register in docmd.config.json in seconds.</p>
+      <h1 data-i18n-html="marketplace.title">Built-in capabilities.<br><span class="display-sub">One-command extensions.</span></h1>
+      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core features ship inside docmd with 0 KB unused overhead; optional CLI add-ons register in seconds.</p>
     </div>
 
     <div class="mp-terminal-card arch-cell--dots">
       <div class="mp-term-bar">
         <span class="mp-term-label" data-i18n="marketplace.terminal.title">Quick-add CLI</span>
-        <span class="mp-term-hint" id="mp-term-hint" data-i18n="marketplace.terminal.hint">Hover any add-on to preview</span>
+        <span class="mp-term-hint" id="mp-term-hint" data-i18n="marketplace.terminal.hint">Hover an add-on to preview</span>
       </div>
       <button type="button" class="cmd-pill cmd-pill--wide" id="mp-quick-cmd" onclick="copyCmd(this)" data-cmd="npx @docmd/core add math pwa threads" aria-label="Copy CLI add command">
         <span class="cmd-prompt" aria-hidden="true">$</span>
@@ -771,8 +772,8 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
         </span>
       </button>
       <div class="mp-term-foot">
-        <span>Registry source · <code translate="no">data/plugins.json</code></span>
-        <a class="text-arrow" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener" data-i18n="marketplace.submitPlugin">Submit a plugin ↗</a>
+        <code translate="no">data/plugins.json</code>
+        <a class="text-arrow" href="https://github.com/docmd-io/docmd.io/issues/new?template=submit-plugin.yml" target="_blank" rel="noopener" data-i18n="marketplace.submitPlugin">Submit a plugin</a>
       </div>
     </div>
   </div>
@@ -798,8 +799,8 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
         </div>
 
         <div class="mp-toolbar-meta">
+          <button id="mp-clear" class="mp-clear" type="button" aria-hidden="true" tabindex="-1" data-i18n="marketplace.filter.clear">Reset</button>
           <span class="mp-showing"><span data-i18n="marketplace.filter.showing">Showing</span> <strong id="mp-count">${plugins.length}</strong></span>
-          <button id="mp-clear" class="mp-clear" type="button" hidden data-i18n="marketplace.filter.clear">Reset</button>
         </div>
       </div>
 

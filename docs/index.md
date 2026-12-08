@@ -1,16 +1,16 @@
 ---
-title: "docmd — One source. Every surface."
-description: "The documentation compiler built for readers and machines. Point docmd at a Markdown folder to build a zero-framework static site, offline vector search, llms.txt streams, and a local MCP server in milliseconds."
+title: "docmd — Markdown Documentation Compiler & Static Site Generator"
+description: "Compile plain Markdown into fast static documentation sites, offline vector search, llms.txt feeds, and a local MCP server with 0 KB of framework JS."
 titleAppend: false
 noStyle: true
 keywords:
-  - "documentation compiler"
+  - "docmd"
   - "markdown documentation"
   - "static site generator"
-  - "offline semantic search"
+  - "documentation compiler"
+  - "offline vector search"
   - "mcp documentation server"
   - "llms.txt generator"
-  - "open knowledge format"
   - "zero config docs"
 components:
   meta: true
@@ -25,8 +25,8 @@ customHead: |
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="docmd — One source. Every surface.">
-  <meta property="og:description" content="The documentation compiler built for readers and machines. Compile static HTML, offline vector search, llms.txt streams, MCP tools, and OKF graphs in milliseconds.">
+  <meta property="og:title" content="docmd — Markdown Documentation Compiler & Static Site Generator">
+  <meta property="og:description" content="Compile plain Markdown into fast static documentation sites, offline vector search, llms.txt feeds, and a local MCP server with 0 KB of framework JS.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.search">docmd Search</strong>
-                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search engine</small>
+                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search</small>
               </span>
             </a>
             <a href="https://docs.docmd.io/assistant/" class="nav-flyout-item">
@@ -69,7 +69,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.assistant">docmd Assistant</strong>
-                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or KMS BYOK</small>
+                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or BYOK</small>
               </span>
             </a>
             <a href="https://live.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -78,7 +78,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.editor">Live Playground</strong>
-                <small data-i18n="nav.editorDesc">Test Markdown &amp; containers in browser</small>
+                <small data-i18n="nav.editorDesc">Test Markdown in the browser</small>
               </span>
             </a>
             <a href="https://cloud.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -92,7 +92,7 @@ customHead: |
             </a>
           </div>
           <div class="nav-flyout-foot">
-            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Core libraries</span>
+            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Libraries</span>
             <div class="nav-flyout-libs">
               <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
               <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
@@ -173,15 +173,13 @@ customHead: |
 
 <main class="home-main">
 
-  <!-- 1. HERO + PRECISION 3x3 COMPILER SCHEMATIC -->
+  <!-- 1. HERO + VISUAL 3x3 COMPILER GRAPH -->
   <section class="hero-stage">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-spec-line" data-i18n="hero.spec">docmd · Open-source documentation compiler · MIT</div>
+        <h1 class="hero-display" data-i18n-html="hero.title">Compile Markdown into<br><span class="display-sub">fast docs, search, and AI.</span></h1>
 
-        <h1 class="hero-display" data-i18n-html="hero.title">One source.<br><span class="display-sub">Every surface.</span></h1>
-
-        <p class="hero-lead" data-i18n="hero.sub">The documentation compiler built for readers and machines. Point docmd at a Markdown folder to build a zero-framework static site, offline vector search, llms.txt streams, and a local MCP server in milliseconds.</p>
+        <p class="hero-lead" data-i18n="hero.sub">One source for zero-framework HTML, offline vector search, and local MCP tools.</p>
 
         <div class="hero-actions">
           <a href="https://docs.docmd.io/getting-started/quick-start" class="btn-solid" data-i18n="hero.cta">Get started</a>
@@ -196,15 +194,15 @@ customHead: |
 
         <div class="hero-meta">
           <span data-i18n="hero.metaZeroJs">0 KB framework JS</span>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <span data-i18n="hero.metaOffline">file:// &amp; offline ready</span>
-          <span class="dot-sep" aria-hidden="true">·</span>
-          <a href="https://live.docmd.io" target="_blank" rel="noopener" data-i18n="hero.tryLive">Live playground ↗</a>
+          <span aria-hidden="true">·</span>
+          <span data-i18n="hero.metaOffline">Offline ready</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://live.docmd.io" target="_blank" rel="noopener" data-i18n="hero.tryLive">Live playground</a>
         </div>
       </div>
 
-      <!-- Top-Anchored Monochromatic 3x3 Architectural Schematic (0px Jitter) -->
-      <div class="hero-schematic" aria-label="Markdown compiles into nine documentation and agent surfaces">
+      <!-- Locked-Height 3x3 Visual Compiler Schematic (0px Shift) -->
+      <div class="hero-schematic" aria-label="One Markdown source compiles into nine documentation surfaces">
         <div class="hero-tree" id="hero-tree">
           <svg class="hero-tree-svg" viewBox="0 0 520 400" fill="none" aria-hidden="true">
             <path class="tree-track" d="M 260 46 L 260 78" />
@@ -241,70 +239,70 @@ customHead: |
           <button type="button" class="tree-node is-active" style="--nx: 16.5%; --ny: 36%;" data-beam="beam-html">
             <span class="tree-label" translate="no">HTML / SPA</span>
             <span class="tree-caption" data-i18n="tree.html">Static site</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.html">Static HTML and instant SPA navigation with 0 KB of React or Vue runtime.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.html">Instant static HTML with 0 KB of client framework JS.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 50%; --ny: 36%;" data-beam="beam-search">
             <span class="tree-label" data-i18n="tree.searchLabel">Search</span>
             <span class="tree-caption" data-i18n="tree.search">Int8 vectors</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.search">Offline hybrid vector and BM25 search running locally in a 3.2 KB client.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.search">Offline hybrid vector and BM25 search in a 3.2 KB client.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 83.5%; --ny: 36%;" data-beam="beam-assistant">
             <span class="tree-label" data-i18n="tree.aiLabel">Assistant</span>
             <span class="tree-caption" data-i18n="tree.ai">Grounded RAG</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.assistant">Grounded AI assistant loading a 4.0 KB shell with BYOK relay or local Ollama.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.assistant">Grounded answers via local Ollama or encrypted BYOK relay.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 16.5%; --ny: 62%;" data-beam="beam-llms">
             <span class="tree-label" translate="no">llms.txt</span>
             <span class="tree-caption" data-i18n="tree.feedsLabel">LLM streams</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.llms">Clean llms.txt and llms-full.txt streams emitted automatically on every build.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.llms">Clean Markdown streams emitted on every build.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 50%; --ny: 62%;" data-beam="beam-mcp">
             <span class="tree-label" translate="no">MCP Server</span>
             <span class="tree-caption" data-i18n="tree.mcp">JSON-RPC</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.mcp">Local JSON-RPC MCP server answering IDE queries from cache in under 2 ms.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.mcp">Local JSON-RPC tools answering IDE queries in under 2 ms.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 83.5%; --ny: 62%;" data-beam="beam-okf">
             <span class="tree-label" translate="no">OKF Graph</span>
             <span class="tree-caption" data-i18n="tree.okf">YAML schema</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.okf">Deterministic Open Knowledge Format YAML graph linking concepts and anchors.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.okf">Structured YAML concept graph for downstream RAG pipelines.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 16.5%; --ny: 88%;" data-beam="beam-openapi">
             <span class="tree-label" translate="no">OpenAPI</span>
             <span class="tree-caption" data-i18n="tree.openapi">REST specs</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.openapi">Interactive OpenAPI and Swagger endpoint explorers rendered from YAML or JSON.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.openapi">Interactive REST explorers compiled directly from YAML or JSON.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 50%; --ny: 88%;" data-beam="beam-pwa">
             <span class="tree-label" translate="no">Offline PWA</span>
             <span class="tree-caption" data-i18n="tree.pwa">Service worker</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.pwa">Installable PWA manifest, service worker cache, and self-contained file:// builds.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.pwa">Installable PWA cache and self-contained file:// builds.</span>
           </button>
 
           <button type="button" class="tree-node" style="--nx: 83.5%; --ny: 88%;" data-beam="beam-seo">
             <span class="tree-label" data-i18n="tree.seoLabel">SEO &amp; Skills</span>
             <span class="tree-caption" translate="no">JSON-LD · SKILL.md</span>
-            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.seo">Open Graph metadata, JSON-LD structured data, sitemaps, and SKILL.md agent rules.</span>
+            <span class="sr-only" data-whisper-text data-i18n="hero.whisper.seo">Open Graph metadata, sitemaps, and SKILL.md agent instructions.</span>
           </button>
         </div>
 
-        <p class="hero-tree-caption" id="hero-tree-whisper" data-i18n="hero.whisper.html">Static HTML and instant SPA navigation with 0 KB of React or Vue runtime.</p>
+        <p class="hero-tree-caption" id="hero-tree-whisper" data-i18n="hero.whisper.html">Instant static HTML with 0 KB of client framework JS.</p>
       </div>
     </div>
 
-    <!-- Grand Product Frame (preview.webp) + Quiet Adopter Horizon -->
+    <!-- Product Showcase Frame (preview.webp) -->
     <div class="container showcase-container">
       <div class="browser-bezel">
         <div class="browser-topbar" aria-hidden="true">
           <div class="bezel-brand">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
             <span translate="no">docs.docmd.io</span>
-            <span class="bezel-status"><i></i><span translate="no">STATIC · 0 KB FRAMEWORK JS</span></span>
+            <span class="bezel-status"><i></i><span translate="no">0 KB FRAMEWORK JS</span></span>
           </div>
           <div class="browser-meta" translate="no">45 ms rebuild · Light &amp; Dark</div>
         </div>
@@ -314,20 +312,19 @@ customHead: |
       </div>
     </div>
 
-    <!-- Subtle Full-Bleed Adopters Ticker -->
+    <!-- Adopters Horizon -->
     <div class="adopter-strip" aria-label="Projects and teams building with docmd">
       <div class="logo-marquee">
         <div class="logo-marquee-track">
-          <span class="adopter-label" data-i18n="logos.label">Powering technical docs for</span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4a4 4 0 0 0-4 4v8a4 4 0 0 1-8 0"/><circle cx="18" cy="4" r="2"/></svg> <span translate="no">Lefthook</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg> <span translate="no">Kestrel DB</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg> <span translate="no">Northstar CLI</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> <span translate="no">Aether Runtime</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17 10 5l4 8 6-6"/></svg> <span translate="no">Vektor SDK</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/></svg> <span translate="no">Stratum Cloud</span></span>
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg> <span translate="no">Pulse Grid</span></span>
-          <!-- Duplicate for continuous drift -->
-          <span class="adopter-label" aria-hidden="true" data-i18n="logos.label">Powering technical docs for</span>
+          <span class="adopter-label" data-i18n="logos.label">Powering docs for</span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 4a4 4 0 0 0-4 4v8a4 4 0 0 1-8 0"/><circle cx="18" cy="4" r="2"/></svg> <span translate="no">Lefthook</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg> <span translate="no">Kestrel DB</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg> <span translate="no">Northstar CLI</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg> <span translate="no">Aether Runtime</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17 10 5l4 8 6-6"/></svg> <span translate="no">Vektor SDK</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/></svg> <span translate="no">Stratum Cloud</span></span>
+          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg> <span translate="no">Pulse Grid</span></span>
+          <span class="adopter-label" aria-hidden="true" data-i18n="logos.label">Powering docs for</span>
           <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4a4 4 0 0 0-4 4v8a4 4 0 0 1-8 0"/><circle cx="18" cy="4" r="2"/></svg> <span translate="no">Lefthook</span></span>
           <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/></svg> <span translate="no">Kestrel DB</span></span>
           <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg> <span translate="no">Northstar CLI</span></span>
@@ -340,99 +337,135 @@ customHead: |
     </div>
   </section>
 
-  <!-- 2. INTERACTIVE COMPILER WORKBENCH: 1 MARKDOWN SOURCE -> 4 LIVE OUTPUTS -->
-  <section class="section-block section-melt" aria-label="Multi-protocol documentation compiler">
+  <!-- 2. CENTRED HEADER + LOCKED-PROPORTION VISUAL MULTI-SURFACE WORKBENCH -->
+  <section class="section-block section-melt" aria-label="One source every surface">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="stage.kicker">Compiler Architecture</span>
-          <h2 class="section-h2" data-i18n-html="stage.heading">From Markdown to four live protocols.<br><span class="display-sub">Click any source block or output tab to inspect.</span></h2>
-        </div>
-        <a href="https://docs.docmd.io/guides/ai/mcp-and-agent-skills" class="text-arrow" data-i18n="stage.link">Agent protocol docs →</a>
+      <div class="section-head section-head--center">
+        <h2 class="section-h2" data-i18n="stage.heading">One source. Every surface.</h2>
+        <p class="section-sub" data-i18n="stage.sub">Edit a single Markdown file to update your web docs, LLM stream, IDE MCP server, and concept graph.</p>
       </div>
 
       <div class="workbench" id="compiler-workbench">
-        <!-- Left: Interactive 3-Block Markdown Source -->
+        <!-- Left: Minimal 7-Line Source Mockup -->
         <div class="wb-pane wb-pane--src">
           <div class="wb-bar">
-            <span class="wb-file" translate="no">docs/configuration/zero-config.md</span>
-            <span class="wb-tag" data-i18n="wb.source">Interactive source</span>
+            <span class="wb-file" translate="no">docs/routing.md</span>
+            <span class="wb-tag" data-i18n="wb.source">Markdown</span>
           </div>
-          <div class="wb-src-blocks" role="group" aria-label="Markdown source blocks">
-            <button type="button" class="wb-src-block is-synced" data-src-part="meta">
-              <span class="wb-block-badge">frontmatter</span>
-              <pre translate="no"><code><span class="c-dim">---</span>
-<span class="c-key">title:</span> Zero-config routing
-<span class="c-key">description:</span> Automatic navigation and index build
-<span class="c-dim">---</span></code></pre>
-            </button>
-            <button type="button" class="wb-src-block" data-src-part="prose">
-              <span class="wb-block-badge">prose</span>
-              <pre translate="no"><code>Drop Markdown files into <span class="c-acc">&#96;docs/&#96;</span>. Navigation, themes,
-RTL layout, and search indexes compile automatically.</code></pre>
-            </button>
-            <button type="button" class="wb-src-block" data-src-part="callout">
-              <span class="wb-block-badge">container</span>
-              <pre translate="no"><code><span class="c-key">::: callout info Smart ownership</span>
-Auto-generated <span class="c-acc">&#96;docmd.config.json&#96;</span> tracks new locales
-and versions until you edit it by hand.
-<span class="c-key">:::</span></code></pre>
-            </button>
+          <div class="wb-minimal-src" translate="no">
+            <div class="wb-line wb-line--dim">---</div>
+            <div class="wb-line"><span class="c-key">title:</span> Zero-config routing</div>
+            <div class="wb-line wb-line--dim">---</div>
+            <div class="wb-line wb-line--gap">Drop files into <span class="c-acc">`docs/`</span> to build routes and search.</div>
+            <div class="wb-line wb-line--gap"><span class="c-key">::: callout info</span> Smart config</div>
+            <div class="wb-line">Tracks new locales until edited by hand.</div>
+            <div class="wb-line"><span class="c-key">:::</span></div>
           </div>
         </div>
 
-        <!-- Right: Live 4-Output Inspector -->
+        <!-- Right: 4 Graphical Surface Mockups in Locked CSS Grid Stack (0.0px Height Shift) -->
         <div class="wb-pane wb-pane--out">
           <div class="wb-bar">
-            <div class="agent-tabs" role="tablist" aria-label="Compiled output formats">
-              <button type="button" class="agent-tab active" id="tab-agent-ui" role="tab" aria-selected="true" data-agent="ui" data-i18n="wb.tabUi">Rendered UI</button>
+            <div class="agent-tabs" role="tablist" aria-label="Compiled surfaces">
+              <button type="button" class="agent-tab active" id="tab-agent-ui" role="tab" aria-selected="true" data-agent="ui" data-i18n="wb.tabUi">Site UI</button>
               <button type="button" class="agent-tab" id="tab-agent-llms" role="tab" aria-selected="false" tabindex="-1" data-agent="llms" translate="no">llms.txt</button>
               <button type="button" class="agent-tab" id="tab-agent-mcp" role="tab" aria-selected="false" tabindex="-1" data-agent="mcp" translate="no">MCP</button>
               <button type="button" class="agent-tab" id="tab-agent-okf" role="tab" aria-selected="false" tabindex="-1" data-agent="okf" translate="no">OKF</button>
             </div>
-            <span class="wb-file" id="agent-pane-file" translate="no">site/zero-config/index.html</span>
+            <span class="wb-file" id="agent-pane-file" translate="no">site/routing/index.html</span>
           </div>
 
-          <div class="agent-panel active" id="agent-ui" role="tabpanel" aria-labelledby="tab-agent-ui">
-            <div class="wb-rendered-doc">
-              <div class="wb-out-target is-synced" data-out-part="meta">
-                <div class="wb-doc-crumb" translate="no">Configuration / Zero-config</div>
-                <h3>Zero-config routing</h3>
-              </div>
-              <p class="wb-out-target" data-out-part="prose">Drop Markdown files into <code>docs/</code>. Navigation, themes, RTL layout, and search indexes compile automatically.</p>
-              <div class="wb-callout wb-out-target" data-out-part="callout">
-                <strong>Smart ownership</strong>
-                <span>Auto-generated <code>docmd.config.json</code> tracks new locales and versions until you edit it by hand.</span>
-              </div>
-              <div class="wb-metrics">
-                <span>45 ms rebuild</span>
-                <span>0 KB framework JS</span>
-                <span>Copy context ready</span>
+          <div class="stage-stack wb-stage-stack">
+            <!-- Panel 1: Minimal Doc UI Mockup -->
+            <div class="stage-pane is-active" id="agent-ui" role="tabpanel" aria-labelledby="tab-agent-ui">
+              <div class="mock-doc-ui">
+                <div class="mock-doc-nav" aria-hidden="true">
+                  <span class="sk-line sk-w60"></span>
+                  <span class="sk-line sk-w85 is-hi"></span>
+                  <span class="sk-line sk-w70"></span>
+                  <span class="sk-line sk-w50"></span>
+                </div>
+                <div class="mock-doc-main">
+                  <span class="mock-crumb" translate="no">Guides / Routing</span>
+                  <h3>Zero-config routing</h3>
+                  <p>Drop files into <code>docs/</code> to build routes and search.</p>
+                  <div class="mock-callout-bar">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span><strong>Smart config</strong> — Tracks new locales automatically.</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="agent-panel" id="agent-llms" role="tabpanel" aria-labelledby="tab-agent-llms" hidden>
-            <div class="machine-kv">
-              <div class="mkv-row wb-out-target is-synced" data-out-part="meta"><span class="mkv-k">Header · /llms.txt</span><span class="mkv-v" translate="no"># Zero-config routing — Automatic navigation and index build</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="prose"><span class="mkv-k">Body stream</span><span class="mkv-v">Clean Markdown stripped of nav chrome — 68% fewer tokens than raw HTML.</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="callout"><span class="mkv-k">Semantic note</span><span class="mkv-v" translate="no">&gt; [INFO] Smart ownership: Auto-generated docmd.config.json tracks locales.</span></div>
+            <!-- Panel 2: Visual Token-Compression Mockup (llms.txt) -->
+            <div class="stage-pane" id="agent-llms" role="tabpanel" aria-labelledby="tab-agent-llms">
+              <div class="mock-llms">
+                <div class="mock-llms-head">
+                  <span class="mock-pill" translate="no">/llms.txt</span>
+                  <span class="mock-pill" translate="no">/llms-full.txt</span>
+                  <span class="mock-stat-accent">−71% tokens</span>
+                </div>
+                <div class="mock-bars">
+                  <div class="mock-bar-row">
+                    <span>Raw HTML</span>
+                    <div class="mock-bar-track"><i style="width: 94%"></i></div>
+                    <code translate="no">14.2k</code>
+                  </div>
+                  <div class="mock-bar-row is-accent">
+                    <span translate="no">llms.txt</span>
+                    <div class="mock-bar-track"><i style="width: 27%"></i></div>
+                    <code translate="no">4.1k</code>
+                  </div>
+                </div>
+                <p class="mock-caption">Navigation chrome stripped automatically on every build.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="agent-panel" id="agent-mcp" role="tabpanel" aria-labelledby="tab-agent-mcp" hidden>
-            <div class="machine-kv">
-              <div class="mkv-row wb-out-target is-synced" data-out-part="meta"><span class="mkv-k">JSON-RPC tool</span><span class="mkv-v" translate="no">read_doc({ path: "configuration/zero-config" }) · 1.4 ms</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="prose"><span class="mkv-k">Indexed chunk</span><span class="mkv-v">Hybrid vector + BM25 passage ready for Cursor, Claude Code, and Windsurf.</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="callout"><span class="mkv-k">Directive metadata</span><span class="mkv-v" translate="no">{ "type": "callout", "tone": "info", "title": "Smart ownership" }</span></div>
+            <!-- Panel 3: Visual IDE MCP Tool Call Mockup -->
+            <div class="stage-pane" id="agent-mcp" role="tabpanel" aria-labelledby="tab-agent-mcp">
+              <div class="mock-mcp">
+                <div class="mock-mcp-flow">
+                  <div class="mock-mcp-node">
+                    <span class="mock-node-k">IDE Agent</span>
+                    <strong translate="no">search_docs("routing")</strong>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <div class="mock-mcp-node is-hit">
+                    <span class="mock-node-k">Local index</span>
+                    <strong translate="no">1.4 ms · 3 matches</strong>
+                  </div>
+                </div>
+                <button type="button" class="cmd-pill cmd-pill--wide" onclick="copyCmd(this)" data-cmd="npx @docmd/core mcp" aria-label="Copy npx @docmd/core mcp">
+                  <span class="cmd-prompt" aria-hidden="true">$</span>
+                  <span class="cmd-text" translate="no">npx @docmd/core mcp</span>
+                  <span class="copy-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  </span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div class="agent-panel" id="agent-okf" role="tabpanel" aria-labelledby="tab-agent-okf" hidden>
-            <div class="machine-kv">
-              <div class="mkv-row wb-out-target is-synced" data-out-part="meta"><span class="mkv-k">Concept node</span><span class="mkv-v" translate="no">id: zero-config-routing · bundle: site/okf/index.yaml</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="prose"><span class="mkv-k">Extracted relations</span><span class="mkv-v" translate="no">links_to: [navigation, rtl-layout, offline-search]</span></div>
-              <div class="mkv-row wb-out-target" data-out-part="callout"><span class="mkv-k">Rule anchor</span><span class="mkv-v" translate="no">constraint: smart-ownership · mutable_until: manual-edit</span></div>
+            <!-- Panel 4: Visual OKF Concept Graph SVG -->
+            <div class="stage-pane" id="agent-okf" role="tabpanel" aria-labelledby="tab-agent-okf">
+              <div class="mock-okf">
+                <svg class="mock-okf-svg" viewBox="0 0 380 132" fill="none" aria-hidden="true">
+                  <line x1="190" y1="66" x2="74" y2="28" class="okf-edge"/>
+                  <line x1="190" y1="66" x2="306" y2="28" class="okf-edge"/>
+                  <line x1="190" y1="66" x2="74" y2="104" class="okf-edge"/>
+                  <line x1="190" y1="66" x2="306" y2="104" class="okf-edge"/>
+                  <rect x="20" y="12" width="108" height="30" rx="7" class="okf-leaf"/>
+                  <text x="74" y="31" text-anchor="middle" class="okf-txt">workspaces</text>
+                  <rect x="252" y="12" width="108" height="30" rx="7" class="okf-leaf"/>
+                  <text x="306" y="31" text-anchor="middle" class="okf-txt">i18n-rtl</text>
+                  <rect x="20" y="88" width="108" height="30" rx="7" class="okf-leaf"/>
+                  <text x="74" y="107" text-anchor="middle" class="okf-txt">vector-index</text>
+                  <rect x="252" y="88" width="108" height="30" rx="7" class="okf-leaf"/>
+                  <text x="306" y="107" text-anchor="middle" class="okf-txt">smart-config</text>
+                  <rect x="132" y="48" width="116" height="36" rx="9" class="okf-hub"/>
+                  <text x="190" y="70" text-anchor="middle" class="okf-txt okf-txt--hub">routing</text>
+                </svg>
+                <p class="mock-caption" translate="no">site/okf/index.yaml · Deterministic concept graph</p>
+              </div>
             </div>
           </div>
         </div>
@@ -440,142 +473,143 @@ and versions until you edit it by hand.
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE HAIRLINE 3x2 ARCHITECTURAL AUTHORING GRID -->
+  <!-- 3. GRAPHICAL 3x2 COMPONENT BENTO (ZERO NESTED BORDERS, ZERO SHIFT) -->
   <section class="section-block" aria-label="Built-in authoring capabilities">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow" data-i18n="builtin.kicker">Authoring System</span>
-          <h2 class="section-h2" data-i18n-html="builtin.heading">Author in plain Markdown.<br><span class="display-sub">Test every built-in block live — zero imports.</span></h2>
+          <h2 class="section-h2" data-i18n="builtin.heading">Built-in components. Zero imports.</h2>
+          <p class="section-sub" data-i18n="builtin.sub">Author rich interactive layouts in plain Markdown without React boilerplate.</p>
         </div>
-        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Explore extensions →</a>
+        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Browse extensions</a>
       </div>
 
       <div class="arch-grid">
-        <!-- Cell 1: Native Markdown containers (Interactive package tabs + callout tones) -->
+        <!-- Cell 1: Containers -->
         <div class="arch-cell arch-cell--dots" id="cell-containers">
           <div class="arch-cell-copy">
-            <h3 data-i18n="bento.containers.title">Native Markdown containers</h3>
-            <p data-i18n="bento.containers.sub">Callouts, synced tabs, steps, cards, collapsibles, buttons, and changelogs.</p>
+            <h3 data-i18n="bento.containers.title">Markdown UI containers</h3>
+            <p data-i18n="bento.containers.sub">Synced tabs, callouts, steps, cards, and changelogs.</p>
           </div>
           <div class="cell-stage">
-            <div class="cell-control-row">
-              <div class="mini-tabs-bar" role="group" aria-label="Package manager preview">
-                <button type="button" class="mini-tab-btn is-on" data-pkg-cmd="npx @docmd/core dev" translate="no">npm</button>
-                <button type="button" class="mini-tab-btn" data-pkg-cmd="pnpm dlx @docmd/core dev" translate="no">pnpm</button>
-                <button type="button" class="mini-tab-btn" data-pkg-cmd="bunx @docmd/core dev" translate="no">bun</button>
-              </div>
-              <div class="mini-tone-bar" role="group" aria-label="Callout tone preview">
-                <button type="button" class="mini-tone-btn is-on" data-tone="info">Info</button>
-                <button type="button" class="mini-tone-btn" data-tone="tip">Tip</button>
-                <button type="button" class="mini-tone-btn" data-tone="warn">Warn</button>
-              </div>
+            <div class="mini-tabs-bar" role="group" aria-label="Package manager tabs">
+              <button type="button" class="mini-tab-btn is-on" data-pkg-cmd="npx @docmd/core dev" translate="no">npm</button>
+              <button type="button" class="mini-tab-btn" data-pkg-cmd="pnpm dlx @docmd/core dev" translate="no">pnpm</button>
+              <button type="button" class="mini-tab-btn" data-pkg-cmd="bunx @docmd/core dev" translate="no">bun</button>
             </div>
-            <div class="mini-live-box" id="cell-pkg-out" data-tone-state="info">
-              <code id="cell-pkg-code" translate="no">$ npx @docmd/core dev</code>
-              <span id="cell-tone-note">Synced tab state across every page</span>
+            <div class="visual-cmd-strip"><code id="cell-pkg-code" translate="no">$ npx @docmd/core dev</code></div>
+            <div class="mini-steps-line" aria-hidden="true">
+              <span><b>1</b> Init</span><i></i><span><b>2</b> Write</span><i></i><span><b>3</b> Ship</span>
             </div>
           </div>
         </div>
 
-        <!-- Cell 2: Diagrams & server math (Interactive Flowchart / KaTeX toggle) -->
+        <!-- Cell 2: Diagrams & Math -->
         <div class="arch-cell" id="cell-diagrams">
           <div class="arch-cell-copy">
             <h3 data-i18n="bento.tech.title">Diagrams &amp; server math</h3>
-            <p data-i18n="bento.tech.sub">Lazy code-split Mermaid diagrams and compile-time KaTeX equations.</p>
+            <p data-i18n="bento.tech.sub">Code-split Mermaid graphs and build-time KaTeX.</p>
           </div>
           <div class="cell-stage">
-            <div class="mini-tabs-bar" role="group" aria-label="Diagram or math preview">
-              <button type="button" class="mini-tab-btn is-on" data-tech-view="flow">Flowchart</button>
-              <button type="button" class="mini-tab-btn" data-tech-view="math" translate="no">KaTeX</button>
-            </div>
-            <div class="mini-tech-stage" id="cell-tech-flow">
-              <svg class="mini-flow-svg" viewBox="0 0 280 44" fill="none" aria-hidden="true">
-                <rect x="2" y="8" width="68" height="28" rx="6" class="mf-node"/>
-                <text x="36" y="25" text-anchor="middle" class="mf-txt">.md</text>
-                <path d="M 72 22 L 104 22" class="mf-edge"/>
-                <rect x="106" y="8" width="68" height="28" rx="6" class="mf-node mf-node--hi"/>
-                <text x="140" y="25" text-anchor="middle" class="mf-txt mf-txt--hi">docmd</text>
-                <path d="M 176 22 L 208 22" class="mf-edge"/>
-                <rect x="210" y="8" width="68" height="28" rx="6" class="mf-node"/>
-                <text x="244" y="25" text-anchor="middle" class="mf-txt">HTML+MCP</text>
-              </svg>
-            </div>
-            <div class="mini-math-line" id="cell-tech-math" hidden translate="no">score(q, d) = α · BM25 + (1 − α) · cos(θ)</div>
+            <svg class="mini-flow-svg" viewBox="0 0 280 44" fill="none" aria-hidden="true">
+              <rect x="2" y="8" width="68" height="28" rx="6" class="mf-node"/>
+              <text x="36" y="26" text-anchor="middle" class="mf-txt">.md</text>
+              <path d="M 72 22 L 104 22" class="mf-edge"/>
+              <rect x="106" y="8" width="68" height="28" rx="6" class="mf-node mf-node--hi"/>
+              <text x="140" y="26" text-anchor="middle" class="mf-txt mf-txt--hi">docmd</text>
+              <path d="M 176 22 L 208 22" class="mf-edge"/>
+              <rect x="210" y="8" width="68" height="28" rx="6" class="mf-node"/>
+              <text x="244" y="26" text-anchor="middle" class="mf-txt">HTML</text>
+            </svg>
+            <div class="visual-math-strip" translate="no">α · BM25 + (1 − α) · cos(θ)</div>
           </div>
         </div>
 
-        <!-- Cell 3: OpenAPI & zero-runtime MDX (Interactive endpoint tester) -->
+        <!-- Cell 3: OpenAPI & MDX -->
         <div class="arch-cell arch-cell--dots" id="cell-openapi">
           <div class="arch-cell-copy">
-            <h3 data-i18n="bento.api.title">OpenAPI &amp; zero-runtime MDX</h3>
-            <p data-i18n="bento.api.sub">Interactive REST endpoint explorers and build-time JSX evaluation.</p>
+            <h3 data-i18n="bento.api.title">OpenAPI &amp; static MDX</h3>
+            <p data-i18n="bento.api.sub">Interactive REST explorers and build-time JSX.</p>
           </div>
           <div class="cell-stage">
-            <div class="mini-api-list" role="group" aria-label="OpenAPI endpoint preview">
-              <button type="button" class="mini-api-pill is-on" data-api-res="200 OK · 0.4 ms · { &quot;hits&quot;: 3, &quot;mode&quot;: &quot;int8+bm25&quot; }">
-                <span class="http-get" translate="no">GET</span> <code translate="no">/v1/docs/search</code>
-              </button>
-              <button type="button" class="mini-api-pill" data-api-res="200 OK · 14 ms · { &quot;citations&quot;: [&quot;/mcp.md&quot;], &quot;stream&quot;: true }">
-                <span class="http-post" translate="no">POST</span> <code translate="no">/v1/ai/completions</code>
-              </button>
+            <div class="visual-api-row">
+              <span class="http-get" translate="no">GET</span>
+              <code translate="no">/v1/docs/search</code>
+              <span class="api-ms">200 · 0.4 ms</span>
             </div>
-            <div class="mini-api-out" id="cell-api-out" translate="no">200 OK · 0.4 ms · { "hits": 3, "mode": "int8+bm25" }</div>
+            <div class="visual-api-row">
+              <span class="http-post" translate="no">POST</span>
+              <code translate="no">/v1/ai/chat</code>
+              <span class="api-ms">200 · stream</span>
+            </div>
           </div>
         </div>
 
-        <!-- Cell 4: Workspaces & versioning (Interactive route resolver) -->
+        <!-- Cell 4: Workspaces & Versions -->
         <div class="arch-cell" id="cell-workspaces">
           <div class="arch-cell-copy">
             <h3 data-i18n="bento.scale.title">Workspaces &amp; versioning</h3>
-            <p data-i18n="bento.scale.sub">Unify multiple products and release branches under one navigation shell.</p>
+            <p data-i18n="bento.scale.sub">Multiple products and releases in one shell.</p>
           </div>
           <div class="cell-stage">
-            <div class="mini-ws-pills" role="group" aria-label="Workspace and version switcher preview">
+            <div class="mini-ws-pills" role="group" aria-label="Workspace switcher">
               <button type="button" class="mini-ws-btn is-on" data-ws="core" translate="no">Core</button>
               <button type="button" class="mini-ws-btn" data-ws="search" translate="no">Search</button>
-              <button type="button" class="mini-ws-btn" data-ws="assistant" translate="no">Assistant</button>
-              <button type="button" class="mini-ver-btn" id="cell-ver-btn" data-ver="v0.10" translate="no">v0.10 ↻</button>
+              <button type="button" class="mini-ws-btn" data-ws="ai" translate="no">AI</button>
+              <button type="button" class="mini-ver-btn" id="cell-ver-btn" data-ver="v0.10" aria-label="Toggle version">
+                <span id="cell-ver-label" translate="no">v0.10</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+              </button>
             </div>
-            <div class="mini-route-bar" id="cell-ws-route" translate="no">docs.docmd.io/v0.10/core/ · isolated index</div>
+            <div class="visual-route-strip" id="cell-ws-route" translate="no">docs.docmd.io/v0.10/core/</div>
           </div>
         </div>
 
-        <!-- Cell 5: Localisation & native RTL (Interactive LTR <-> RTL switcher) -->
+        <!-- Cell 5: Visual LTR <-> RTL Layout Mirror Mockup -->
         <div class="arch-cell arch-cell--dots" id="cell-i18n">
           <div class="arch-cell-copy">
             <h3 data-i18n="bento.rtl.title">Localisation &amp; native RTL</h3>
-            <p data-i18n="bento.rtl.sub">Compile multi-locale sites from string dictionaries or folders with full RTL.</p>
+            <p data-i18n="bento.rtl.sub">Automatic layout mirroring across locales.</p>
           </div>
           <div class="cell-stage">
-            <div class="mini-tabs-bar" role="group" aria-label="Locale layout preview">
-              <button type="button" class="mini-tab-btn is-on" data-loc-dir="rtl" data-loc-lang="ar" data-loc-h="توثيق متعدد اللغات" data-loc-p="تخطيط تلقائي من اليمين إلى اليسار مع عزل الشيفرة." translate="no">AR · RTL</button>
-              <button type="button" class="mini-tab-btn" data-loc-dir="ltr" data-loc-lang="en" data-loc-h="Multi-locale docs" data-loc-p="Logical CSS flips sidebars and callouts automatically." translate="no">EN</button>
-              <button type="button" class="mini-tab-btn" data-loc-dir="ltr" data-loc-lang="de" data-loc-h="Mehrsprachige Doku" data-loc-p="Übersetzungen per Ordner oder stringMode kompilieren." translate="no">DE</button>
-              <button type="button" class="mini-tab-btn" data-loc-dir="ltr" data-loc-lang="zh" data-loc-h="原生多语言与分词" data-loc-p="构建期自动生成独立语言路由与本地搜索索引。" translate="no">中文</button>
+            <div class="mini-tabs-bar" role="group" aria-label="Direction preview">
+              <button type="button" class="mini-tab-btn is-on" data-rtl-mode="rtl" translate="no">AR · RTL</button>
+              <button type="button" class="mini-tab-btn" data-rtl-mode="ltr" translate="no">EN · LTR</button>
+              <button type="button" class="mini-tab-btn" data-rtl-mode="ltr-zh" translate="no">中文</button>
             </div>
-            <div class="mini-rtl-sample" id="cell-loc-card" dir="rtl" lang="ar">
-              <strong id="cell-loc-h">توثيق متعدد اللغات</strong>
-              <span id="cell-loc-p">تخطيط تلقائي من اليمين إلى اليسار مع عزل الشيفرة.</span>
+            <div class="visual-rtl-frame is-rtl" id="cell-rtl-frame" aria-hidden="true">
+              <div class="vrtl-side">
+                <i></i><i class="is-hi"></i><i></i>
+              </div>
+              <div class="vrtl-body">
+                <b id="cell-rtl-tag" translate="no">dir="rtl"</b>
+                <span></span><span class="w70"></span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Cell 6: Git-synced Threads & CLI add-ons (Interactive resolve + copy) -->
+        <!-- Cell 6: Git-Synced Threads & CLI Add-ons -->
         <div class="arch-cell" id="cell-threads">
           <div class="arch-cell-copy">
-            <h3 data-i18n="bento.threads.title">Git-synced Threads &amp; CLI add-ons</h3>
-            <p data-i18n="bento.threads.sub">Inline review discussions in Markdown plus one-command extensions.</p>
+            <h3 data-i18n="bento.threads.title">Inline Threads &amp; add-ons</h3>
+            <p data-i18n="bento.threads.sub">Review discussions synced to Git plus CLI extensions.</p>
           </div>
           <div class="cell-stage">
-            <div class="mini-thread-row">
-              <span class="mini-thread-msg"><strong>@maya</strong> Document offline flag</span>
-              <button type="button" class="mini-react-btn" id="cell-react-btn" aria-pressed="false">👍 <span>3</span></button>
-              <button type="button" class="mini-resolve-btn" id="cell-resolve-btn" aria-pressed="false">Resolve</button>
+            <div class="visual-thread-pill">
+              <span class="vt-avatar" aria-hidden="true">M</span>
+              <span class="vt-text">Clarify offline flag</span>
+              <button type="button" class="mini-resolve-btn is-resolved" id="cell-resolve-btn" aria-pressed="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Resolved</span>
+              </button>
             </div>
-            <button type="button" class="mini-cli-card mini-cli-copy" onclick="copyCmd(this)" data-cmd="docmd add math pwa threads" aria-label="Copy docmd add math pwa threads">
-              <span class="mini-cli-line"><span class="cmd-prompt">$</span> <code translate="no">docmd add math pwa threads</code></span>
-              <span class="mini-cli-out">Copy ⎘</span>
+            <button type="button" class="visual-cli-btn" onclick="copyCmd(this)" data-cmd="docmd add math pwa threads" aria-label="Copy docmd add math pwa threads">
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <code translate="no">docmd add math pwa threads</code>
+              <span class="copy-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              </span>
             </button>
           </div>
         </div>
@@ -583,32 +617,30 @@ and versions until you edit it by hand.
     </div>
   </section>
 
-  <!-- 4. LOCKED-HEIGHT INTELLIGENCE WORKBENCH: SEARCH & ASSISTANT -->
+  <!-- 4. CENTRED HEADER + VISUAL SEARCH & GROUNDED AI MOCKUPS -->
   <section class="section-block section-melt" aria-label="Offline vector search and grounded AI">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="intel.kicker">Built-In Intelligence</span>
-          <h2 class="section-h2" data-i18n-html="intel.heading">Private vector search.<br><span class="display-sub">Grounded AI with zero exposed keys.</span></h2>
-        </div>
+      <div class="section-head section-head--center">
+        <h2 class="section-h2" data-i18n="intel.heading">Private vector search and grounded AI.</h2>
+        <p class="section-sub" data-i18n="intel.sub">In-browser semantic ranking paired with local Ollama or KMS-encrypted BYOK chat.</p>
       </div>
 
       <div class="intel-duo">
-        <!-- Module 1: docmd Search -->
+        <!-- Left: Visual Search Spotlight Mockup -->
         <div class="intel-card">
           <div class="intel-card-top">
             <div>
-              <span class="intel-pkg" translate="no">docmd-search</span>
-              <h3 data-i18n="searchSec.headingClean">In-browser semantic search</h3>
-              <p data-i18n="searchSec.short">Pre-compiled int8 embeddings fused with BM25 keyword ranking inside a 3.2 KB client.</p>
+              <h3 data-i18n="searchSec.headingClean">Offline semantic search</h3>
+              <p data-i18n="searchSec.short">Int8 vector embeddings fused with BM25 in a 3.2 KB client.</p>
             </div>
-            <a href="https://docs.docmd.io/search/" class="text-arrow" data-i18n="intel.docs">Docs →</a>
+            <a href="https://docs.docmd.io/search/" class="text-arrow" data-i18n="intel.docs">Docs</a>
           </div>
 
           <div class="intel-widget">
             <div class="live-search-input-row">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="home-live-search" value="offline vector" aria-label="Test semantic search" placeholder="Search: mcp, rtl, docusaurus…">
+              <label for="home-live-search" class="sr-only">Test semantic search</label>
+              <input type="search" id="home-live-search" value="offline vector" placeholder="Try: mcp, rtl, docusaurus…">
               <span class="live-search-ms" id="home-live-ms">0.3 ms</span>
             </div>
             <div class="search-preset-chips">
@@ -619,76 +651,118 @@ and versions until you edit it by hand.
             </div>
             <div class="live-search-list" id="home-live-results">
               <div class="ls-hit">
-                <div><strong>Offline semantic vector search</strong><span>/plugins/search · Int8 embeddings + BM25</span></div>
-                <span class="ls-score">98%</span>
+                <div class="ls-hit-copy"><strong>Offline semantic vector search</strong><span>/plugins/search</span></div>
+                <div class="ls-score-wrap"><div class="ls-meter"><i style="width:98%"></i></div><span class="ls-score">98%</span></div>
               </div>
               <div class="ls-hit">
-                <div><strong>Air-gapped &amp; file:// builds</strong><span>/deployment/offline · Self-contained output</span></div>
-                <span class="ls-score">92%</span>
+                <div class="ls-hit-copy"><strong>Air-gapped &amp; file:// builds</strong><span>/deployment/offline</span></div>
+                <div class="ls-score-wrap"><div class="ls-meter"><i style="width:92%"></i></div><span class="ls-score">92%</span></div>
               </div>
               <div class="ls-hit">
-                <div><strong>Multilingual embedding models</strong><span>/search/models · MiniLM L12 &amp; MPNet</span></div>
-                <span class="ls-score">87%</span>
+                <div class="ls-hit-copy"><strong>Multilingual embedding models</strong><span>/search/models</span></div>
+                <div class="ls-score-wrap"><div class="ls-meter"><i style="width:87%"></i></div><span class="ls-score">87%</span></div>
               </div>
             </div>
           </div>
 
           <div class="intel-card-foot">
-            <span>&lt; 1 ms query · Zero cloud telemetry</span>
-            <code translate="no">npm i docmd-search</code>
+            <span>Zero cloud telemetry</span>
+            <button type="button" class="inline-copy-cmd" onclick="copyCmd(this)" data-cmd="npm i docmd-search"><code translate="no">$ npm i docmd-search</code></button>
           </div>
         </div>
 
-        <!-- Module 2: docmd Assistant -->
+        <!-- Right: Graphical Assistant Chat Mockup (Locked .stage-stack, Zero Code Dump!) -->
         <div class="intel-card">
           <div class="intel-card-top">
             <div>
-              <span class="intel-pkg" translate="no">docmd-assistant</span>
               <h3 data-i18n="assistantSec.headingClean">Grounded RAG assistant</h3>
-              <p data-i18n="assistantSec.short">Cites exact passages from your compiled index via local Ollama or KMS-encrypted Cloud Relay.</p>
+              <p data-i18n="assistantSec.short">Cites exact passages via Ollama or encrypted Cloud BYOK.</p>
             </div>
-            <a href="https://docs.docmd.io/assistant/" class="text-arrow" data-i18n="intel.docs">Docs →</a>
+            <a href="https://docs.docmd.io/assistant/" class="text-arrow" data-i18n="intel.docs">Docs</a>
           </div>
 
           <div class="intel-widget">
             <div class="live-ai-prompts" role="tablist" aria-label="Assistant deployment modes">
-              <button type="button" class="live-ai-btn active" role="tab" aria-selected="true" data-ai="ollama">Local Ollama</button>
-              <button type="button" class="live-ai-btn" role="tab" aria-selected="false" data-ai="byok">Cloud BYOK Relay</button>
-              <button type="button" class="live-ai-btn" role="tab" aria-selected="false" data-ai="mcp">MCP &amp; Tools</button>
+              <button type="button" class="live-ai-btn active" id="ai-tab-ollama" role="tab" aria-selected="true" data-ai="ollama">Local Ollama</button>
+              <button type="button" class="live-ai-btn" id="ai-tab-byok" role="tab" aria-selected="false" tabindex="-1" data-ai="byok">Cloud BYOK</button>
+              <button type="button" class="live-ai-btn" id="ai-tab-mcp" role="tab" aria-selected="false" tabindex="-1" data-ai="mcp">MCP Tools</button>
             </div>
-            <div class="live-ai-stage" id="home-ai-output">
-              <p class="live-ai-lead">Run embeddings and completions locally via <code>http://localhost:11434</code> with Llama, Qwen, or Mistral.</p>
-              <pre class="live-ai-snippet" translate="no"><code>new DocmdAssistantEngine({
-  provider: 'ollama',
-  model: 'llama3.3',
-  baseUrl: 'http://localhost:11434'
-});</code></pre>
-              <div class="live-ai-sources">
-                <span>Sources</span>
-                <code translate="no">/assistant/ollama.md</code>
-                <code translate="no">/aiplug/providers.md</code>
+
+            <div class="stage-stack ai-stage-stack">
+              <!-- Visual Chat Mockup 1: Ollama -->
+              <div class="stage-pane is-active" id="ai-pane-ollama" role="tabpanel" aria-labelledby="ai-tab-ollama">
+                <div class="mock-chat">
+                  <div class="mock-chat-q">How do I run docs offline?</div>
+                  <div class="mock-chat-route">
+                    <span class="route-dot"></span>
+                    <span translate="no">localhost:11434 · llama3.3 · 100% air-gapped</span>
+                  </div>
+                  <div class="mock-chat-a">
+                    Build with <code>docmd build --offline</code> for self-contained HTML and local vector indexes.
+                    <div class="mock-cites">
+                      <span translate="no">/deployment/offline.md</span>
+                      <span translate="no">/assistant/ollama.md</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Chat Mockup 2: Cloud BYOK -->
+              <div class="stage-pane" id="ai-pane-byok" role="tabpanel" aria-labelledby="ai-tab-byok">
+                <div class="mock-chat">
+                  <div class="mock-chat-q">Are API keys exposed on GitHub Pages?</div>
+                  <div class="mock-chat-route">
+                    <span class="route-dot"></span>
+                    <span translate="no">KMS Envelope · Domain allowlist · 0 client secrets</span>
+                  </div>
+                  <div class="mock-chat-a">
+                    Never. Keys stay encrypted in hardware KMS on docmd Cloud and stream over your allowlisted domain.
+                    <div class="mock-cites">
+                      <span translate="no">/assistant/cloud-relay.md</span>
+                      <span translate="no">/plugins/ai.md</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Chat Mockup 3: MCP Tools -->
+              <div class="stage-pane" id="ai-pane-mcp" role="tabpanel" aria-labelledby="ai-tab-mcp">
+                <div class="mock-chat">
+                  <div class="mock-chat-q">Connect Cursor to my project docs</div>
+                  <div class="mock-chat-route">
+                    <span class="route-dot"></span>
+                    <span translate="no">JSON-RPC 2.0 · search_docs · read_doc · 1.4 ms</span>
+                  </div>
+                  <div class="mock-chat-a">
+                    Point your IDE MCP config at <code>npx @docmd/core mcp</code> for instant cached passage retrieval.
+                    <div class="mock-cites">
+                      <span translate="no">/reference/mcp-server.md</span>
+                      <span translate="no">/guides/agent-skills.md</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="intel-card-foot">
-            <span>4.0 KB lazy shell · Powered by aiplug</span>
-            <code translate="no">npm i docmd-assistant</code>
+            <span>4.0 KB lazy shell</span>
+            <button type="button" class="inline-copy-cmd" onclick="copyCmd(this)" data-cmd="npm i docmd-assistant"><code translate="no">$ npm i docmd-assistant</code></button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. MEASURED ENGINEERING BENCHMARKS (#benchmarks) -->
-  <section class="section-block" id="benchmarks" aria-label="Performance benchmarks and comparison">
+  <!-- 5. VISUAL PERFORMANCE BENCHMARKS (#benchmarks) -->
+  <section class="section-block" id="benchmarks" aria-label="Performance benchmarks">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow" data-i18n="compare.kicker">Benchmarks</span>
-          <h2 class="section-h2" data-i18n-html="compare.heading">Engineered like a bundler.<br><span class="display-sub">Measured against SPA documentation tools.</span></h2>
+          <h2 class="section-h2" data-i18n="compare.heading">Built for speed.</h2>
+          <p class="section-sub" data-i18n="compare.sub">Zero client framework runtime and sub-50 ms incremental rebuilds.</p>
         </div>
-        <a href="https://docs.docmd.io/comparison/" class="text-arrow" data-i18n="compare.link">Full comparison →</a>
+        <a href="https://docs.docmd.io/comparison/" class="text-arrow" data-i18n="compare.link">Full comparison</a>
       </div>
 
       <div class="charts-grid">
@@ -753,12 +827,11 @@ and versions until you edit it by hand.
               <span class="bar-val">680 ms</span>
             </div>
           </div>
-          <p class="chart-foot-note" data-i18n="chart.speed.note">Measured on single-file Markdown edits with warm compiler cache.</p>
         </div>
 
         <div class="chart-card chart-card--wide">
           <div class="chart-head">
-            <h3 data-i18n="chart.cov.title">Native capabilities included out of the box</h3>
+            <h3 data-i18n="chart.cov.title">Included out of the box</h3>
             <div class="chart-legend">
               <span><i class="dot-yes"></i> Built-in</span>
               <span><i class="dot-part"></i> Plugin / Paid</span>
@@ -812,76 +885,98 @@ and versions until you edit it by hand.
     </div>
   </section>
 
-  <!-- 6. MIGRATION & STANDALONE MICRO-LIBRARIES (#migrate) -->
+  <!-- 6. VISUAL MIGRATION MAP & MICRO-LIBRARIES (#migrate) -->
   <section class="section-block section-melt" id="migrate" aria-label="Migration and standalone libraries">
     <div class="container">
       <div class="foundation-split">
         <div class="migrate-card arch-cell--dots">
-          <span class="eyebrow" data-i18n="migrate.kicker">Migration</span>
-          <h2 class="section-h2" data-i18n-html="migrate.heading">Switch in one command.<br><span class="display-sub">Keep your Markdown and URLs.</span></h2>
-          <p class="migrate-desc" id="mig-desc" data-i18n="migrate.desc">Converts sidebars, preserves static assets, rewrites admonitions to native callouts, and generates a clean config.</p>
+          <h2 class="section-h2" data-i18n="migrate.heading">Switch in one command.</h2>
+          <p class="migrate-desc" data-i18n="migrate.sub">Keep your Markdown files, assets, and URL structure intact.</p>
 
           <div class="migrate-tabs" role="tablist" aria-label="Source framework">
-            <button type="button" class="mig-tab active" role="tab" aria-selected="true" data-mig="docusaurus">Docusaurus</button>
-            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="vitepress">VitePress</button>
-            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="mkdocs">MkDocs</button>
-            <button type="button" class="mig-tab" role="tab" aria-selected="false" data-mig="starlight">Starlight</button>
+            <button type="button" class="mig-tab active" id="mig-tab-docusaurus" role="tab" aria-selected="true" data-mig="docusaurus" translate="no">Docusaurus</button>
+            <button type="button" class="mig-tab" id="mig-tab-vitepress" role="tab" aria-selected="false" tabindex="-1" data-mig="vitepress" translate="no">VitePress</button>
+            <button type="button" class="mig-tab" id="mig-tab-mkdocs" role="tab" aria-selected="false" tabindex="-1" data-mig="mkdocs" translate="no">MkDocs</button>
+            <button type="button" class="mig-tab" id="mig-tab-starlight" role="tab" aria-selected="false" tabindex="-1" data-mig="starlight" translate="no">Starlight</button>
+          </div>
+
+          <!-- Visual File-Mapping Mockup in Locked .stage-stack (0.0px Height Shift!) -->
+          <div class="stage-stack mig-stage-stack">
+            <div class="stage-pane is-active" id="mig-pane-docusaurus" role="tabpanel" aria-labelledby="mig-tab-docusaurus">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>sidebars.js</code><span>→</span><code class="is-to">docmd.config.json</code></div>
+                <div class="mig-map-row"><code>:::tip / :::note</code><span>→</span><code class="is-to">::: callout</code></div>
+                <div class="mig-map-row"><code>static/*</code><span>→</span><code class="is-to">assets/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-vitepress" role="tabpanel" aria-labelledby="mig-tab-vitepress">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>.vitepress/config.mts</code><span>→</span><code class="is-to">docmd.config.json</code></div>
+                <div class="mig-map-row"><code>::: details / ::: tip</code><span>→</span><code class="is-to">::: collapsible / callout</code></div>
+                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">assets/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-mkdocs" role="tabpanel" aria-labelledby="mig-tab-mkdocs">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>mkdocs.yml (nav)</code><span>→</span><code class="is-to">docmd.config.json</code></div>
+                <div class="mig-map-row"><code>!!! note / === "Tab"</code><span>→</span><code class="is-to">::: callout / tabs</code></div>
+                <div class="mig-map-row"><code>docs/assets/*</code><span>→</span><code class="is-to">assets/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-starlight" role="tabpanel" aria-labelledby="mig-tab-starlight">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>astro.config.mjs</code><span>→</span><code class="is-to">docmd.config.json</code></div>
+                <div class="mig-map-row"><code>&lt;Aside&gt; / &lt;Tabs&gt;</code><span>→</span><code class="is-to">::: callout / tabs</code></div>
+                <div class="mig-map-row"><code>src/content/docs/*</code><span>→</span><code class="is-to">docs/*</code></div>
+              </div>
+            </div>
           </div>
 
           <button type="button" class="cmd-pill cmd-pill--wide" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate" aria-label="Copy npx @docmd/core migrate">
             <span class="cmd-prompt" aria-hidden="true">$</span>
             <span class="cmd-text" translate="no">npx @docmd/core migrate</span>
             <span class="copy-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             </span>
           </button>
-
-          <ul class="migrate-checks" id="mig-checks">
-            <li>Preserves <code>static/</code> assets and image paths</li>
-            <li>Converts <code>sidebars.js</code> into clean navigation</li>
-            <li>Maps Docusaurus admonitions to native callouts</li>
-          </ul>
         </div>
 
         <div class="libs-card">
           <div class="libs-card-head">
-            <div>
-              <span class="eyebrow" data-i18n="libs.kicker">Open-Source Primitives</span>
-              <h3 data-i18n="libs.title">Independent micro-libraries that power docmd</h3>
-            </div>
-            <a href="https://docs.docmd.io/supporting-libraries/" class="text-arrow" data-i18n="libs.link">Overview →</a>
+            <h3 data-i18n="libs.title">Standalone MIT micro-libraries</h3>
+            <a href="https://docs.docmd.io/supporting-libraries/" class="text-arrow" data-i18n="libs.link">Overview</a>
           </div>
-          <p class="libs-card-sub" data-i18n="libs.sub">Every parser, template compiler, highlighter, and LLM transport layer ships standalone under MIT.</p>
+          <p class="libs-card-sub" data-i18n="libs.sub">Every parser, highlighter, and LLM transport ships as an independent package.</p>
 
           <div class="libs-spec-list">
             <a href="https://docs.docmd.io/lite-template/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-template</code>
-              <span>LRU-cached EJS compiler</span>
+              <span>LRU EJS compiler</span>
               <strong>470k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-matter/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-matter</code>
-              <span>Zero-dep YAML frontmatter</span>
+              <span>YAML frontmatter</span>
               <strong>114k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-hl/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-hl</code>
-              <span>Compile-time syntax highlighter</span>
+              <span>Syntax highlighter</span>
               <strong>250k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-mdx/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-mdx</code>
-              <span>Hardened zero-runtime MDX</span>
+              <span>Static MDX compiler</span>
               <strong>877k/s</strong>
             </a>
             <a href="https://docs.docmd.io/embed-lite/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">embed-lite</code>
-              <span>Privacy-first media embeds</span>
-              <strong>Zero-cookie</strong>
+              <span>Privacy media embeds</span>
+              <strong>0-cookie</strong>
             </a>
             <a href="https://docs.docmd.io/aiplug/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">aiplug</code>
-              <span>Unified multi-LLM transport</span>
+              <span>Multi-LLM transport</span>
               <strong>TypeScript</strong>
             </a>
           </div>
@@ -890,7 +985,7 @@ and versions until you edit it by hand.
     </div>
   </section>
 
-  <!-- 7. COMMUNITY, FAQ & COMMANDING CLOSING -->
+  <!-- 7. COMMUNITY & COMPACT FAQ -->
   <section class="section-block" aria-label="Community and FAQ">
     <div class="container">
       <div class="community-row">
@@ -901,7 +996,7 @@ and versions until you edit it by hand.
         <div class="community-sponsors">
           <div class="sponsors-head">
             <h3 data-i18n="community.sponsors">Backed by sponsors</h3>
-            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="text-arrow" data-i18n="community.becomeSponsor">Sponsor →</a>
+            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="text-arrow" data-i18n="community.becomeSponsor">Sponsor</a>
           </div>
           <div class="sponsors-grid" id="sponsors-grid"></div>
         </div>
@@ -909,45 +1004,44 @@ and versions until you edit it by hand.
 
       <div class="faq-split">
         <div class="faq-intro">
-          <span class="eyebrow">FAQ</span>
           <h2 class="section-h2" data-i18n="faq.title">Common questions.</h2>
-          <p data-i18n="faq.sub">Have an architectural question? Join the discussion on GitHub.</p>
-          <a href="https://github.com/orgs/docmd-io/discussions" target="_blank" rel="noopener" class="text-arrow">GitHub Discussions →</a>
+          <p data-i18n="faq.sub">Ask architectural questions on GitHub Discussions.</p>
+          <a href="https://github.com/orgs/docmd-io/discussions" target="_blank" rel="noopener" class="text-arrow">GitHub Discussions</a>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
             <summary data-i18n="faq.q1">How does docmd differ from Docusaurus, VitePress, or Starlight?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a1">Those tools ship a client framework runtime and rely on external services for vector search and MCP. docmd compiles every human and agent surface from one Markdown folder with 0 KB of framework JS.</div>
+            <div class="faq-answer" data-i18n-html="faq.a1">docmd ships 0 KB of client framework JS while compiling your static site, offline vector search, <code>llms.txt</code>, and local MCP server in a single pass.</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q2">Do I need a configuration file to get started?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a2">No. Run <code>npx @docmd/core dev</code> in any directory with Markdown files. Navigation, themes, and search indexes build automatically.</div>
+            <summary data-i18n="faq.q2">Do I need a config file to start?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a2">No. Run <code>npx @docmd/core dev</code> in any Markdown folder — navigation, themes, and search build automatically.</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q3">How do Cursor, Claude Code, and Windsurf connect to my docs?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a3">Add <code>npx @docmd/core mcp</code> to your IDE's MCP settings to query your Markdown locally in under 2 ms, alongside generated <code>llms.txt</code> and <code>OKF</code> bundles.</div>
+            <summary data-i18n="faq.q3">How do Cursor and Claude Code read my docs?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a3">Add <code>npx @docmd/core mcp</code> to your IDE MCP settings for sub-2 ms local queries alongside built-in <code>llms.txt</code> and <code>OKF</code> outputs.</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q4">Does it support air-gapped networks and offline builds?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a4">Yes. Sites open directly over <code>file://</code>, vector search runs in browser memory, and docmd Assistant connects straight to local Ollama.</div>
+            <summary data-i18n="faq.q4">Does it run offline or on air-gapped networks?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a4">Yes. <code>docmd build --offline</code> emits self-contained <code>file://</code> pages with in-browser vector search and local Ollama support.</div>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q5">Is docmd free for commercial use?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a5">Yes. The compiler, official plugins, and companion micro-libraries are all open source under the MIT licence.</div>
+            <summary data-i18n="faq.q5">Is docmd free for commercial projects?</summary>
+            <div class="faq-answer" data-i18n-html="faq.a5">Yes. The compiler, official plugins, and standalone micro-libraries are MIT-licensed with zero telemetry.</div>
           </details>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. CLOSING CALLOUT -->
+  <!-- 8. CLOSING COMMAND BAR -->
   <section class="closing-stage" aria-label="Get started with docmd">
     <div class="container">
       <div class="closing-panel arch-cell--dots">
         <div class="closing-content">
-          <h2 class="section-h2" data-i18n="closing.title">Ship documentation that ages well.</h2>
-          <p data-i18n="closing.sub">Point docmd at a Markdown folder and compile every knowledge surface in seconds. Open source under MIT.</p>
+          <h2 class="section-h2" data-i18n="closing.title">Ready to compile?</h2>
+          <p data-i18n="closing.sub">Point docmd at any Markdown folder and ship in seconds.</p>
           <div class="hero-actions">
             <a href="https://docs.docmd.io/getting-started/quick-start" class="btn-solid" data-i18n="hero.cta">Get started</a>
             <button type="button" class="cmd-pill" onclick="copyCmd(this)" data-cmd="npx @docmd/core init" aria-label="Copy npx @docmd/core init">
@@ -957,7 +1051,7 @@ and versions until you edit it by hand.
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               </span>
             </button>
-            <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="text-arrow" data-i18n="nav.cloudAccess">docmd Cloud →</a>
+            <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="text-arrow" data-i18n="nav.cloudAccess">docmd Cloud</a>
           </div>
         </div>
       </div>
@@ -976,7 +1070,7 @@ and versions until you edit it by hand.
           </span>
           <span class="nav-logo-word" translate="no">docmd</span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Open-source documentation compiler built for readers and machines.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Open-source Markdown documentation compiler.</p>
         <div class="footer-socials">
           <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" aria-label="GitHub">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
@@ -1047,7 +1141,7 @@ and versions until you edit it by hand.
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 docmd · <span data-i18n="footer.license">Released under the MIT Licence.</span></span>
+      <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
       <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
     </div>
   </div>

@@ -192,7 +192,10 @@ customHead: |
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           <span data-i18n="marketplace.detail.source">Source</span>
         </a>
-        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/@docmd/plugin-okf" target="_blank" rel="noopener" translate="no">npm ↗</a>
+        <a class="btn-secondary mp-action-btn" href="https://www.npmjs.com/package/@docmd/plugin-okf" target="_blank" rel="noopener" translate="no">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M7 7h10v10h-3v-7h-4v7H7z"/></svg>
+          <span>npm</span>
+        </a>
       </div>
     </div>
 
@@ -287,7 +290,7 @@ customHead: |
           <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
           <div class="mp-card-tags"><span class="mp-tag" translate="no">ai</span><span class="mp-tag" translate="no">agents</span><span class="mp-tag" translate="no">knowledge</span></div>
         </div>
-        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/okf" data-i18n="marketplace.detail.docsLink">Read plugin documentation →</a>
+        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/okf" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
       </aside>
     </div>
 
@@ -354,7 +357,7 @@ customHead: |
           </span>
           <span class="nav-logo-word" translate="no">docmd</span>
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Open-source documentation compiler built for readers and machines.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Open-source Markdown documentation compiler.</p>
         <div class="footer-socials">
           <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" aria-label="GitHub">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
@@ -425,7 +428,7 @@ customHead: |
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 docmd · <span data-i18n="footer.license">Released under the MIT Licence.</span></span>
+      <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
       <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
     </div>
   </div>

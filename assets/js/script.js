@@ -222,14 +222,14 @@ function initVerticalShowcase() {
 function initAgentTabs() {
   const workbench = document.getElementById('compiler-workbench');
   const tabs = Array.from(document.querySelectorAll('.agent-tab[data-agent]'));
-  const panels = Array.from(document.querySelectorAll('.agent-panel'));
+  const panels = Array.from(document.querySelectorAll('.wb-stage-stack > .stage-pane'));
   const fileEl = document.getElementById('agent-pane-file');
   if (!tabs.length) return;
 
   const fileMap = {
-    ui: 'site/zero-config/index.html',
+    ui: 'site/routing/index.html',
     llms: 'site/llms-full.txt',
-    mcp: 'docmd mcp · JSON-RPC 2.0',
+    mcp: 'docmd mcp · JSON-RPC',
     okf: 'site/okf/index.yaml'
   };
 
@@ -254,9 +254,7 @@ function initAgentTabs() {
       t.setAttribute('tabindex', cur ? '0' : '-1');
     });
     panels.forEach((p) => {
-      const show = p.id === targetId;
-      p.classList.toggle('active', show);
-      p.hidden = !show;
+      p.classList.toggle('is-active', p.id === targetId);
     });
     if (fileEl && fileMap[key]) fileEl.textContent = fileMap[key];
     if (focusTab) selected.focus();
@@ -292,46 +290,17 @@ function initAgentTabs() {
       }
     });
     workbench.addEventListener('focusin', () => { paused = true; syncCycleClass(); });
-
-    const srcBlocks = Array.from(workbench.querySelectorAll('[data-src-part]'));
-    const outTargets = Array.from(workbench.querySelectorAll('[data-out-part]'));
-
-    function syncPart(part) {
-      srcBlocks.forEach((b) => b.classList.toggle('is-synced', b.dataset.srcPart === part));
-      outTargets.forEach((t) => t.classList.toggle('is-synced', t.dataset.outPart === part));
-    }
-
-    srcBlocks.forEach((block) => {
-      const part = block.dataset.srcPart;
-      block.addEventListener('mouseenter', () => syncPart(part));
-      block.addEventListener('focus', () => syncPart(part));
-      block.addEventListener('click', () => syncPart(part));
-    });
-
-    outTargets.forEach((target) => {
-      const part = target.dataset.outPart;
-      target.addEventListener('mouseenter', () => syncPart(part));
-    });
   }
 
   setInterval(() => {
     if (!paused) selectTab(activeIdx + 1);
-  }, 5200);
+  }, 5400);
 }
 
 function initAuthoringGrid() {
-  // Cell 1: Package tabs + Callout tones
+  // Cell 1: Package tabs
   const pkgBtns = document.querySelectorAll('#cell-containers [data-pkg-cmd]');
   const pkgCode = document.getElementById('cell-pkg-code');
-  const toneBtns = document.querySelectorAll('#cell-containers [data-tone]');
-  const pkgOut = document.getElementById('cell-pkg-out');
-  const toneNote = document.getElementById('cell-tone-note');
-  const toneText = {
-    info: 'Synced tab state across every page',
-    tip: 'Zero client bundle until an interactive tab exists',
-    warn: 'Custom config locks smart-ownership overrides'
-  };
-
   pkgBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       pkgBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
@@ -339,46 +308,15 @@ function initAuthoringGrid() {
     });
   });
 
-  toneBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const tone = btn.dataset.tone;
-      toneBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
-      if (pkgOut) pkgOut.dataset.toneState = tone;
-      if (toneNote && toneText[tone]) toneNote.textContent = toneText[tone];
-    });
-  });
-
-  // Cell 2: Flowchart / KaTeX toggle
-  const techBtns = document.querySelectorAll('#cell-diagrams [data-tech-view]');
-  const flowEl = document.getElementById('cell-tech-flow');
-  const mathEl = document.getElementById('cell-tech-math');
-  techBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const isFlow = btn.dataset.techView === 'flow';
-      techBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
-      if (flowEl) flowEl.hidden = !isFlow;
-      if (mathEl) mathEl.hidden = isFlow;
-    });
-  });
-
-  // Cell 3: OpenAPI endpoints
-  const apiBtns = document.querySelectorAll('#cell-openapi [data-api-res]');
-  const apiOut = document.getElementById('cell-api-out');
-  apiBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      apiBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
-      if (apiOut) apiOut.textContent = btn.dataset.apiRes;
-    });
-  });
-
   // Cell 4: Workspaces & version switcher
   const wsBtns = document.querySelectorAll('#cell-workspaces [data-ws]');
   const verBtn = document.getElementById('cell-ver-btn');
+  const verLabel = document.getElementById('cell-ver-label');
   const routeEl = document.getElementById('cell-ws-route');
   let curWs = 'core';
   let curVer = 'v0.10';
   const syncRoute = () => {
-    if (routeEl) routeEl.textContent = `docs.docmd.io/${curVer}/${curWs}/ · isolated index`;
+    if (routeEl) routeEl.textContent = `docs.docmd.io/${curVer}/${curWs}/`;
   };
   wsBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -391,101 +329,61 @@ function initAuthoringGrid() {
     verBtn.addEventListener('click', () => {
       curVer = curVer === 'v0.10' ? 'v0.9' : 'v0.10';
       verBtn.dataset.ver = curVer;
-      verBtn.textContent = `${curVer} ↻`;
+      if (verLabel) verLabel.textContent = curVer;
       syncRoute();
     });
   }
 
-  // Cell 5: Localisation & native RTL flip
-  const locBtns = document.querySelectorAll('#cell-i18n [data-loc-lang]');
-  const locCard = document.getElementById('cell-loc-card');
-  const locH = document.getElementById('cell-loc-h');
-  const locP = document.getElementById('cell-loc-p');
-  locBtns.forEach((btn) => {
+  // Cell 5: Visual LTR <-> RTL layout mirror
+  const rtlBtns = document.querySelectorAll('#cell-i18n [data-rtl-mode]');
+  const rtlFrame = document.getElementById('cell-rtl-frame');
+  const rtlTag = document.getElementById('cell-rtl-tag');
+  const rtlLabels = { rtl: 'dir="rtl"', ltr: 'dir="ltr"', 'ltr-zh': 'lang="zh"' };
+  rtlBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      locBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
-      if (locCard) {
-        locCard.setAttribute('dir', btn.dataset.locDir);
-        locCard.setAttribute('lang', btn.dataset.locLang);
-      }
-      if (locH) locH.textContent = btn.dataset.locH;
-      if (locP) locP.textContent = btn.dataset.locP;
+      const mode = btn.dataset.rtlMode;
+      rtlBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      if (rtlFrame) rtlFrame.classList.toggle('is-rtl', mode === 'rtl');
+      if (rtlTag && rtlLabels[mode]) rtlTag.textContent = rtlLabels[mode];
     });
   });
 
-  // Cell 6: Threads reaction & resolve toggle
-  const reactBtn = document.getElementById('cell-react-btn');
+  // Cell 6: Thread resolve toggle (fixed-box SVG + label)
   const resolveBtn = document.getElementById('cell-resolve-btn');
-  if (reactBtn) {
-    reactBtn.addEventListener('click', () => {
-      const on = reactBtn.classList.toggle('is-on');
-      reactBtn.setAttribute('aria-pressed', String(on));
-      const num = reactBtn.querySelector('span');
-      if (num) num.textContent = on ? '4' : '3';
-    });
-  }
   if (resolveBtn) {
     resolveBtn.addEventListener('click', () => {
       const on = resolveBtn.classList.toggle('is-resolved');
       resolveBtn.setAttribute('aria-pressed', String(on));
-      resolveBtn.textContent = on ? '✓ Resolved' : 'Resolve';
+      const label = resolveBtn.querySelector('span');
+      if (label) label.textContent = on ? 'Resolved' : 'Open';
     });
   }
 }
 
 function initMigrationPicker() {
-  const tabs = document.querySelectorAll('.mig-tab[data-mig]');
-  const descEl = document.getElementById('mig-desc');
-  const checksEl = document.getElementById('mig-checks');
-  if (!tabs.length || !descEl || !checksEl) return;
+  const tabs = Array.from(document.querySelectorAll('.mig-tab[data-mig]'));
+  const panes = Array.from(document.querySelectorAll('.mig-stage-stack > .stage-pane'));
+  if (!tabs.length || !panes.length) return;
 
-  const data = {
-    docusaurus: {
-      desc: 'Converts sidebars, preserves the static/ folder, rewrites admonitions to native callouts, and generates a clean docmd.config.json.',
-      checks: [
-        'Preserves <code>static/</code> assets and image paths',
-        'Converts <code>sidebars.js</code> into clean navigation',
-        'Maps Docusaurus admonitions to native callouts'
-      ]
-    },
-    vitepress: {
-      desc: 'Reads .vitepress/config.mts or .ts, preserves nested subfolders and assets, and translates VitePress custom containers automatically.',
-      checks: [
-        'Parses <code>.vitepress/config.mts</code> and sidebar groups',
-        'Copies nested subfolder images and public assets intact',
-        'Converts tip, warning, and details blocks cleanly'
-      ]
-    },
-    mkdocs: {
-      desc: 'Imports mkdocs.yml navigation including external links and untitled pages, rewriting relative paths to clean site-absolute routes.',
-      checks: [
-        'Preserves external navigation URLs and untitled pages',
-        'Converts MkDocs Material admonitions and tabs',
-        'Normalises relative links to clean trailing-slash routes'
-      ]
-    },
-    starlight: {
-      desc: 'Migrates Astro Starlight collections, sidebar arrays, and i18n locale folders into zero-runtime Markdown without React or Astro build steps.',
-      checks: [
-        'Imports Starlight sidebar config and locale directories',
-        'Rewrites Starlight <code>&lt;Aside&gt;</code> and <code>&lt;Tabs&gt;</code> cleanly',
-        'Ships plain static HTML with 0 KB framework runtime'
-      ]
-    }
-  };
+  function select(idx, focusTab = false) {
+    const curIdx = (idx + tabs.length) % tabs.length;
+    const selected = tabs[curIdx];
+    const targetId = `mig-pane-${selected.dataset.mig}`;
+    tabs.forEach((t, i) => {
+      const cur = i === curIdx;
+      t.classList.toggle('active', cur);
+      t.setAttribute('aria-selected', String(cur));
+      t.setAttribute('tabindex', cur ? '0' : '-1');
+    });
+    panes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+    if (focusTab) selected.focus();
+  }
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.dataset.mig;
-      const entry = data[key];
-      if (!entry) return;
-      tabs.forEach((t) => {
-        const cur = t === tab;
-        t.classList.toggle('active', cur);
-        t.setAttribute('aria-selected', String(cur));
-      });
-      descEl.textContent = entry.desc;
-      checksEl.innerHTML = entry.checks.map((c) => `<li>${c}</li>`).join('');
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => select(idx));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); select(idx + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); select(idx - 1, true); }
     });
   });
 }
@@ -498,14 +396,14 @@ function initHomeLiveSearch() {
   if (!input || !list) return;
 
   const corpus = [
-    { title: 'Offline semantic vector search', meta: '/plugins/search · Int8 quantised embeddings + BM25', tags: 'offline vector semantic search embeddings private browser', base: 98 },
-    { title: 'Air-gapped & file:// builds', meta: '/deployment/offline · Self-contained static output', tags: 'offline file airgapped local intranet mermaid', base: 92 },
-    { title: 'Multilingual embedding models', meta: '/search/models · 50+ languages via MiniLM L12', tags: 'multilingual i18n language vector embeddings offline', base: 87 },
-    { title: 'MCP server for Cursor & Claude', meta: '/reference/mcp-server · Under 2 ms cached JSON-RPC tools', tags: 'mcp server agent cursor claude windsurf json-rpc ai', base: 99 },
-    { title: 'llms.txt & OKF knowledge graph', meta: '/plugins/llms · Machine-readable Markdown & YAML concepts', tags: 'mcp llms okf agent graph ai context', base: 93 },
-    { title: 'Arabic, RTL & stringMode i18n', meta: '/configuration/localisation · Logical CSS & nested HTML i18n', tags: 'rtl arabic hebrew i18n localisation translation zh de', base: 98 },
-    { title: 'Migrate from Docusaurus & VitePress', meta: '/migration/docusaurus · Sidebars, static assets & admonitions', tags: 'docusaurus vitepress mkdocs starlight migrate import', base: 97 },
-    { title: 'Threads v2 inline discussions', meta: '/plugins/threads · --threads-* tokens, reactions & Git sync', tags: 'threads comments reactions review shadow-dom', base: 94 }
+    { title: 'Offline semantic vector search', meta: '/plugins/search', tags: 'offline vector semantic search embeddings private browser', base: 98 },
+    { title: 'Air-gapped & file:// builds', meta: '/deployment/offline', tags: 'offline file airgapped local intranet mermaid', base: 92 },
+    { title: 'Multilingual embedding models', meta: '/search/models', tags: 'multilingual i18n language vector embeddings offline', base: 87 },
+    { title: 'MCP server for Cursor & Claude', meta: '/reference/mcp-server', tags: 'mcp server agent cursor claude windsurf json-rpc ai', base: 99 },
+    { title: 'llms.txt & OKF knowledge graph', meta: '/plugins/llms', tags: 'mcp llms okf agent graph ai context', base: 93 },
+    { title: 'Arabic, RTL & stringMode i18n', meta: '/configuration/localisation', tags: 'rtl arabic hebrew i18n localisation translation zh de', base: 98 },
+    { title: 'Migrate from Docusaurus & VitePress', meta: '/migration/docusaurus', tags: 'docusaurus vitepress mkdocs starlight migrate import', base: 97 },
+    { title: 'Inline Threads discussions', meta: '/plugins/threads', tags: 'threads comments reactions review shadow-dom', base: 94 }
   ];
 
   function render(q) {
@@ -523,11 +421,8 @@ function initHomeLiveSearch() {
 
     list.innerHTML = ranked.map(({ item, score }) => `
       <div class="ls-hit">
-        <div>
-          <strong>${item.title}</strong>
-          <span>${item.meta}</span>
-        </div>
-        <span class="ls-score">${score}%</span>
+        <div class="ls-hit-copy"><strong>${item.title}</strong><span>${item.meta}</span></div>
+        <div class="ls-score-wrap"><div class="ls-meter"><i style="width:${score}%"></i></div><span class="ls-score">${score}%</span></div>
       </div>
     `).join('');
     if (msEl) msEl.textContent = `${Math.max(0.2, (performance.now() - t0)).toFixed(1)} ms`;
@@ -548,45 +443,29 @@ function initHomeLiveSearch() {
 }
 
 function initHomeAiChips() {
-  const chips = document.querySelectorAll('.live-ai-btn[data-ai]');
-  const stage = document.getElementById('home-ai-output');
-  if (!chips.length || !stage) return;
+  const chips = Array.from(document.querySelectorAll('.live-ai-btn[data-ai]'));
+  const panes = Array.from(document.querySelectorAll('.ai-stage-stack > .stage-pane'));
+  if (!chips.length || !panes.length) return;
 
-  const modes = {
-    ollama: {
-      lead: 'Connect <code>DocmdAssistantEngine</code> straight to <code>http://localhost:11434</code> to run embeddings and completions locally with Llama 3.3, Qwen, or Mistral.',
-      code: `new DocmdAssistantEngine({\n  provider: 'ollama',\n  model: 'llama3.3',\n  baseUrl: 'http://localhost:11434'\n});`,
-      cites: ['/assistant/ollama.md', '/aiplug/providers.md']
-    },
-    byok: {
-      lead: 'Add <code>cloud.projectId</code> to <code>docmd.config.json</code>. Provider keys remain encrypted in hardware KMS envelopes on docmd Cloud with strict domain whitelisting.',
-      code: `"cloud": {\n  "projectId": "docmd_aiv77jc8ms8qtpvd",\n  "assistant": true\n}`,
-      cites: ['/assistant/cloud-relay.md', '/plugins/ai.md']
-    },
-    mcp: {
-      lead: 'Register custom server tools alongside built-in search retrieval, or expose your compiled docs over local JSON-RPC via <code>npx @docmd/core mcp</code>.',
-      code: `assistant.registerTool({\n  name: 'search_docs',\n  execute: ({ query }) => search(query, 5)\n});`,
-      cites: ['/assistant/tools.md', '/reference/mcp-server.md']
-    }
-  };
+  function select(idx, focusTab = false) {
+    const curIdx = (idx + chips.length) % chips.length;
+    const selected = chips[curIdx];
+    const targetId = `ai-pane-${selected.dataset.ai}`;
+    chips.forEach((c, i) => {
+      const cur = i === curIdx;
+      c.classList.toggle('active', cur);
+      c.setAttribute('aria-selected', String(cur));
+      c.setAttribute('tabindex', cur ? '0' : '-1');
+    });
+    panes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+    if (focusTab) selected.focus();
+  }
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const data = modes[chip.dataset.ai];
-      if (!data) return;
-      chips.forEach((c) => {
-        const cur = c === chip;
-        c.classList.toggle('active', cur);
-        c.setAttribute('aria-selected', String(cur));
-      });
-      stage.innerHTML = `
-        <p class="live-ai-lead">${data.lead}</p>
-        <pre class="live-ai-snippet" translate="no"><code>${data.code}</code></pre>
-        <div class="live-ai-sources">
-          <span>Sources</span>
-          ${data.cites.map((c) => `<code translate="no">${c}</code>`).join('')}
-        </div>
-      `;
+  chips.forEach((chip, idx) => {
+    chip.addEventListener('click', () => select(idx));
+    chip.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); select(idx + 1, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); select(idx - 1, true); }
     });
   });
 }
@@ -2678,7 +2557,9 @@ function initMarketplace() {
     if (emptyEl) emptyEl.style.display = visible === 0 ? '' : 'none';
     if (clearBtn) {
       const hasActive = Boolean(q) || state.kind !== 'all' || state.cat !== 'all';
-      clearBtn.hidden = !hasActive;
+      clearBtn.classList.toggle('is-visible', hasActive);
+      clearBtn.setAttribute('aria-hidden', String(!hasActive));
+      clearBtn.setAttribute('tabindex', hasActive ? '0' : '-1');
     }
   }
 
