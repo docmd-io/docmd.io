@@ -1,12 +1,13 @@
 ---
-title: "docmd — Markdown Documentation Compiler & Static Site Generator"
-description: "Compile plain Markdown into fast static documentation sites, offline vector search, llms.txt feeds, and a local MCP server with 0 KB of framework JS."
+title: "docmd — Documentation for Humans & AI Agents"
+description: "One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
   - "markdown documentation"
-  - "static site generator"
+  - "documentation for AI agents"
+  - "knowledge surface"
   - "documentation compiler"
   - "offline vector search"
   - "mcp documentation server"
@@ -25,8 +26,8 @@ customHead: |
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="docmd — Markdown Documentation Compiler & Static Site Generator">
-  <meta property="og:description" content="Compile plain Markdown into fast static documentation sites, offline vector search, llms.txt feeds, and a local MCP server with 0 KB of framework JS.">
+  <meta property="og:title" content="docmd — Documentation for Humans & AI Agents">
+  <meta property="og:description" content="One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +42,7 @@ customHead: |
         </span>
         <span class="nav-logo-word" translate="no">docmd</span>
       </a>
-      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.10.3-beta">v0.10.3-beta</a>
+      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.10.3-beta.0">v0.10.3-beta.0</a>
     </div>
 
     <nav class="nav-center" aria-label="Primary">
