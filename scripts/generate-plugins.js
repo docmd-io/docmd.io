@@ -73,12 +73,12 @@ function resolveCategory(p) {
 
 const MARKETPLACE_I18N = {
   en: {
-    'marketplace.title': 'Built-in capabilities.<br><span class="display-sub">One-command extensions.</span>',
-    'marketplace.sub': 'Core features ship inside docmd with 0 KB unused overhead; optional CLI add-ons register in seconds.',
+    'marketplace.title': 'Built-in capabilities.<br><span class="display-sub">One-command plugins.</span>',
+    'marketplace.sub': 'Core features ship inside docmd with 0 KB unused overhead; optional CLI plugins register in seconds.',
     'marketplace.terminal.title': 'Quick-add CLI',
     'marketplace.terminal.hint': 'Hover an add-on to preview',
     'marketplace.submitPlugin': 'Submit a plugin',
-    'marketplace.search.placeholder': 'Filter extensions by name, hook, or capability…',
+    'marketplace.search.placeholder': 'Filter plugins by name, hook, or capability…',
     'marketplace.filter.all': 'All',
     'marketplace.filter.type': 'Type',
     'marketplace.filter.builtin': 'Core',
@@ -98,19 +98,19 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'Reset',
     'marketplace.filter.showing': 'Showing',
     'marketplace.filter.of': 'of',
-    'marketplace.filter.empty': 'No extensions match your current filter.',
+    'marketplace.filter.empty': 'No plugins match your current filter.',
     'marketplace.core': 'Core',
-    'marketplace.detail.allPlugins': 'All extensions',
+    'marketplace.detail.allPlugins': 'All plugins',
     'marketplace.detail.overview': 'Overview',
     'marketplace.detail.installation': 'Setup & configuration',
     'marketplace.detail.pipeline': 'Compiler lifecycle hooks',
-    'marketplace.detail.pipelineDesc': 'Build stages where this extension executes inside the docmd pipeline:',
+    'marketplace.detail.pipelineDesc': 'Build stages where this plugin executes inside the docmd pipeline:',
     'marketplace.detail.permissions': 'Build sandbox permissions',
     'marketplace.detail.permissionsDesc': 'Static boundary guarantees during compilation:',
     'marketplace.detail.capabilities': 'Capabilities',
     'marketplace.detail.capabilitiesDesc': 'docmd hooks this plugin registers:',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Related extensions',
+    'marketplace.detail.otherPlugins': 'Related plugins',
     'marketplace.detail.package': 'Specification',
     'marketplace.detail.name': 'Package',
     'marketplace.detail.version': 'Version',
@@ -125,13 +125,13 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'Runs subprocess',
     'marketplace.perm.yes': 'Active',
     'marketplace.perm.no': 'Isolated',
-    'plugins.explore.cta': 'Explore Extensions',
-    'plugins.mobile.cta': 'Explore Extensions'
+    'plugins.explore.cta': 'Explore Plugins',
+    'plugins.mobile.cta': 'Explore Plugins'
   },
   de: {
-    'marketplace.eyebrow': 'Offizielles Erweiterungs-Verzeichnis',
+    'marketplace.eyebrow': 'Offizielles Plugin-Verzeichnis',
     'marketplace.title': 'Im Compiler integriert.<br><span class="display-sub">Mit einem Befehl erweiterbar.</span>',
-    'marketplace.sub': 'Kernfunktionen kompilieren direkt in docmd mit 0 KB Overhead bei Nichtgebrauch. Optionale CLI-Add-ons werden in Sekunden installiert und registriert.',
+    'marketplace.sub': 'Kernfunktionen kompilieren direkt in docmd mit 0 KB Overhead bei Nichtgebrauch. Optionale CLI-Plugins werden in Sekunden installiert und registriert.',
     'marketplace.terminal.title': 'Schnellinstallation',
     'marketplace.terminal.hint': 'Add-on für Vorschau überfahren',
     'marketplace.submitPlugin': 'Plugin einreichen ↗',
@@ -155,17 +155,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'Zurücksetzen',
     'marketplace.filter.showing': 'Zeige',
     'marketplace.filter.of': 'von',
-    'marketplace.filter.empty': 'Keine Erweiterungen entsprechen dem aktuellen Filter.',
+    'marketplace.filter.empty': 'Keine Plugins entsprechen dem aktuellen Filter.',
     'marketplace.core': 'Kern',
-    'marketplace.detail.allPlugins': 'Alle Erweiterungen',
+    'marketplace.detail.allPlugins': 'Alle Plugins',
     'marketplace.detail.overview': 'Übersicht',
     'marketplace.detail.installation': 'Installation & Konfiguration',
     'marketplace.detail.pipeline': 'Compiler-Lifecycle-Hooks',
-    'marketplace.detail.pipelineDesc': 'Build-Phasen, in denen diese Erweiterung ausgeführt wird:',
+    'marketplace.detail.pipelineDesc': 'Build-Phasen, in denen dieses Plugin ausgeführt wird:',
     'marketplace.detail.permissions': 'Build-Sandbox-Berechtigungen',
     'marketplace.detail.permissionsDesc': 'Statische Sicherheitsgrenzen während der Kompilierung:',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Verwandte Erweiterungen',
+    'marketplace.detail.otherPlugins': 'Verwandte Plugins',
     'marketplace.detail.package': 'Spezifikation',
     'marketplace.detail.name': 'Paket',
     'marketplace.detail.version': 'Version',
@@ -180,13 +180,13 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'Startet Subprozesse',
     'marketplace.perm.yes': 'Aktiv',
     'marketplace.perm.no': 'Isoliert',
-    'plugins.explore.cta': 'Erweiterungen entdecken',
-    'plugins.mobile.cta': 'Erweiterungen entdecken'
+    'plugins.explore.cta': 'Plugins entdecken',
+    'plugins.mobile.cta': 'Plugins entdecken'
   },
   es: {
-    'marketplace.eyebrow': 'Registro Oficial de Extensiones',
+    'marketplace.eyebrow': 'Registro Oficial de Plugins',
     'marketplace.title': 'Integrado en el compilador.<br><span class="display-sub">Ampliable con un solo comando.</span>',
-    'marketplace.sub': 'Las capacidades base compilan dentro de docmd con 0 KB si no se usan. Los complementos CLI opcionales se instalan y registran en segundos.',
+    'marketplace.sub': 'Las capacidades base compilan dentro de docmd con 0 KB si no se usan. Los plugins CLI opcionales se instalan y registran en segundos.',
     'marketplace.terminal.title': 'Instalación rápida CLI',
     'marketplace.terminal.hint': 'Pasa el cursor sobre un add-on',
     'marketplace.submitPlugin': 'Enviar un plugin ↗',
@@ -210,17 +210,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'Restablecer',
     'marketplace.filter.showing': 'Mostrando',
     'marketplace.filter.of': 'de',
-    'marketplace.filter.empty': 'Ninguna extensión coincide con el filtro actual.',
+    'marketplace.filter.empty': 'Ningún plugin coincide con el filtro actual.',
     'marketplace.core': 'Core',
-    'marketplace.detail.allPlugins': 'Todas las extensiones',
+    'marketplace.detail.allPlugins': 'Todos los plugins',
     'marketplace.detail.overview': 'Descripción general',
     'marketplace.detail.installation': 'Instalación y configuración',
     'marketplace.detail.pipeline': 'Hooks del ciclo de compilación',
-    'marketplace.detail.pipelineDesc': 'Etapas de compilación donde interviene esta extensión:',
+    'marketplace.detail.pipelineDesc': 'Etapas de compilación donde interviene este plugin:',
     'marketplace.detail.permissions': 'Permisos de compilación',
     'marketplace.detail.permissionsDesc': 'Garantías de aislamiento durante el build:',
     'marketplace.detail.tags': 'Etiquetas',
-    'marketplace.detail.otherPlugins': 'Extensiones relacionadas',
+    'marketplace.detail.otherPlugins': 'Plugins relacionados',
     'marketplace.detail.package': 'Especificación',
     'marketplace.detail.name': 'Paquete',
     'marketplace.detail.version': 'Versión',
@@ -235,13 +235,13 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'Ejecuta subprocesos',
     'marketplace.perm.yes': 'Activo',
     'marketplace.perm.no': 'Aislado',
-    'plugins.explore.cta': 'Explorar extensiones',
-    'plugins.mobile.cta': 'Explorar extensiones'
+    'plugins.explore.cta': 'Explorar plugins',
+    'plugins.mobile.cta': 'Explorar plugins'
   },
   fr: {
-    'marketplace.eyebrow': 'Registre Officiel des Extensions',
+    'marketplace.eyebrow': 'Registre Officiel des Plugins',
     'marketplace.title': 'Intégré au compilateur.<br><span class="display-sub">Extensible en une commande.</span>',
-    'marketplace.sub': 'Les fonctions natives compilent dans docmd et pèsent 0 Ko lorsqu\'inutilisées. Les modules CLI s\'ajoutent dans docmd.config.json en quelques secondes.',
+    'marketplace.sub': 'Les fonctions natives compilent dans docmd et pèsent 0 Ko lorsqu\'inutilisées. Les plugins CLI s\'ajoutent dans docmd.config.json en quelques secondes.',
     'marketplace.terminal.title': 'Ajout rapide CLI',
     'marketplace.terminal.hint': 'Survolez un module pour prévisualiser',
     'marketplace.submitPlugin': 'Soumettre un plugin ↗',
@@ -265,17 +265,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'Réinitialiser',
     'marketplace.filter.showing': 'Affichage',
     'marketplace.filter.of': 'sur',
-    'marketplace.filter.empty': 'Aucune extension ne correspond au filtre actuel.',
+    'marketplace.filter.empty': 'Aucun plugin ne correspond au filtre actuel.',
     'marketplace.core': 'Core',
-    'marketplace.detail.allPlugins': 'Toutes les extensions',
+    'marketplace.detail.allPlugins': 'Tous les plugins',
     'marketplace.detail.overview': 'Aperçu',
     'marketplace.detail.installation': 'Installation et configuration',
     'marketplace.detail.pipeline': 'Hooks du cycle de compilation',
-    'marketplace.detail.pipelineDesc': 'Étapes du build où cette extension intervient :',
+    'marketplace.detail.pipelineDesc': 'Étapes du build où ce plugin intervient :',
     'marketplace.detail.permissions': 'Permissions du bac à sable',
     'marketplace.detail.permissionsDesc': 'Garanties d\'isolation pendant la compilation :',
     'marketplace.detail.tags': 'Tags',
-    'marketplace.detail.otherPlugins': 'Extensions associées',
+    'marketplace.detail.otherPlugins': 'Plugins associés',
     'marketplace.detail.package': 'Spécification',
     'marketplace.detail.name': 'Paquet',
     'marketplace.detail.version': 'Version',
@@ -290,13 +290,13 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'Exécute un sous-processus',
     'marketplace.perm.yes': 'Actif',
     'marketplace.perm.no': 'Isolé',
-    'plugins.explore.cta': 'Explorer les extensions',
-    'plugins.mobile.cta': 'Explorer les extensions'
+    'plugins.explore.cta': 'Explorer les plugins',
+    'plugins.mobile.cta': 'Explorer les plugins'
   },
   ja: {
-    'marketplace.eyebrow': '公式エクステンション・レジストリ',
+    'marketplace.eyebrow': '公式プラグイン・レジストリ',
     'marketplace.title': 'コンパイラに標準統合。<br><span class="display-sub">1コマンドで自在に拡張。</span>',
-    'marketplace.sub': 'コア機能は docmd に内蔵され、未使用時は 0 KB に最適化されます。追加アドオンも CLI 1つでインストールと設定が完了します。',
+    'marketplace.sub': 'コア機能は docmd に内蔵され、未使用時は 0 KB に最適化されます。追加プラグインも CLI 1つでインストールと設定が完了します。',
     'marketplace.terminal.title': 'クイック追加 CLI',
     'marketplace.terminal.hint': 'アドオンにホバーしてコマンド確認',
     'marketplace.submitPlugin': 'プラグインを登録 ↗',
@@ -320,17 +320,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'リセット',
     'marketplace.filter.showing': '表示',
     'marketplace.filter.of': '/',
-    'marketplace.filter.empty': '条件に一致する拡張機能が見つかりません。',
+    'marketplace.filter.empty': '条件に一致するプラグインが見つかりません。',
     'marketplace.core': 'Core',
-    'marketplace.detail.allPlugins': 'すべての拡張機能',
+    'marketplace.detail.allPlugins': 'すべてのプラグイン',
     'marketplace.detail.overview': '概要',
     'marketplace.detail.installation': 'セットアップと設定',
     'marketplace.detail.pipeline': 'コンパイラ・ライフサイクルフック',
-    'marketplace.detail.pipelineDesc': 'ビルドパイプライン内で実行されるステージ:',
+    'marketplace.detail.pipelineDesc': 'ビルドパイプライン内でこのプラグインが実行されるステージ:',
     'marketplace.detail.permissions': 'ビルド・サンドボックス権限',
     'marketplace.detail.permissionsDesc': 'コンパイル時の動作境界:',
     'marketplace.detail.tags': 'タグ',
-    'marketplace.detail.otherPlugins': '関連する拡張機能',
+    'marketplace.detail.otherPlugins': '関連するプラグイン',
     'marketplace.detail.package': '仕様',
     'marketplace.detail.name': 'パッケージ',
     'marketplace.detail.version': 'バージョン',
@@ -345,13 +345,13 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'サブプロセス実行',
     'marketplace.perm.yes': '使用',
     'marketplace.perm.no': '分離',
-    'plugins.explore.cta': '拡張機能を見る',
-    'plugins.mobile.cta': '拡張機能を見る'
+    'plugins.explore.cta': 'プラグインを見る',
+    'plugins.mobile.cta': 'プラグインを見る'
   },
   ru: {
-    'marketplace.eyebrow': 'Официальный реестр расширений',
+    'marketplace.eyebrow': 'Официальный реестр плагинов',
     'marketplace.title': 'Встроено в компилятор.<br><span class="display-sub">Расширяется одной командой.</span>',
-    'marketplace.sub': 'Базовые модули встроены в ядро docmd и не добавляют ни байта, если не используются. Дополнительные CLI-аддоны подключаются за секунды.',
+    'marketplace.sub': 'Базовые модули встроены в ядро docmd и не добавляют ни байта, если не используются. Дополнительные CLI-плагины подключаются за секунды.',
     'marketplace.terminal.title': 'Быстрая установка CLI',
     'marketplace.terminal.hint': 'Наведите на аддон для предпросмотра',
     'marketplace.submitPlugin': 'Предложить плагин ↗',
@@ -375,17 +375,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': 'Сбросить',
     'marketplace.filter.showing': 'Показано',
     'marketplace.filter.of': 'из',
-    'marketplace.filter.empty': 'Нет расширений, подходящих под выбранный фильтр.',
+    'marketplace.filter.empty': 'Нет плагинов, подходящих под выбранный фильтр.',
     'marketplace.core': 'Core',
-    'marketplace.detail.allPlugins': 'Все расширения',
+    'marketplace.detail.allPlugins': 'Все плагины',
     'marketplace.detail.overview': 'Обзор',
     'marketplace.detail.installation': 'Установка и настройка',
     'marketplace.detail.pipeline': 'Хуки цикла компиляции',
-    'marketplace.detail.pipelineDesc': 'Этапы сборки, на которых выполняется расширение:',
+    'marketplace.detail.pipelineDesc': 'Этапы сборки, на которых выполняется плагин:',
     'marketplace.detail.permissions': 'Разрешения песочницы сборки',
     'marketplace.detail.permissionsDesc': 'Гарантии изоляции во время компиляции:',
     'marketplace.detail.tags': 'Теги',
-    'marketplace.detail.otherPlugins': 'Похожие расширения',
+    'marketplace.detail.otherPlugins': 'Похожие плагины',
     'marketplace.detail.package': 'Спецификация',
     'marketplace.detail.name': 'Пакет',
     'marketplace.detail.version': 'Версия',
@@ -400,25 +400,25 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': 'Запуск подпроцессов',
     'marketplace.perm.yes': 'Активно',
     'marketplace.perm.no': 'Изолировано',
-    'plugins.explore.cta': 'Открыть расширения',
-    'plugins.mobile.cta': 'Открыть расширения'
+    'plugins.explore.cta': 'Открыть плагины',
+    'plugins.mobile.cta': 'Открыть плагины'
   },
   zh: {
-    'marketplace.eyebrow': '官方扩展注册表',
+    'marketplace.eyebrow': '官方插件注册表',
     'marketplace.title': '原生内建于编译器。<br><span class="display-sub">一行命令按需扩展。</span>',
-    'marketplace.sub': '核心能力随 docmd 编译器直接分发，未使用时自动摇树优化至 0 KB。可选 CLI 扩展只需一行命令即可安装并写入 docmd.config.json。',
+    'marketplace.sub': '核心能力随 docmd 编译器直接分发，未使用时自动摇树优化至 0 KB。可选 CLI 插件只需一行命令即可安装并写入 docmd.config.json。',
     'marketplace.terminal.title': 'CLI 快速安装',
-    'marketplace.terminal.hint': '悬停任意扩展预览命令',
-    'marketplace.submitPlugin': '提交扩展插件 ↗',
-    'marketplace.search.placeholder': '按名称、编译钩子或功能筛选…',
+    'marketplace.terminal.hint': '悬停任意插件预览命令',
+    'marketplace.submitPlugin': '提交插件 ↗',
+    'marketplace.search.placeholder': '按名称、编译钩子或功能筛选插件…',
     'marketplace.filter.all': '全部',
     'marketplace.filter.type': '类型',
     'marketplace.filter.builtin': '核心',
-    'marketplace.filter.installable': '扩展',
+    'marketplace.filter.installable': '插件',
     'marketplace.filter.core': '核心',
-    'marketplace.filter.optional': '扩展',
-    'marketplace.filter.coreTab': '内置核心能力',
-    'marketplace.filter.addonTab': 'CLI 可选扩展',
+    'marketplace.filter.optional': '插件',
+    'marketplace.filter.coreTab': '内置核心插件',
+    'marketplace.filter.addonTab': 'CLI 可选插件',
     'marketplace.cat.all': '全部能力',
     'marketplace.cat.aiSearch': '搜索与 AI',
     'marketplace.cat.authoring': '内容创作与 UI',
@@ -430,17 +430,17 @@ const MARKETPLACE_I18N = {
     'marketplace.filter.clear': '重置',
     'marketplace.filter.showing': '显示',
     'marketplace.filter.of': '/',
-    'marketplace.filter.empty': '没有匹配当前筛选条件的扩展。',
+    'marketplace.filter.empty': '没有匹配当前筛选条件的插件。',
     'marketplace.core': '核心',
-    'marketplace.detail.allPlugins': '返回全部扩展',
+    'marketplace.detail.allPlugins': '返回全部插件',
     'marketplace.detail.overview': '功能概览',
     'marketplace.detail.installation': '安装与配置',
     'marketplace.detail.pipeline': '编译器生命周期钩子',
-    'marketplace.detail.pipelineDesc': '该扩展在 docmd 构建流水线中介入的阶段：',
+    'marketplace.detail.pipelineDesc': '该插件在 docmd 构建流水线中介入的阶段：',
     'marketplace.detail.permissions': '构建沙盒权限边界',
     'marketplace.detail.permissionsDesc': '编译期间的静态行为与隔离保证：',
     'marketplace.detail.tags': '标签',
-    'marketplace.detail.otherPlugins': '相关扩展',
+    'marketplace.detail.otherPlugins': '相关插件',
     'marketplace.detail.package': '技术规格',
     'marketplace.detail.name': '包名',
     'marketplace.detail.version': '版本',
@@ -455,8 +455,8 @@ const MARKETPLACE_I18N = {
     'marketplace.perm.subprocess': '调用子进程',
     'marketplace.perm.yes': '启用',
     'marketplace.perm.no': '隔离',
-    'plugins.explore.cta': '浏览扩展注册表',
-    'plugins.mobile.cta': '浏览扩展注册表'
+    'plugins.explore.cta': '浏览全部插件',
+    'plugins.mobile.cta': '浏览全部插件'
   }
 };
 
@@ -655,7 +655,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
   <div class="container">
     <a href="/plugins/" class="mp-detail-back">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      <span data-i18n="marketplace.detail.allPlugins">All extensions</span>
+      <span data-i18n="marketplace.detail.allPlugins">All plugins</span>
     </a>
 
     <div class="mp-detail-header">
@@ -697,7 +697,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 
         <div class="mp-detail-section">
           <h2 data-i18n="marketplace.detail.pipeline">Compiler lifecycle hooks</h2>
-          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this extension executes inside the docmd pipeline:</p>
+          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this plugin executes inside the docmd pipeline:</p>
           <div class="mp-pipeline" role="list" aria-label="Compiler build stages">
 ${pipelineHtml}
           </div>
@@ -730,7 +730,7 @@ ${sandboxTiles}
     </div>
 
     <div class="mp-related">
-      <h2 data-i18n="marketplace.detail.otherPlugins">Related extensions</h2>
+      <h2 data-i18n="marketplace.detail.otherPlugins">Related plugins</h2>
       <div class="mp-grid">
 ${related}
       </div>
@@ -744,7 +744,7 @@ ${footerNote}
 
 function renderListing() {
   const cards = plugins.map(p => renderPluginCard(p, 'h2')).join('\n');
-  const listingTitle = 'docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions';
+  const listingTitle = 'docmd Plugins - Built-in Markdown Docs Capabilities & CLI Plugins';
   const listingDesc = 'Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.';
   const listingJsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -800,8 +800,8 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 <header class="mp-hero">
   <div class="container mp-hero-grid">
     <div class="mp-hero-copy">
-      <h1 data-i18n-html="marketplace.title">Built-in capabilities.<br><span class="display-sub">One-command extensions.</span></h1>
-      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core features ship inside docmd with 0 KB unused overhead; optional CLI add-ons register in seconds.</p>
+      <h1 data-i18n-html="marketplace.title">Built-in capabilities.<br><span class="display-sub">One-command plugins.</span></h1>
+      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core features ship inside docmd with 0 KB unused overhead; optional CLI plugins register in seconds.</p>
     </div>
 
     <div class="mp-terminal-card arch-cell--dots">
@@ -824,16 +824,16 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
   </div>
 </header>
 
-<section class="mp-registry-section" aria-label="Extensions catalogue">
+<section class="mp-registry-section" aria-label="Plugins catalogue">
   <div class="container">
     <div class="mp-toolbar">
       <div class="mp-toolbar-row">
         <div class="mp-search">
-          <label for="mp-search-input" class="sr-only">Filter extensions</label>
+          <label for="mp-search-input" class="sr-only">Filter plugins</label>
           <span class="mp-search-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input id="mp-search-input" type="search" placeholder="Filter extensions by name, hook, or capability…" data-i18n-placeholder="marketplace.search.placeholder"/>
+          <input id="mp-search-input" type="search" placeholder="Filter plugins by name, hook, or capability…" data-i18n-placeholder="marketplace.search.placeholder"/>
           <kbd class="mp-kbd" aria-hidden="true">/</kbd>
         </div>
 
@@ -861,7 +861,7 @@ ${navBlock.replace('<a href="/plugins/" class="nav-link"', '<a href="/plugins/" 
 
     <div class="mp-grid" id="mp-grid">
 ${cards}
-      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No extensions match your current filter.</div>
+      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No plugins match your current filter.</div>
     </div>
   </div>
 </section>

@@ -173,7 +173,7 @@ customHead: |
   <div class="container">
     <a href="/plugins/" class="mp-detail-back">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      <span data-i18n="marketplace.detail.allPlugins">All extensions</span>
+      <span data-i18n="marketplace.detail.allPlugins">All plugins</span>
     </a>
 
     <div class="mp-detail-header">
@@ -224,7 +224,7 @@ customHead: |
 
         <div class="mp-detail-section">
           <h2 data-i18n="marketplace.detail.pipeline">Compiler lifecycle hooks</h2>
-          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this extension executes inside the docmd pipeline:</p>
+          <p data-i18n="marketplace.detail.pipelineDesc">Build stages where this plugin executes inside the docmd pipeline:</p>
           <div class="mp-pipeline" role="list" aria-label="Compiler build stages">
             <div class="mp-pipe-step">
               <span class="mp-pipe-idx">1</span>
@@ -291,7 +291,7 @@ customHead: |
     </div>
 
     <div class="mp-related">
-      <h2 data-i18n="marketplace.detail.otherPlugins">Related extensions</h2>
+      <h2 data-i18n="marketplace.detail.otherPlugins">Related plugins</h2>
       <div class="mp-grid">
       <article class="mp-card" data-slug="mdx" data-name="MDX Components" data-desc="Interactive MDX and JSX components with zero client overhead." data-kind="builtin" data-cat="authoring" data-tags="mdx,jsx,components,interactive" data-install="">
         <div class="mp-card-top">

@@ -759,7 +759,7 @@ customHead: |
           <h2 class="section-h2" data-i18n="builtin.heading">Built-in components. Zero imports.</h2>
           <p class="section-sub" data-i18n="builtin.sub">Author rich interactive layouts in plain Markdown without React boilerplate.</p>
         </div>
-        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Browse extensions</a>
+        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Browse plugins</a>
       </div>
 
       <div class="arch-grid">
@@ -871,7 +871,7 @@ customHead: |
         <div class="arch-cell" id="cell-threads">
           <div class="arch-cell-copy">
             <h3 data-i18n="bento.threads.title">Inline Threads &amp; add-ons</h3>
-            <p data-i18n="bento.threads.sub">Review discussions synced to Git plus CLI extensions.</p>
+            <p data-i18n="bento.threads.sub">Review discussions synced to Git plus CLI plugins.</p>
           </div>
           <div class="cell-stage">
             <div class="visual-thread-pill">

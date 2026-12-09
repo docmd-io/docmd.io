@@ -1,5 +1,5 @@
 ---
-title: "docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions"
+title: "docmd Plugins - Built-in Markdown Docs Capabilities & CLI Plugins"
 description: "Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed."
 titleAppend: false
 noStyle: true
@@ -22,7 +22,7 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions","url":"https://docmd.io/plugins/","description":"Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.","mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"Search","url":"https://docmd.io/plugins/search/"},{"@type":"ListItem","position":2,"name":"MDX Components","url":"https://docmd.io/plugins/mdx/"},{"@type":"ListItem","position":3,"name":"AI Chat","url":"https://docmd.io/plugins/ai/"},{"@type":"ListItem","position":4,"name":"OpenAPI","url":"https://docmd.io/plugins/openapi/"},{"@type":"ListItem","position":5,"name":"Playground","url":"https://docmd.io/plugins/playground/"},{"@type":"ListItem","position":6,"name":"Mermaid","url":"https://docmd.io/plugins/mermaid/"},{"@type":"ListItem","position":7,"name":"Git","url":"https://docmd.io/plugins/git/"},{"@type":"ListItem","position":8,"name":"SEO","url":"https://docmd.io/plugins/seo/"},{"@type":"ListItem","position":9,"name":"Sitemap","url":"https://docmd.io/plugins/sitemap/"},{"@type":"ListItem","position":10,"name":"Analytics","url":"https://docmd.io/plugins/analytics/"},{"@type":"ListItem","position":11,"name":"LLMs","url":"https://docmd.io/plugins/llms/"},{"@type":"ListItem","position":12,"name":"OKF","url":"https://docmd.io/plugins/okf/"},{"@type":"ListItem","position":13,"name":"Iconify Icons","url":"https://docmd.io/plugins/iconify/"},{"@type":"ListItem","position":14,"name":"Math","url":"https://docmd.io/plugins/math/"},{"@type":"ListItem","position":15,"name":"PWA","url":"https://docmd.io/plugins/pwa/"},{"@type":"ListItem","position":16,"name":"Threads","url":"https://docmd.io/plugins/threads/"}]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"docmd Plugins - Built-in Markdown Docs Capabilities & CLI Plugins","url":"https://docmd.io/plugins/","description":"Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.","mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"Search","url":"https://docmd.io/plugins/search/"},{"@type":"ListItem","position":2,"name":"MDX Components","url":"https://docmd.io/plugins/mdx/"},{"@type":"ListItem","position":3,"name":"AI Chat","url":"https://docmd.io/plugins/ai/"},{"@type":"ListItem","position":4,"name":"OpenAPI","url":"https://docmd.io/plugins/openapi/"},{"@type":"ListItem","position":5,"name":"Playground","url":"https://docmd.io/plugins/playground/"},{"@type":"ListItem","position":6,"name":"Mermaid","url":"https://docmd.io/plugins/mermaid/"},{"@type":"ListItem","position":7,"name":"Git","url":"https://docmd.io/plugins/git/"},{"@type":"ListItem","position":8,"name":"SEO","url":"https://docmd.io/plugins/seo/"},{"@type":"ListItem","position":9,"name":"Sitemap","url":"https://docmd.io/plugins/sitemap/"},{"@type":"ListItem","position":10,"name":"Analytics","url":"https://docmd.io/plugins/analytics/"},{"@type":"ListItem","position":11,"name":"LLMs","url":"https://docmd.io/plugins/llms/"},{"@type":"ListItem","position":12,"name":"OKF","url":"https://docmd.io/plugins/okf/"},{"@type":"ListItem","position":13,"name":"Iconify Icons","url":"https://docmd.io/plugins/iconify/"},{"@type":"ListItem","position":14,"name":"Math","url":"https://docmd.io/plugins/math/"},{"@type":"ListItem","position":15,"name":"PWA","url":"https://docmd.io/plugins/pwa/"},{"@type":"ListItem","position":16,"name":"Threads","url":"https://docmd.io/plugins/threads/"}]}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -171,8 +171,8 @@ customHead: |
 <header class="mp-hero">
   <div class="container mp-hero-grid">
     <div class="mp-hero-copy">
-      <h1 data-i18n-html="marketplace.title">Built-in capabilities.<br><span class="display-sub">One-command extensions.</span></h1>
-      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core features ship inside docmd with 0 KB unused overhead; optional CLI add-ons register in seconds.</p>
+      <h1 data-i18n-html="marketplace.title">Built-in capabilities.<br><span class="display-sub">One-command plugins.</span></h1>
+      <p class="mp-hero-lead" data-i18n="marketplace.sub">Core features ship inside docmd with 0 KB unused overhead; optional CLI plugins register in seconds.</p>
     </div>
 
     <div class="mp-terminal-card arch-cell--dots">
@@ -195,16 +195,16 @@ customHead: |
   </div>
 </header>
 
-<section class="mp-registry-section" aria-label="Extensions catalogue">
+<section class="mp-registry-section" aria-label="Plugins catalogue">
   <div class="container">
     <div class="mp-toolbar">
       <div class="mp-toolbar-row">
         <div class="mp-search">
-          <label for="mp-search-input" class="sr-only">Filter extensions</label>
+          <label for="mp-search-input" class="sr-only">Filter plugins</label>
           <span class="mp-search-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input id="mp-search-input" type="search" placeholder="Filter extensions by name, hook, or capability…" data-i18n-placeholder="marketplace.search.placeholder"/>
+          <input id="mp-search-input" type="search" placeholder="Filter plugins by name, hook, or capability…" data-i18n-placeholder="marketplace.search.placeholder"/>
           <kbd class="mp-kbd" aria-hidden="true">/</kbd>
         </div>
 
@@ -471,7 +471,7 @@ customHead: |
           <button type="button" class="mp-inline-cmd" onclick="copyCmd(this)" data-cmd="docmd add threads" aria-label="Copy docmd add threads"><span translate="no">$ docmd add threads</span></button>
         </div>
       </article>
-      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No extensions match your current filter.</div>
+      <div id="mp-empty" class="mp-empty" style="display:none;" data-i18n="marketplace.filter.empty">No plugins match your current filter.</div>
     </div>
   </div>
 </section>
