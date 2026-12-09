@@ -867,5 +867,5 @@
   "legal.terms.s6.h": "6. 規約の変更",
   "legal.terms.s6.p": "本規約は随時更新される場合があり、変更は本ページに更新日とともに掲示されます。",
   "legal.terms.s7.h": "7. お問い合わせ",
-  "legal.terms.s7.p": "本規約に関するご質問は <a href=\"https://github.com/docmd-io/docmd/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> よりお問い合わせください。"
+  "legal.terms.s7.p": "本規約に関するご質問は <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> よりお問い合わせください。"
 }

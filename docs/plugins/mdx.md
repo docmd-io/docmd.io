@@ -293,7 +293,7 @@ customHead: |
           <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
           <div class="mp-card-tags"><span class="mp-tag" translate="no">mdx</span><span class="mp-tag" translate="no">jsx</span><span class="mp-tag" translate="no">components</span><span class="mp-tag" translate="no">interactive</span></div>
         </div>
-        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/mdx" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
+        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/content/mdx" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
       </aside>
     </div>
 
@@ -435,13 +435,13 @@ customHead: |
       <div class="footer-dogfood">
         <span data-i18n="footer.builtWith">Built with docmd</span>
         <span aria-hidden="true">·</span>
-        <a href="/llms.txt" translate="no">llms.txt</a>
+        <a href="https://docmd.io/llms.txt" translate="no">llms.txt</a>
         <span aria-hidden="true">·</span>
-        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <a href="https://docmd.io/llms-full.txt" translate="no">llms-full.txt</a>
         <span aria-hidden="true">·</span>
-        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <a href="https://docmd.io/okf/okf.yaml" translate="no">okf.yaml</a>
         <span aria-hidden="true">·</span>
-        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+        <a href="https://docmd.io/sitemap.xml" translate="no">sitemap.xml</a>
       </div>
     </div>
   </div>

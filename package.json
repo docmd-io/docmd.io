@@ -20,6 +20,6 @@
     "preview": "npx serve site"
   },
   "dependencies": {
-    "@docmd/core": "^0.10.2"
+    "@docmd/core": "0.10.3-beta.0"
   }
 }

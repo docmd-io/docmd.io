@@ -725,7 +725,7 @@ ${sandboxTiles}
           <span class="mp-aside-sub" data-i18n="marketplace.detail.tags">Tags</span>
           <div class="mp-card-tags">${tagChips}</div>
         </div>
-        <a class="text-arrow mp-docs-jump" href="https://docs.docmd.io/plugins/${plugin.slug}" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
+        <a class="text-arrow mp-docs-jump" href="${plugin.slug === 'mdx' ? 'https://docs.docmd.io/content/mdx' : `https://docs.docmd.io/plugins/${plugin.slug}`}" data-i18n="marketplace.detail.docsLink">Read plugin documentation</a>
       </aside>
     </div>
 
