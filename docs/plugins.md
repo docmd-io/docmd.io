@@ -22,16 +22,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:url" content="https://docmd.io/plugins/">
-  <meta property="og:title" content="docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions">
-  <meta property="og:description" content="Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions">
-  <meta name="twitter:description" content="Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions","url":"https://docmd.io/plugins/","description":"Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.","mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"Search","url":"https://docmd.io/plugins/search/"},{"@type":"ListItem","position":2,"name":"MDX Components","url":"https://docmd.io/plugins/mdx/"},{"@type":"ListItem","position":3,"name":"AI Chat","url":"https://docmd.io/plugins/ai/"},{"@type":"ListItem","position":4,"name":"OpenAPI","url":"https://docmd.io/plugins/openapi/"},{"@type":"ListItem","position":5,"name":"Playground","url":"https://docmd.io/plugins/playground/"},{"@type":"ListItem","position":6,"name":"Mermaid","url":"https://docmd.io/plugins/mermaid/"},{"@type":"ListItem","position":7,"name":"Git","url":"https://docmd.io/plugins/git/"},{"@type":"ListItem","position":8,"name":"SEO","url":"https://docmd.io/plugins/seo/"},{"@type":"ListItem","position":9,"name":"Sitemap","url":"https://docmd.io/plugins/sitemap/"},{"@type":"ListItem","position":10,"name":"Analytics","url":"https://docmd.io/plugins/analytics/"},{"@type":"ListItem","position":11,"name":"LLMs","url":"https://docmd.io/plugins/llms/"},{"@type":"ListItem","position":12,"name":"OKF","url":"https://docmd.io/plugins/okf/"},{"@type":"ListItem","position":13,"name":"Iconify Icons","url":"https://docmd.io/plugins/iconify/"},{"@type":"ListItem","position":14,"name":"Math","url":"https://docmd.io/plugins/math/"},{"@type":"ListItem","position":15,"name":"PWA","url":"https://docmd.io/plugins/pwa/"},{"@type":"ListItem","position":16,"name":"Threads","url":"https://docmd.io/plugins/threads/"}]}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -568,7 +558,17 @@ customHead: |
 
     <div class="footer-bottom">
       <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

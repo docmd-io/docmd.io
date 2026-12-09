@@ -80,7 +80,17 @@ module.exports = `<footer class="footer">
 
     <div class="footer-bottom">
       <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

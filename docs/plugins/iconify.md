@@ -24,16 +24,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:url" content="https://docmd.io/plugins/iconify/">
-  <meta property="og:title" content="Iconify Icons Plugin for Markdown Docs - docmd">
-  <meta property="og:description" content="Over 200,000+ open-source icons in docmd containers. Install in one command with docmd add iconify.">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Iconify Icons Plugin for Markdown Docs - docmd">
-  <meta name="twitter:description" content="Over 200,000+ open-source icons in docmd containers. Install in one command with docmd add iconify.">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Iconify Icons (@docmd/plugin-iconify)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/iconify/","description":"Integrate over 200,000+ vector icons from popular icon sets including Material Design, Carbon, Tabler, FontAwesome, Lucide, and Solar. Inlines SVGs at build time for optimal performance.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/iconify","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -436,7 +426,17 @@ customHead: |
 
     <div class="footer-bottom">
       <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

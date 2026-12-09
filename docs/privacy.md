@@ -166,41 +166,41 @@ customHead: |
 
 <main class="legal-page">
   <div class="legal-inner">
-    <h1>Privacy Policy</h1>
-    <p class="legal-meta">Last updated: July 28, 2026</p>
+    <h1 data-i18n="legal.privacy.title">Privacy Policy</h1>
+    <p class="legal-meta" data-i18n="legal.privacy.updated">Last updated: July 28, 2026</p>
 
     <section class="legal-section">
-      <h2>1. Zero Telemetry in Core Tools</h2>
-      <p>The open-source docmd CLI engine (<code>@docmd/core</code>) operates with strict <strong>zero telemetry</strong> by default. We do not track, collect, or transmit your local file structures, command usage, build metrics, or documentation content.</p>
+      <h2 data-i18n="legal.privacy.s1.h">1. Zero Telemetry in Core Tools</h2>
+      <p data-i18n-html="legal.privacy.s1.p">The open-source docmd CLI engine (<code>@docmd/core</code>) operates with strict <strong>zero telemetry</strong> by default. We do not track, collect, or transmit your local file structures, command usage, build metrics, or documentation content.</p>
     </section>
 
     <section class="legal-section">
-      <h2>2. docmd Cloud &amp; Account Authentication</h2>
-      <p>When you register for a docmd Cloud dashboard account via OAuth, we collect only the minimal profile metadata required to maintain your session:</p>
+      <h2 data-i18n="legal.privacy.s2.h">2. docmd Cloud &amp; Account Authentication</h2>
+      <p data-i18n="legal.privacy.s2.p">When you register for a docmd Cloud dashboard account via OAuth, we collect only the minimal profile metadata required to maintain your session:</p>
       <ul>
-        <li>Account ID, name, and email address provided by your chosen identity provider.</li>
-        <li>Session tokens stored securely in HTTP-only browser cookies.</li>
+        <li data-i18n="legal.privacy.s2.l1">Account ID, name, and email address provided by your chosen identity provider.</li>
+        <li data-i18n="legal.privacy.s2.l2">Session tokens stored securely in HTTP-only browser cookies.</li>
       </ul>
     </section>
 
     <section class="legal-section">
-      <h2>3. BYOK Key Encryption &amp; Relay Security</h2>
-      <p>When you configure Bring Your Own Key (BYOK) AI provider keys in your docmd Cloud dashboard:</p>
+      <h2 data-i18n="legal.privacy.s3.h">3. BYOK Key Encryption &amp; Relay Security</h2>
+      <p data-i18n="legal.privacy.s3.p">When you configure Bring Your Own Key (BYOK) AI provider keys in your docmd Cloud dashboard:</p>
       <ul>
-        <li>Keys are encrypted client-side and stored encrypted at rest using envelope encryption and hardware security module (HSM) key management systems.</li>
-        <li>Relay requests decrypt keys temporarily in serverless memory solely to forward authorised API calls to your configured model endpoints.</li>
-        <li>We <strong>never log, store, or sell</strong> your API keys or completion prompts.</li>
+        <li data-i18n="legal.privacy.s3.l1">Keys are encrypted client-side and stored encrypted at rest using envelope encryption and hardware security module (HSM) key management systems.</li>
+        <li data-i18n="legal.privacy.s3.l2">Relay requests decrypt keys temporarily in serverless memory solely to forward authorised API calls to your configured model endpoints.</li>
+        <li data-i18n-html="legal.privacy.s3.l3">We <strong>never log, store, or sell</strong> your API keys or completion prompts.</li>
       </ul>
     </section>
 
     <section class="legal-section">
-      <h2>4. Analytics &amp; Web Privacy</h2>
-      <p>On docmd.io marketing pages, we use privacy-respecting website analytics with IP anonymisation enabled to aggregate page view metrics and improve navigation. Personal data and search queries are neither stored nor shared.</p>
+      <h2 data-i18n="legal.privacy.s4.h">4. Analytics &amp; Web Privacy</h2>
+      <p data-i18n="legal.privacy.s4.p">On docmd.io marketing pages, we use privacy-respecting website analytics with IP anonymisation enabled to aggregate page view metrics and improve navigation. Personal data and search queries are neither stored nor shared.</p>
     </section>
 
     <section class="legal-section">
-      <h2>5. Your Rights &amp; Data Deletion</h2>
-      <p>You may request full deletion of your registered docmd Cloud account, site origins, and encrypted API key records at any time by removing your site configurations in the dashboard or contacting support.</p>
+      <h2 data-i18n="legal.privacy.s5.h">5. Your Rights &amp; Data Deletion</h2>
+      <p data-i18n="legal.privacy.s5.p">You may request full deletion of your registered docmd Cloud account, site origins, and encrypted API key records at any time by removing your site configurations in the dashboard or contacting support.</p>
     </section>
   </div>
 </main>
@@ -286,8 +286,18 @@ customHead: |
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 docmd · <span data-i18n="footer.license">Released under the MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

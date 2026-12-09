@@ -2858,6 +2858,54 @@ code, pre, kbd { font-family: var(--mono); }
 }
 .closing-content p { font-size: 0.96rem; color: var(--text-3); margin: 10px 0 24px; max-width: 520px; }
 
+.deploy-strip {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.deploy-strip-label {
+  font-size: 0.78rem;
+  font-weight: 560;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.deploy-targets {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.deploy-targets span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  padding: 3px 9px;
+  border-radius: var(--r-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.deploy-cmd-chip {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--text-2);
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+.deploy-cmd-chip:hover { border-color: var(--accent-border); color: var(--accent); }
+.deploy-cmd-chip.copied { border-color: var(--emerald-border); color: var(--emerald); }
+
 /* ═══════════════════════════════════════════════════════════════════
    BRAND-ANCHORED FOOTER
    ═══════════════════════════════════════════════════════════════════ */
@@ -2908,6 +2956,24 @@ code, pre, kbd { font-family: var(--mono); }
 }
 
 .footer-build-spec { font-family: var(--mono); font-size: 0.76rem; }
+
+.footer-dogfood {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-4);
+}
+.footer-dogfood a {
+  color: var(--text-3);
+  transition: color 0.14s ease;
+}
+.footer-dogfood a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
 
 /* ═══════════════════════════════════════════════════════════════════
    EXTENSIONS REGISTRY (/plugins/), DETAIL SPEC & LEGAL PAGES

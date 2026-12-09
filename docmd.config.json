@@ -52,11 +52,12 @@
       "aiBots": true,
       "openGraph": {
         "siteName": "docmd",
-        "defaultImage": "assets/images/preview.webp",
+        "defaultImage": "assets/images/og-card.png",
         "type": "website"
       },
       "twitter": {
-        "cardType": "summary_large_image"
+        "cardType": "summary_large_image",
+        "siteUsername": "@docmd_io"
       }
     },
     "analytics": {

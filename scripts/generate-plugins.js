@@ -642,16 +642,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:url" content="${pageUrl}">
-  <meta property="og:title" content="${escAttr(pageTitle)}">
-  <meta property="og:description" content="${escAttr(seoDesc)}">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escAttr(pageTitle)}">
-  <meta name="twitter:description" content="${escAttr(seoDesc)}">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">${detailJsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -798,16 +788,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:url" content="https://docmd.io/plugins/">
-  <meta property="og:title" content="${listingTitle}">
-  <meta property="og:description" content="${listingDesc}">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${listingTitle}">
-  <meta name="twitter:description" content="${listingDesc}">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">${listingJsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

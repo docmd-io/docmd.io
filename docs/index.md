@@ -25,16 +25,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://docmd.io/">
-  <meta property="og:title" content="docmd - Documentation for humans and AI agents">
-  <meta property="og:description" content="Documentation for humans and AI agents. Turn plain Markdown into fast docs, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="docmd - Documentation for humans and AI agents">
-  <meta name="twitter:description" content="Documentation for humans and AI agents. Turn plain Markdown into fast docs, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -347,11 +337,11 @@ customHead: |
         <div class="live-doc-preview" id="hero-doc-preview" data-preview-theme="light" aria-label="Interactive preview of a documentation site built with docmd">
           <!-- Left Fixed Sidebar (Authentic docmd Sidebar + Workspace Switcher) -->
           <aside class="ldp-sidebar" aria-label="Preview documentation navigation">
-            <div class="ldp-brand-head" translate="no">
+            <div class="ldp-brand-head">
               <span class="ldp-brand-mark" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4.5 13.4h6.1L9.6 22l9.9-11.8h-6.3L13.2 2Z"/></svg>
               </span>
-              <span class="ldp-brand-name">Project Docs</span>
+              <span class="ldp-brand-name" data-i18n="preview.brand">Project Docs</span>
             </div>
 
             <div class="ldp-ws-switcher" translate="no" aria-hidden="true">
@@ -362,22 +352,22 @@ customHead: |
             </div>
 
             <div class="ldp-nav-group">
-              <div class="ldp-nav-section" translate="no">
+              <div class="ldp-nav-section">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                <span>Getting Started</span>
+                <span data-i18n="preview.secStart">Getting Started</span>
               </div>
               <div class="ldp-nav-list">
-                <button type="button" class="ldp-nav-item is-active" data-ldp="quickstart" data-title="Quick Start">Quick Start</button>
-                <button type="button" class="ldp-nav-item" data-ldp="mcp" data-title="MCP & Agents">MCP &amp; Agents</button>
-                <button type="button" class="ldp-nav-item" data-ldp="search" data-title="Vector Search">Vector Search</button>
+                <button type="button" class="ldp-nav-item is-active" data-ldp="quickstart" data-title="Quick Start" data-i18n="preview.nav.qs" data-i18n-data-title="preview.nav.qs">Quick Start</button>
+                <button type="button" class="ldp-nav-item" data-ldp="mcp" data-title="MCP & Agents" data-i18n="preview.nav.mcp" data-i18n-data-title="preview.nav.mcp">MCP &amp; Agents</button>
+                <button type="button" class="ldp-nav-item" data-ldp="search" data-title="Vector Search" data-i18n="preview.nav.search" data-i18n-data-title="preview.nav.search">Vector Search</button>
               </div>
             </div>
 
             <!-- Calm static placeholder navigation (leaves room to imagination) -->
             <div class="ldp-nav-group ldp-nav-group--muted" aria-hidden="true">
-              <div class="ldp-nav-section" translate="no">
+              <div class="ldp-nav-section">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
-                <span>Guides</span>
+                <span data-i18n="preview.secGuides">Guides</span>
               </div>
               <div class="ldp-skel-nav">
                 <span class="ldp-skel-bar" style="width: 74%"></span>
@@ -403,15 +393,15 @@ customHead: |
                 <span class="ldp-collapse-icon" aria-hidden="true">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
                 </span>
-                <span class="ldp-header-title" id="ldp-header-title" translate="no">Quick Start</span>
+                <span class="ldp-header-title" id="ldp-header-title" data-i18n="preview.nav.qs">Quick Start</span>
               </div>
               <div class="ldp-header-right">
                 <button type="button" class="ldp-search-btn" id="ldp-search-trigger" aria-label="Open preview search">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <span translate="no">Search</span>
+                  <span data-i18n="preview.search">Search</span>
                   <kbd translate="no">⌘K</kbd>
                 </button>
-                <span class="ldp-hdr-pill" aria-hidden="true" translate="no">EN</span>
+                <span class="ldp-hdr-pill" aria-hidden="true" data-i18n="preview.localeCode">EN</span>
                 <button type="button" class="ldp-theme-btn" id="ldp-theme-toggle" aria-label="Toggle preview light or dark theme" title="Toggle preview theme">
                   <svg class="ldp-icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                   <svg class="ldp-icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -424,17 +414,17 @@ customHead: |
               <div class="ldp-main stage-stack">
                 <article class="stage-pane is-active ldp-article" id="ldp-pane-quickstart">
                   <div class="ldp-crumb-row">
-                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> Quick Start</span>
-                    <button type="button" class="ldp-copy-pill" data-ldp-copy translate="no">
+                    <span class="ldp-crumb" data-i18n-html="preview.qs.crumb">Getting Started <i>›</i> Quick Start</span>
+                    <button type="button" class="ldp-copy-pill" data-ldp-copy>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                      <span>Copy Context</span>
+                      <span data-i18n="preview.copyContext">Copy Context</span>
                     </button>
                   </div>
-                  <h3>Quick Start</h3>
-                  <p>Point the CLI at any Markdown folder to launch a local preview with automatic navigation, theming, and offline search.</p>
+                  <h3 data-i18n="preview.nav.qs">Quick Start</h3>
+                  <p data-i18n="preview.qs.p">Point the CLI at any Markdown folder to launch a local preview with automatic navigation, theming, and offline search.</p>
                   <div class="ldp-callout">
-                    <span class="ldp-callout-title">Note</span>
-                    <p>Defaults work out of the box. Add a config file only when you need custom domains, versions, or locales.</p>
+                    <span class="ldp-callout-title" data-i18n="preview.note">Note</span>
+                    <p data-i18n="preview.qs.callout">Defaults work out of the box. Add a config file only when you need custom domains, versions, or locales.</p>
                   </div>
                   <div class="ldp-code" translate="no">
                     <div class="ldp-code-bar"><span>bash</span><span>Terminal</span></div>
@@ -451,17 +441,17 @@ customHead: |
 
                 <article class="stage-pane ldp-article" id="ldp-pane-mcp">
                   <div class="ldp-crumb-row">
-                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> MCP &amp; Agents</span>
-                    <button type="button" class="ldp-copy-pill" data-ldp-copy translate="no">
+                    <span class="ldp-crumb" data-i18n-html="preview.mcp.crumb">Getting Started <i>›</i> MCP &amp; Agents</span>
+                    <button type="button" class="ldp-copy-pill" data-ldp-copy>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                      <span>Copy Context</span>
+                      <span data-i18n="preview.copyContext">Copy Context</span>
                     </button>
                   </div>
-                  <h3>MCP &amp; Agents</h3>
-                  <p>Expose <code>search_docs</code>, <code>read_doc</code>, and <code>get_llms_context</code> over local stdio so coding agents query exact documentation.</p>
+                  <h3 data-i18n="preview.nav.mcp">MCP &amp; Agents</h3>
+                  <p data-i18n-html="preview.mcp.p">Expose <code>search_docs</code>, <code>read_doc</code>, and <code>get_llms_context</code> over local stdio so coding agents query exact documentation.</p>
                   <div class="ldp-callout ldp-callout--tip">
-                    <span class="ldp-callout-title">Tip</span>
-                    <p>Agents read clean Markdown chunks directly instead of scraping rendered HTML chrome.</p>
+                    <span class="ldp-callout-title" data-i18n="preview.tip">Tip</span>
+                    <p data-i18n="preview.mcp.callout">Agents read clean Markdown chunks directly instead of scraping rendered HTML chrome.</p>
                   </div>
                   <div class="ldp-code" translate="no">
                     <div class="ldp-code-bar"><span>.cursor/mcp.json</span><span>Stdio</span></div>
@@ -477,17 +467,17 @@ customHead: |
 
                 <article class="stage-pane ldp-article" id="ldp-pane-search">
                   <div class="ldp-crumb-row">
-                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> Vector Search</span>
-                    <button type="button" class="ldp-copy-pill" data-ldp-copy translate="no">
+                    <span class="ldp-crumb" data-i18n-html="preview.search.crumb">Getting Started <i>›</i> Vector Search</span>
+                    <button type="button" class="ldp-copy-pill" data-ldp-copy>
                       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                      <span>Copy Context</span>
+                      <span data-i18n="preview.copyContext">Copy Context</span>
                     </button>
                   </div>
-                  <h3>Vector Search</h3>
-                  <p>Compile Int8 semantic embeddings alongside BM25 chunks at build time for instant offline queries in the browser.</p>
+                  <h3 data-i18n="preview.nav.search">Vector Search</h3>
+                  <p data-i18n="preview.search.p">Compile Int8 semantic embeddings alongside BM25 chunks at build time for instant offline queries in the browser.</p>
                   <div class="ldp-callout">
-                    <span class="ldp-callout-title">Note</span>
-                    <p>Zero external API keys, crawlers, or query logs. Works air-gapped and over <code>file://</code>.</p>
+                    <span class="ldp-callout-title" data-i18n="preview.note">Note</span>
+                    <p data-i18n-html="preview.search.callout">Zero external API keys, crawlers, or query logs. Works air-gapped and over <code>file://</code>.</p>
                   </div>
                   <div class="ldp-code" translate="no">
                     <div class="ldp-code-bar"><span>docmd.config.json</span><span>Hybrid</span></div>
@@ -504,11 +494,11 @@ customHead: |
 
               <!-- Right On-This-Page TOC Rail -->
               <aside class="ldp-toc" aria-hidden="true">
-                <span class="ldp-toc-label" translate="no">On this page</span>
+                <span class="ldp-toc-label" data-i18n="preview.toc">On this page</span>
                 <div class="ldp-toc-list">
-                  <span class="ldp-toc-item is-active">Overview</span>
-                  <span class="ldp-toc-item">Configuration</span>
-                  <span class="ldp-toc-item">CLI usage</span>
+                  <span class="ldp-toc-item is-active" data-i18n="preview.toc1">Overview</span>
+                  <span class="ldp-toc-item" data-i18n="preview.toc2">Configuration</span>
+                  <span class="ldp-toc-item" data-i18n="preview.toc3">CLI usage</span>
                 </div>
                 <div class="ldp-skel-toc">
                   <span class="ldp-skel-bar" style="width: 78%"></span>
@@ -523,15 +513,15 @@ customHead: |
           <div class="ldp-ai-dock" id="ldp-ai-dock">
             <div class="ldp-ai-popover" id="ldp-ai-popover" aria-label="Preview AI assistant input">
               <div class="ldp-ai-pop-head">
-                <span translate="no">Ask Docs AI</span>
+                <span data-i18n="preview.aiTitle">Ask Docs AI</span>
                 <button type="button" class="ldp-ai-close" id="ldp-ai-close" aria-label="Close AI preview">×</button>
               </div>
               <div class="ldp-ai-chips">
-                <button type="button" class="ldp-ai-chip" data-ai-fill="How do I configure MCP?">Configure MCP</button>
-                <button type="button" class="ldp-ai-chip" data-ai-fill="Run an offline build">Offline build</button>
+                <button type="button" class="ldp-ai-chip" data-ai-fill="How do I configure MCP?" data-i18n="preview.aiChip1">Configure MCP</button>
+                <button type="button" class="ldp-ai-chip" data-ai-fill="Run an offline build" data-i18n="preview.aiChip2">Offline build</button>
               </div>
               <div class="ldp-ai-input-row">
-                <input type="text" class="ldp-ai-input" id="ldp-ai-input" placeholder="Ask anything about these docs..." autocomplete="off" />
+                <input type="text" class="ldp-ai-input" id="ldp-ai-input" placeholder="Ask anything about these docs..." data-i18n-placeholder="preview.aiPlaceholder" autocomplete="off" />
                 <span class="ldp-ai-send" aria-hidden="true">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
                 </span>
@@ -539,7 +529,7 @@ customHead: |
             </div>
             <button type="button" class="ldp-ai-fab" id="ldp-ai-fab" aria-expanded="false" aria-controls="ldp-ai-popover">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-              <span translate="no">Ask AI</span>
+              <span data-i18n="preview.askAi">Ask AI</span>
             </button>
           </div>
 
@@ -548,20 +538,20 @@ customHead: |
             <div class="ldp-search-dialog">
               <div class="ldp-search-top">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                <input type="search" id="ldp-search-input" placeholder="Search docs..." autocomplete="off" />
+                <input type="search" id="ldp-search-input" placeholder="Search docs..." data-i18n-placeholder="preview.searchPlaceholder" autocomplete="off" />
                 <button type="button" class="ldp-search-esc" id="ldp-search-close" aria-label="Close search">ESC</button>
               </div>
               <div class="ldp-search-results" id="ldp-search-results">
                 <button type="button" class="ldp-sr-item" data-ldp-jump="quickstart">
-                  <strong>Quick Start</strong>
+                  <strong data-i18n="preview.nav.qs">Quick Start</strong>
                   <span translate="no">/getting-started/quick-start</span>
                 </button>
                 <button type="button" class="ldp-sr-item" data-ldp-jump="mcp">
-                  <strong>MCP &amp; Agents</strong>
+                  <strong data-i18n="preview.nav.mcp">MCP &amp; Agents</strong>
                   <span translate="no">/getting-started/mcp</span>
                 </button>
                 <button type="button" class="ldp-sr-item" data-ldp-jump="search">
-                  <strong>Vector Search</strong>
+                  <strong data-i18n="preview.nav.search">Vector Search</strong>
                   <span translate="no">/getting-started/vector-search</span>
                 </button>
                 <div class="ldp-sr-skel" aria-hidden="true">
@@ -637,7 +627,7 @@ customHead: |
               <button type="button" class="agent-tab" id="tab-agent-llms" role="tab" aria-selected="false" tabindex="-1" data-agent="llms" translate="no">llms.txt</button>
               <button type="button" class="agent-tab" id="tab-agent-mcp" role="tab" aria-selected="false" tabindex="-1" data-agent="mcp" translate="no">MCP</button>
               <button type="button" class="agent-tab" id="tab-agent-okf" role="tab" aria-selected="false" tabindex="-1" data-agent="okf" translate="no">OKF</button>
-              <button type="button" class="agent-tab" id="tab-agent-search" role="tab" aria-selected="false" tabindex="-1" data-agent="search" translate="no">Search</button>
+              <button type="button" class="agent-tab" id="tab-agent-search" role="tab" aria-selected="false" tabindex="-1" data-agent="search" data-i18n="wb.tabSearch">Search</button>
             </div>
             <span class="wb-file" id="agent-pane-file" translate="no">site/routing/index.html</span>
           </div>
@@ -653,12 +643,12 @@ customHead: |
                   <span class="sk-line sk-w50"></span>
                 </div>
                 <div class="mock-doc-main">
-                  <span class="mock-crumb" translate="no">Guides › Routing</span>
-                  <h3>Zero-config routing</h3>
-                  <p>Drop files into <code>docs/</code> to build routes and search.</p>
+                  <span class="mock-crumb" data-i18n="wb.ui.crumb">Guides › Routing</span>
+                  <h3 data-i18n="wb.ui.title">Zero-config routing</h3>
+                  <p data-i18n-html="wb.ui.p">Drop files into <code>docs/</code> to build routes and search.</p>
                   <div class="mock-callout-bar">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span><strong>Smart config:</strong> Tracks new locales automatically.</span>
+                    <span data-i18n-html="wb.ui.callout"><strong>Smart config:</strong> Tracks new locales automatically.</span>
                   </div>
                 </div>
               </div>
@@ -666,21 +656,21 @@ customHead: |
 
             <!-- Panel 2: Accurate llms.txt & llms-full.txt Directory Feed -->
             <div class="stage-pane" id="agent-llms" role="tabpanel" aria-labelledby="tab-agent-llms">
-              <div class="mock-llms-feed" translate="no">
+              <div class="mock-llms-feed">
                 <div class="mock-feed-top">
-                  <span class="mock-pill is-hi">/llms.txt</span>
-                  <span class="mock-pill">/llms-full.txt</span>
-                  <span class="mock-stat-accent">Clean Markdown</span>
+                  <span class="mock-pill is-hi" translate="no">/llms.txt</span>
+                  <span class="mock-pill" translate="no">/llms-full.txt</span>
+                  <span class="mock-stat-accent" data-i18n="wb.llms.badge">Clean Markdown</span>
                 </div>
-                <div class="mock-llms-card">
+                <div class="mock-llms-card" translate="no">
                   <div class="mock-llms-h"># Project Docs <span>&gt; Generated by docmd</span></div>
                   <div class="mock-llms-entry is-active">
                     <strong>[Zero-config routing](/routing/)</strong>
-                    <span>Drop files into docs/ to build routes and search.</span>
+                    <span data-i18n="wb.llms.e1">Drop files into docs/ to build routes and search.</span>
                   </div>
                   <div class="mock-llms-entry">
                     <strong>[Smart config](/configuration/)</strong>
-                    <span>Tracks new locales until edited by hand.</span>
+                    <span data-i18n="wb.llms.e2">Tracks new locales until edited by hand.</span>
                   </div>
                 </div>
               </div>
@@ -787,7 +777,7 @@ customHead: |
             </div>
             <div class="visual-cmd-strip"><code id="cell-pkg-code" translate="no">$ npx @docmd/core dev</code></div>
             <div class="mini-steps-line" aria-hidden="true">
-              <span><b>1</b> Init</span><i></i><span><b>2</b> Write</span><i></i><span><b>3</b> Ship</span>
+              <span><b>1</b> <span data-i18n="bento.step1">Init</span></span><i></i><span><b>2</b> <span data-i18n="bento.step2">Write</span></span><i></i><span><b>3</b> <span data-i18n="bento.step3">Ship</span></span>
             </div>
           </div>
         </div>
@@ -886,10 +876,10 @@ customHead: |
           <div class="cell-stage">
             <div class="visual-thread-pill">
               <span class="vt-avatar" aria-hidden="true">M</span>
-              <span class="vt-text">Clarify offline flag</span>
+              <span class="vt-text" data-i18n="bento.threads.sample">Clarify offline flag</span>
               <button type="button" class="mini-resolve-btn is-resolved" id="cell-resolve-btn" aria-pressed="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Resolved</span>
+                <span data-i18n="bento.threads.resolved">Resolved</span>
               </button>
             </div>
             <button type="button" class="visual-cli-btn" onclick="copyCmd(this)" data-cmd="docmd add math pwa threads" aria-label="Copy docmd add math pwa threads">
@@ -928,7 +918,7 @@ customHead: |
             <div class="live-search-input-row">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <label for="home-live-search" class="sr-only">Test semantic search</label>
-              <input type="search" id="home-live-search" value="offline vector" placeholder="Try: mcp, rtl, docusaurus…">
+              <input type="search" id="home-live-search" value="offline vector" placeholder="Try: mcp, rtl, docusaurus…" data-i18n-placeholder="intel.searchPlaceholder">
               <span class="live-search-ms" id="home-live-ms">0.3 ms</span>
             </div>
             <div class="search-preset-chips">
@@ -939,22 +929,22 @@ customHead: |
             </div>
             <div class="live-search-list" id="home-live-results">
               <div class="ls-hit">
-                <div class="ls-hit-copy"><strong>Offline semantic vector search</strong><span>/plugins/search</span></div>
+                <div class="ls-hit-copy"><strong data-i18n="intel.sr1">Offline semantic vector search</strong><span>/plugins/search</span></div>
                 <div class="ls-score-wrap"><div class="ls-meter"><i style="width:98%"></i></div><span class="ls-score">98%</span></div>
               </div>
               <div class="ls-hit">
-                <div class="ls-hit-copy"><strong>Air-gapped &amp; file:// builds</strong><span>/deployment/offline</span></div>
+                <div class="ls-hit-copy"><strong data-i18n="intel.sr2">Air-gapped &amp; file:// builds</strong><span>/deployment/offline</span></div>
                 <div class="ls-score-wrap"><div class="ls-meter"><i style="width:92%"></i></div><span class="ls-score">92%</span></div>
               </div>
               <div class="ls-hit">
-                <div class="ls-hit-copy"><strong>Multilingual embedding models</strong><span>/search/models</span></div>
+                <div class="ls-hit-copy"><strong data-i18n="intel.sr3">Multilingual embedding models</strong><span>/search/models</span></div>
                 <div class="ls-score-wrap"><div class="ls-meter"><i style="width:87%"></i></div><span class="ls-score">87%</span></div>
               </div>
             </div>
           </div>
 
           <div class="intel-card-foot">
-            <span>Zero cloud telemetry</span>
+            <span data-i18n="intel.zeroTelemetry">Zero cloud telemetry</span>
             <button type="button" class="inline-copy-cmd" onclick="copyCmd(this)" data-cmd="npm i docmd-search"><code translate="no">$ npm i docmd-search</code></button>
           </div>
         </div>
@@ -971,22 +961,22 @@ customHead: |
 
           <div class="intel-widget">
             <div class="live-ai-prompts" role="tablist" aria-label="Assistant deployment modes">
-              <button type="button" class="live-ai-btn active" id="ai-tab-ollama" role="tab" aria-selected="true" data-ai="ollama">Local Ollama</button>
-              <button type="button" class="live-ai-btn" id="ai-tab-byok" role="tab" aria-selected="false" tabindex="-1" data-ai="byok">Cloud BYOK</button>
-              <button type="button" class="live-ai-btn" id="ai-tab-mcp" role="tab" aria-selected="false" tabindex="-1" data-ai="mcp">MCP Tools</button>
+              <button type="button" class="live-ai-btn active" id="ai-tab-ollama" role="tab" aria-selected="true" data-ai="ollama" data-i18n="intel.aiTabOllama">Local Ollama</button>
+              <button type="button" class="live-ai-btn" id="ai-tab-byok" role="tab" aria-selected="false" tabindex="-1" data-ai="byok" data-i18n="intel.aiTabByok">Cloud BYOK</button>
+              <button type="button" class="live-ai-btn" id="ai-tab-mcp" role="tab" aria-selected="false" tabindex="-1" data-ai="mcp" data-i18n="intel.aiTabMcp">MCP Tools</button>
             </div>
 
             <div class="stage-stack ai-stage-stack">
               <!-- Visual Chat Mockup 1: Ollama -->
               <div class="stage-pane is-active" id="ai-pane-ollama" role="tabpanel" aria-labelledby="ai-tab-ollama">
                 <div class="mock-chat">
-                  <div class="mock-chat-q">How do I run docs offline?</div>
+                  <div class="mock-chat-q" data-i18n="intel.ai1.q">How do I run docs offline?</div>
                   <div class="mock-chat-route">
                     <span class="route-dot"></span>
                     <span translate="no">localhost:11434 · llama3.3 · 100% air-gapped</span>
                   </div>
                   <div class="mock-chat-a">
-                    Build with <code>docmd build --offline</code> for self-contained HTML and local vector indexes.
+                    <span data-i18n-html="intel.ai1.a">Build with <code>docmd build --offline</code> for self-contained HTML and local vector indexes.</span>
                     <div class="mock-cites">
                       <span translate="no">/deployment/offline.md</span>
                       <span translate="no">/assistant/ollama.md</span>
@@ -998,13 +988,13 @@ customHead: |
               <!-- Visual Chat Mockup 2: Cloud BYOK -->
               <div class="stage-pane" id="ai-pane-byok" role="tabpanel" aria-labelledby="ai-tab-byok">
                 <div class="mock-chat">
-                  <div class="mock-chat-q">Are API keys exposed on GitHub Pages?</div>
+                  <div class="mock-chat-q" data-i18n="intel.ai2.q">Are API keys exposed on GitHub Pages?</div>
                   <div class="mock-chat-route">
                     <span class="route-dot"></span>
                     <span translate="no">KMS Envelope · Domain allowlist · 0 client secrets</span>
                   </div>
                   <div class="mock-chat-a">
-                    Never. Keys stay encrypted in hardware KMS on docmd Cloud and stream over your allowlisted domain.
+                    <span data-i18n="intel.ai2.a">Never. Keys stay encrypted in hardware KMS on docmd Cloud and stream over your allowlisted domain.</span>
                     <div class="mock-cites">
                       <span translate="no">/assistant/cloud-relay.md</span>
                       <span translate="no">/plugins/ai.md</span>
@@ -1016,13 +1006,13 @@ customHead: |
               <!-- Visual Chat Mockup 3: MCP Tools -->
               <div class="stage-pane" id="ai-pane-mcp" role="tabpanel" aria-labelledby="ai-tab-mcp">
                 <div class="mock-chat">
-                  <div class="mock-chat-q">Connect Cursor to my project docs</div>
+                  <div class="mock-chat-q" data-i18n="intel.ai3.q">Connect Cursor to my project docs</div>
                   <div class="mock-chat-route">
                     <span class="route-dot"></span>
                     <span translate="no">JSON-RPC 2.0 · search_docs · read_doc · 1.4 ms</span>
                   </div>
                   <div class="mock-chat-a">
-                    Point your IDE MCP config at <code>npx @docmd/core mcp</code> for instant cached passage retrieval.
+                    <span data-i18n-html="intel.ai3.a">Point your IDE MCP config at <code>npx @docmd/core mcp</code> for instant cached passage retrieval.</span>
                     <div class="mock-cites">
                       <span translate="no">/reference/mcp-server.md</span>
                       <span translate="no">/guides/agent-skills.md</span>
@@ -1034,7 +1024,7 @@ customHead: |
           </div>
 
           <div class="intel-card-foot">
-            <span>4.0 KB lazy shell</span>
+            <span data-i18n="intel.lazyShell">4.0 KB lazy shell</span>
             <button type="button" class="inline-copy-cmd" onclick="copyCmd(this)" data-cmd="npm i docmd-assistant"><code translate="no">$ npm i docmd-assistant</code></button>
           </div>
         </div>
@@ -1121,9 +1111,9 @@ customHead: |
           <div class="chart-head">
             <h3 data-i18n="chart.cov.title">Included out of the box</h3>
             <div class="chart-legend">
-              <span><i class="dot-yes"></i> Built-in</span>
-              <span><i class="dot-part"></i> Plugin / Paid</span>
-              <span><i class="dot-no"></i> None</span>
+              <span><i class="dot-yes"></i> <span data-i18n="chart.leg.yes">Built-in</span></span>
+              <span><i class="dot-part"></i> <span data-i18n="chart.leg.part">Plugin / Paid</span></span>
+              <span><i class="dot-no"></i> <span data-i18n="chart.leg.no">None</span></span>
             </div>
           </div>
           <div class="ring-matrix">
@@ -1136,7 +1126,7 @@ customHead: |
               <span translate="no">Mintlify</span>
             </div>
             <div class="rm-row">
-              <strong>Offline semantic vector search</strong>
+              <strong data-i18n="chart.cov.r1">Offline semantic vector search</strong>
               <span class="rm-docmd"><i class="dot-yes" title="Built-in"></i></span>
               <span><i class="dot-part" title="Plugin / Paid"></i></span>
               <span><i class="dot-no" title="None"></i></span>
@@ -1144,7 +1134,7 @@ customHead: |
               <span><i class="dot-part" title="Paid cloud"></i></span>
             </div>
             <div class="rm-row">
-              <strong>Local MCP server, llms.txt &amp; OKF</strong>
+              <strong data-i18n="chart.cov.r2">Local MCP server, llms.txt &amp; OKF</strong>
               <span class="rm-docmd"><i class="dot-yes" title="Built-in"></i></span>
               <span><i class="dot-part" title="Plugin"></i></span>
               <span><i class="dot-no" title="None"></i></span>
@@ -1152,7 +1142,7 @@ customHead: |
               <span><i class="dot-part" title="Paid tier"></i></span>
             </div>
             <div class="rm-row">
-              <strong>Zero-config &amp; file:// offline builds</strong>
+              <strong data-i18n="chart.cov.r3">Zero-config &amp; file:// offline builds</strong>
               <span class="rm-docmd"><i class="dot-yes" title="Built-in"></i></span>
               <span><i class="dot-no" title="None"></i></span>
               <span><i class="dot-no" title="None"></i></span>
@@ -1160,7 +1150,7 @@ customHead: |
               <span><i class="dot-no" title="Cloud only"></i></span>
             </div>
             <div class="rm-row">
-              <strong>MIT licence &amp; unrestricted self-hosting</strong>
+              <strong data-i18n="chart.cov.r4">MIT licence &amp; unrestricted self-hosting</strong>
               <span class="rm-docmd"><i class="dot-yes" title="MIT"></i></span>
               <span><i class="dot-yes" title="MIT"></i></span>
               <span><i class="dot-yes" title="MIT"></i></span>
@@ -1180,7 +1170,7 @@ customHead: |
         <div class="migrate-card arch-cell--dots">
           <div class="mig-card-head">
             <h2 class="section-h2" data-i18n="migrate.heading">Switch in one command.</h2>
-            <span class="mig-count-pill" translate="no">20 platforms</span>
+            <span class="mig-count-pill" data-i18n="migrate.count">20 platforms</span>
           </div>
           <p class="migrate-desc" data-i18n="migrate.sub">Keep your Markdown files, assets, and URL structure intact.</p>
 
@@ -1304,10 +1294,10 @@ customHead: |
             </span>
           </button>
 
-          <div class="mig-flags" translate="no" aria-label="Migration CLI flags">
-            <button type="button" class="mig-flag-chip" data-mig-flag="auto"><code>--auto</code><span>detect</span></button>
-            <button type="button" class="mig-flag-chip" data-mig-flag="dry-run"><code>--dry-run</code><span>preview</span></button>
-            <button type="button" class="mig-flag-chip" data-mig-flag="upgrade"><code>--upgrade</code><span>config</span></button>
+          <div class="mig-flags" aria-label="Migration CLI flags">
+            <button type="button" class="mig-flag-chip" data-mig-flag="auto"><code translate="no">--auto</code><span data-i18n="migrate.flag.auto">detect</span></button>
+            <button type="button" class="mig-flag-chip" data-mig-flag="dry-run"><code translate="no">--dry-run</code><span data-i18n="migrate.flag.dryRun">preview</span></button>
+            <button type="button" class="mig-flag-chip" data-mig-flag="upgrade"><code translate="no">--upgrade</code><span data-i18n="migrate.flag.upgrade">config</span></button>
           </div>
         </div>
 
@@ -1321,32 +1311,32 @@ customHead: |
           <div class="libs-spec-list">
             <a href="https://docs.docmd.io/lite-template/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-template</code>
-              <span>LRU EJS compiler</span>
+              <span data-i18n="libs.r1">LRU EJS compiler</span>
               <strong>470k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-matter/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-matter</code>
-              <span>YAML frontmatter</span>
+              <span data-i18n="libs.r2">YAML frontmatter</span>
               <strong>114k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-hl/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-hl</code>
-              <span>Syntax highlighter</span>
+              <span data-i18n="libs.r3">Syntax highlighter</span>
               <strong>250k/s</strong>
             </a>
             <a href="https://docs.docmd.io/lite-mdx/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">lite-mdx</code>
-              <span>Static MDX compiler</span>
+              <span data-i18n="libs.r4">Static MDX compiler</span>
               <strong>877k/s</strong>
             </a>
             <a href="https://docs.docmd.io/embed-lite/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">embed-lite</code>
-              <span>Privacy media embeds</span>
+              <span data-i18n="libs.r5">Privacy media embeds</span>
               <strong>0-cookie</strong>
             </a>
             <a href="https://docs.docmd.io/aiplug/" class="lib-spec-row" target="_blank" rel="noopener">
               <code translate="no">aiplug</code>
-              <span>Multi-LLM transport</span>
+              <span data-i18n="libs.r6">Multi-LLM transport</span>
               <strong>TypeScript</strong>
             </a>
           </div>
@@ -1422,6 +1412,20 @@ customHead: |
               </span>
             </button>
             <a href="https://cloud.docmd.io/#early-access" target="_blank" rel="noopener" class="text-arrow" data-i18n="nav.cloudAccess">docmd Cloud</a>
+          </div>
+          <div class="deploy-strip">
+            <span class="deploy-strip-label" data-i18n="closing.deployLabel">Deploy anywhere:</span>
+            <div class="deploy-targets" translate="no">
+              <span>GitHub Pages</span>
+              <span>Cloudflare Pages</span>
+              <span>Vercel</span>
+              <span>Netlify</span>
+              <span>Docker</span>
+              <span>file://</span>
+            </div>
+            <button type="button" class="deploy-cmd-chip" onclick="copyCmd(this)" data-cmd="npx @docmd/core deploy" aria-label="Copy npx @docmd/core deploy">
+              <code translate="no">$ npx @docmd/core deploy</code>
+            </button>
           </div>
         </div>
       </div>
@@ -1512,7 +1516,17 @@ customHead: |
 
     <div class="footer-bottom">
       <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

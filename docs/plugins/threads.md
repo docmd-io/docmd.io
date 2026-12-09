@@ -23,16 +23,6 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="docmd">
-  <meta property="og:url" content="https://docmd.io/plugins/threads/">
-  <meta property="og:title" content="Threads Plugin for Markdown Docs - docmd">
-  <meta property="og:description" content="Inline discussion comments stored as Markdown. Install in one command with docmd add threads.">
-  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Threads Plugin for Markdown Docs - docmd">
-  <meta name="twitter:description" content="Inline discussion comments stored as Markdown. Install in one command with docmd add threads.">
-  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Threads (@docmd/plugin-threads)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/threads/","description":"Adds a comment thread to any page. Comments are stored as Markdown files in the repo (or backed by GitHub Discussions), so they are version-controlled alongside your documentation.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/threads","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,7 +425,17 @@ customHead: |
 
     <div class="footer-bottom">
       <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>

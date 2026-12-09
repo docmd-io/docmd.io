@@ -524,11 +524,13 @@ function initHeroDocPreview() {
     btn.addEventListener('click', () => {
       const span = btn.querySelector('span');
       if (!span) return;
+      const orig = btn.dataset.origLabel || span.textContent;
+      btn.dataset.origLabel = orig;
       btn.classList.add('is-copied');
-      span.textContent = 'Copied!';
+      span.textContent = '✓';
       setTimeout(() => {
         btn.classList.remove('is-copied');
-        span.textContent = 'Copy Context';
+        span.textContent = orig;
       }, 1400);
     });
   });

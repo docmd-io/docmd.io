@@ -166,52 +166,52 @@ customHead: |
 
 <main class="legal-page">
   <div class="legal-inner">
-    <h1>Terms of Service</h1>
-    <p class="legal-meta">Last updated: July 28, 2026</p>
+    <h1 data-i18n="legal.terms.title">Terms of Service</h1>
+    <p class="legal-meta" data-i18n="legal.terms.updated">Last updated: July 28, 2026</p>
 
     <section class="legal-section">
-      <h2>1. Acceptance of Terms</h2>
-      <p>By accessing or using docmd open-source software, docmd Cloud relay infrastructure, or associated websites (collectively, "Services"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Services.</p>
+      <h2 data-i18n="legal.terms.s1.h">1. Acceptance of Terms</h2>
+      <p data-i18n="legal.terms.s1.p">By accessing or using docmd open-source software, docmd Cloud relay infrastructure, or associated websites (collectively, "Services"), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our Services.</p>
     </section>
 
     <section class="legal-section">
-      <h2>2. Open Source Software &amp; Licence</h2>
-      <p>The core docmd documentation compiler (<code>@docmd/core</code>) and official plugins are distributed under the open-source MIT Licence. You are free to use, modify, and distribute the software in accordance with the terms of the MIT Licence.</p>
+      <h2 data-i18n="legal.terms.s2.h">2. Open Source Software &amp; Licence</h2>
+      <p data-i18n-html="legal.terms.s2.p">The core docmd documentation compiler (<code>@docmd/core</code>) and official plugins are distributed under the open-source MIT Licence. You are free to use, modify, and distribute the software in accordance with the terms of the MIT Licence.</p>
     </section>
 
     <section class="legal-section">
-      <h2>3. docmd Cloud Relay &amp; BYOK Security</h2>
-      <p>docmd Cloud operates a Bring Your Own Key (BYOK) relay for documentation AI assistants:</p>
+      <h2 data-i18n="legal.terms.s3.h">3. docmd Cloud Relay &amp; BYOK Security</h2>
+      <p data-i18n="legal.terms.s3.p">docmd Cloud operates a Bring Your Own Key (BYOK) relay for documentation AI assistants:</p>
       <ul>
-        <li><strong>API Key Confidentiality:</strong> All user-provided AI provider API keys are encrypted at rest using dedicated hardware security modules (HSM) and envelope key encryption.</li>
-        <li><strong>Stateless Proxying:</strong> Request payloads proxied through docmd Cloud are processed strictly in-memory within isolated serverless runtimes and are never written to persistent disk storage.</li>
-        <li><strong>User Responsibility:</strong> You are responsible for maintaining and configuring appropriate spending limits and access controls with your chosen AI provider.</li>
+        <li data-i18n-html="legal.terms.s3.l1"><strong>API Key Confidentiality:</strong> All user-provided AI provider API keys are encrypted at rest using dedicated hardware security modules (HSM) and envelope key encryption.</li>
+        <li data-i18n-html="legal.terms.s3.l2"><strong>Stateless Proxying:</strong> Request payloads proxied through docmd Cloud are processed strictly in-memory within isolated serverless runtimes and are never written to persistent disk storage.</li>
+        <li data-i18n-html="legal.terms.s3.l3"><strong>User Responsibility:</strong> You are responsible for maintaining and configuring appropriate spending limits and access controls with your chosen AI provider.</li>
       </ul>
     </section>
 
     <section class="legal-section">
-      <h2>4. Acceptable Use Policy</h2>
-      <p>You agree not to use docmd Cloud or docmd tools to:</p>
+      <h2 data-i18n="legal.terms.s4.h">4. Acceptable Use Policy</h2>
+      <p data-i18n="legal.terms.s4.p">You agree not to use docmd Cloud or docmd tools to:</p>
       <ul>
-        <li>Engage in unlawful activities or unauthorised access to external network services.</li>
-        <li>Attempt denial-of-service (DoS) attacks, exploit rate limits, or disrupt infrastructure nodes.</li>
-        <li>Proxy abusive, malicious, or illegal content through docmd Cloud AI relay endpoints.</li>
+        <li data-i18n="legal.terms.s4.l1">Engage in unlawful activities or unauthorised access to external network services.</li>
+        <li data-i18n="legal.terms.s4.l2">Attempt denial-of-service (DoS) attacks, exploit rate limits, or disrupt infrastructure nodes.</li>
+        <li data-i18n="legal.terms.s4.l3">Proxy abusive, malicious, or illegal content through docmd Cloud AI relay endpoints.</li>
       </ul>
     </section>
 
     <section class="legal-section">
-      <h2>5. Limitation of Liability</h2>
-      <p>The Services are provided "as is", without warranty of any kind, express or implied. In no event shall the authors, maintainers, or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use of the Services.</p>
+      <h2 data-i18n="legal.terms.s5.h">5. Limitation of Liability</h2>
+      <p data-i18n="legal.terms.s5.p">The Services are provided "as is", without warranty of any kind, express or implied. In no event shall the authors, maintainers, or copyright holders be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use of the Services.</p>
     </section>
 
     <section class="legal-section">
-      <h2>6. Modifications to Terms</h2>
-      <p>We reserve the right to modify or replace these Terms at any time. Changes will be posted to this page with an updated revision date.</p>
+      <h2 data-i18n="legal.terms.s6.h">6. Modifications to Terms</h2>
+      <p data-i18n="legal.terms.s6.p">We reserve the right to modify or replace these Terms at any time. Changes will be posted to this page with an updated revision date.</p>
     </section>
 
     <section class="legal-section">
-      <h2>7. Contact Information</h2>
-      <p>If you have any questions regarding these Terms, please reach out via <a href="https://github.com/docmd-io/docmd/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p>
+      <h2 data-i18n="legal.terms.s7.h">7. Contact Information</h2>
+      <p data-i18n-html="legal.terms.s7.p">If you have any questions regarding these Terms, please reach out via <a href="https://github.com/docmd-io/docmd/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p>
     </section>
   </div>
 </main>
@@ -297,8 +297,18 @@ customHead: |
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 docmd · <span data-i18n="footer.license">Released under the MIT Licence.</span></span>
-      <span class="footer-build-spec" translate="no">0 KB framework JS · Built with docmd</span>
+      <span>© 2026 docmd · <span data-i18n="footer.license">MIT Licence.</span></span>
+      <div class="footer-dogfood">
+        <span data-i18n="footer.builtWith">Built with docmd</span>
+        <span aria-hidden="true">·</span>
+        <a href="/llms.txt" translate="no">llms.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/llms-full.txt" translate="no">llms-full.txt</a>
+        <span aria-hidden="true">·</span>
+        <a href="/okf/okf.yaml" translate="no">okf.yaml</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml" translate="no">sitemap.xml</a>
+      </div>
     </div>
   </div>
 </footer>
