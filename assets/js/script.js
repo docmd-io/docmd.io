@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocsLocaleLinks();
   initPrefetchLinks();
   initScrollReveal();
+  initLiveVersionBadge();
+  initHeroDocPreview();
   initHeroTree();
   initStoriesCarousel();
   initMarqueeToggle();
@@ -360,17 +362,259 @@ function initAuthoringGrid() {
   }
 }
 
+function parseSemver(v) {
+  const m = String(v || '').trim().replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);
+  if (!m) return null;
+  return {
+    major: +m[1],
+    minor: +m[2],
+    patch: +m[3],
+    pre: m[4] ? m[4].split('.').map((p) => (/^\d+$/.test(p) ? +p : p)) : null
+  };
+}
+
+function compareSemver(a, b) {
+  const pa = parseSemver(a);
+  const pb = parseSemver(b);
+  if (!pa && !pb) return 0;
+  if (!pa) return -1;
+  if (!pb) return 1;
+  if (pa.major !== pb.major) return pa.major - pb.major;
+  if (pa.minor !== pb.minor) return pa.minor - pb.minor;
+  if (pa.patch !== pb.patch) return pa.patch - pb.patch;
+  if (!pa.pre && !pb.pre) return 0;
+  if (!pa.pre) return 1;
+  if (!pb.pre) return -1;
+  const len = Math.max(pa.pre.length, pb.pre.length);
+  for (let i = 0; i < len; i++) {
+    const x = pa.pre[i];
+    const y = pb.pre[i];
+    if (x === undefined) return -1;
+    if (y === undefined) return 1;
+    if (typeof x === 'number' && typeof y === 'number') {
+      if (x !== y) return x - y;
+    } else if (typeof x === 'number') {
+      return -1;
+    } else if (typeof y === 'number') {
+      return 1;
+    } else if (x !== y) {
+      return x < y ? -1 : 1;
+    }
+  }
+  return 0;
+}
+
+function initLiveVersionBadge() {
+  const badges = Array.from(document.querySelectorAll('.nav-version-badge'));
+  if (!badges.length) return;
+
+  const applyVersion = (ver) => {
+    if (!ver) return;
+    const clean = String(ver).replace(/^v/, '');
+    const slug = clean.replace(/\./g, '-');
+    badges.forEach((el) => {
+      el.textContent = `v${clean}`;
+      el.setAttribute('aria-label', `docmd version ${clean} release notes`);
+      el.setAttribute('href', `https://docs.docmd.io/release-notes/${slug}`);
+    });
+  };
+
+  const CACHE_KEY = 'docmd-live-ver';
+  const TTL_MS = 30 * 60 * 1000;
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached && cached.v && (Date.now() - cached.t) < TTL_MS) {
+      applyVersion(cached.v);
+      return;
+    }
+  } catch (_) { /* ignore storage errors */ }
+
+  fetch('https://registry.npmjs.org/-/package/@docmd/core/dist-tags', {
+    headers: { Accept: 'application/json' }
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((tags) => {
+      if (!tags || typeof tags !== 'object') return;
+      const candidates = Object.values(tags).filter((v) => typeof v === 'string' && parseSemver(v));
+      if (!candidates.length) return;
+      candidates.sort(compareSemver);
+      const highest = candidates[candidates.length - 1];
+      applyVersion(highest);
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ v: highest, t: Date.now() }));
+      } catch (_) { /* ignore */ }
+    })
+    .catch(() => { /* fallback to build-time badge */ });
+}
+
+function initHeroDocPreview() {
+  const root = document.getElementById('hero-doc-preview');
+  if (!root) return;
+  const navBtns = Array.from(root.querySelectorAll('.ldp-nav-item[data-ldp]'));
+  const panes = Array.from(root.querySelectorAll('.ldp-main > .stage-pane'));
+  const tocItems = Array.from(root.querySelectorAll('.ldp-toc-item'));
+  if (!navBtns.length || !panes.length) return;
+
+  const tocLabels = {
+    quickstart: ['Overview', 'Zero-config defaults', 'Live preview', 'Build surfaces'],
+    mcp: ['Overview', 'Grounded answers', 'MCP config', 'IDE clients'],
+    search: ['Overview', 'Int8 quantization', 'Zero crawlers', 'Offline chunks']
+  };
+
+  function select(id) {
+    navBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.ldp === id));
+    panes.forEach((p) => p.classList.toggle('is-active', p.id === `ldp-pane-${id}`));
+    const labels = tocLabels[id];
+    if (labels && tocItems.length) {
+      tocItems.forEach((item, idx) => {
+        if (labels[idx]) item.textContent = labels[idx];
+      });
+    }
+  }
+
+  navBtns.forEach((btn) => {
+    btn.addEventListener('click', () => select(btn.dataset.ldp));
+  });
+}
+
 function initMigrationPicker() {
-  const tabs = Array.from(document.querySelectorAll('.mig-tab[data-mig]'));
-  const panes = Array.from(document.querySelectorAll('.mig-stage-stack > .stage-pane'));
+  const dropdown = document.getElementById('mig-dropdown');
+  const trigger = document.getElementById('mig-trigger');
+  const triggerLogo = document.getElementById('mig-trigger-logo');
+  const triggerLabel = document.getElementById('mig-trigger-label');
+  const menu = document.getElementById('mig-menu');
+  const options = Array.from(document.querySelectorAll('#mig-menu .mig-opt[data-mig]'));
+  const quickBtns = Array.from(document.querySelectorAll('.mig-quick-btn[data-mig-quick]'));
+  const mapEl = document.getElementById('mig-map');
   const cmdBtn = document.getElementById('mig-cmd-btn');
   const cmdText = document.getElementById('mig-cmd-text');
   const flagChips = Array.from(document.querySelectorAll('.mig-flag-chip[data-mig-flag]'));
-  if (!tabs.length || !panes.length) return;
+  if (!dropdown || !trigger || !menu || !options.length) return;
 
-  let activeSource = tabs[0].dataset.mig || 'docusaurus';
+  const MIGRATE_MAPPINGS = {
+    mintlify: [
+      ['docs.json / mint.json', 'docmd.config.js (nav + logo)'],
+      ['<Note> / <Check> / <CardGroup>', '<Callout> / <Cards>'],
+      ['*.mdx + logo/* + favicon', 'docs/* + static/*']
+    ],
+    fumadocs: [
+      ['content/docs/**/meta.json', 'docmd.config.js navigation'],
+      ['<Callout> / <Cards> / <Tabs>', 'docmd native containers'],
+      ['content/docs/*.mdx + public/*', 'docs/* + static/*']
+    ],
+    docusaurus: [
+      ['docusaurus.config.js + sidebars.js', 'docmd.config.js'],
+      [':::note / :::tip / <Tabs>', '::: callout / ::: tabs'],
+      ['docs/*.mdx + static/*', 'docs/* + static/*']
+    ],
+    starlight: [
+      ['astro.config.mjs (starlight)', 'docmd.config.js'],
+      ['<Aside> / <CardGrid> / <Steps>', '<Callout> / <Cards> / <Steps>'],
+      ['src/content/docs/* + public/*', 'docs/* + static/*']
+    ],
+    nextra: [
+      ['pages/**/_meta.json + theme.config', 'docmd.config.js navigation'],
+      ['<Callout> / <Tabs> / <Steps>', 'docmd native containers'],
+      ['pages/*.mdx + public/*', 'docs/* + static/*']
+    ],
+    gitbook: [
+      ['SUMMARY.md + .gitbook.yaml', 'docmd.config.js navigation'],
+      ['{% hint %} / {% tabs %} / {% embed %}', '::: callout / ::: tabs'],
+      ['.gitbook/assets/* + *.md', 'static/assets/* + docs/*']
+    ],
+    mkdocs: [
+      ['mkdocs.yml (nav + theme)', 'docmd.config.js'],
+      ['!!! note / ??? tip / === tab', '::: callout / ::: tabs'],
+      ['docs/*.md + static assets', 'docs/* + static/*']
+    ],
+    readme: [
+      ['docs/**/*.md + _order.yaml', 'docmd.config.js navigation'],
+      ['> 📘 / > 🚧 / > ❗️ callouts', '::: callout info / warning'],
+      ['category frontmatter + assets', 'docs/* + static/*']
+    ],
+    vitepress: [
+      ['.vitepress/config.mts', 'docmd.config.js'],
+      ['::: tip / ::: info / code-group', '::: callout / ::: tabs'],
+      ['docs/*.md + public/*', 'docs/* + static/*']
+    ],
+    fern: [
+      ['fern/docs.yml (navigation)', 'docmd.config.js'],
+      ['<Note> / <Tip> / <CodeBlocks>', '<Callout> / ::: tabs'],
+      ['fern/pages/*.mdx + assets/*', 'docs/* + static/*']
+    ],
+    redocly: [
+      ['redocly.yaml + sidebars.yaml', 'docmd.config.js'],
+      ['{% admonition %} / {% tabs %}', '::: callout / ::: tabs'],
+      ['*.md + openapi.yaml specs', 'docs/* + OpenAPI plugin']
+    ],
+    vuepress: [
+      ['.vuepress/config.ts + sidebar', 'docmd.config.js'],
+      ['::: tip / ::: warning / details', '::: callout / ::: collapsible'],
+      ['docs/*.md + .vuepress/public/*', 'docs/* + static/*']
+    ],
+    docsify: [
+      ['_sidebar.md + index.html config', 'docmd.config.js'],
+      ['!> alert / ?> tip blockquotes', '::: callout danger / info'],
+      ['README.md + *.md + media', 'docs/index.md + docs/*']
+    ],
+    docus: [
+      ['app.config.ts + content/_dir.yml', 'docmd.config.js'],
+      ['::alert / ::code-group / ::card', '::: callout / ::: tabs / ::: card'],
+      ['content/*.md + public/*', 'docs/* + static/*']
+    ],
+    mdbook: [
+      ['book.toml + src/SUMMARY.md', 'docmd.config.js'],
+      ['{{#include file.rs}} directives', 'Inlined Markdown code blocks'],
+      ['src/*.md + theme assets', 'docs/* + static/*']
+    ],
+    jekyll: [
+      ['_config.yml + _data/nav.yml', 'docmd.config.js'],
+      ['{% highlight %} / Liquid calls', 'Fenced code + ::: callout'],
+      ['_docs/*.md + assets/*', 'docs/* + static/*']
+    ],
+    'github-wiki': [
+      ['_Sidebar.md + Home.md', 'docmd.config.js + docs/index.md'],
+      ['[[Wiki Page]] & [!NOTE] alerts', 'Markdown links + ::: callout'],
+      ['*.md wiki pages + images', 'docs/* + static/*']
+    ],
+    vocs: [
+      ['vocs.config.ts (sidebar)', 'docmd.config.js'],
+      [':::info / :::code-group / ::::steps', '::: callout / ::: tabs / ::: steps'],
+      ['docs/pages/*.mdx + public/*', 'docs/* + static/*']
+    ],
+    rspress: [
+      ['rspress.config.ts + _meta.json', 'docmd.config.js'],
+      [':::tip / <Tabs> / <PackageManager>', '::: callout / ::: tabs'],
+      ['docs/*.mdx + docs/public/*', 'docs/* + static/*']
+    ],
+    hugo: [
+      ['hugo.toml + _index.md weights', 'docmd.config.js navigation'],
+      ['{{< notice >}} / {{< tabs >}}', '::: callout / ::: tabs'],
+      ['content/docs/*.md + static/*', 'docs/* + static/*']
+    ]
+  };
+
+  // Clone authentic brand SVGs from #mig-menu into the 6 quick-pick icon buttons
+  const optionByKey = new Map();
+  options.forEach((opt) => {
+    const key = opt.dataset.mig;
+    optionByKey.set(key, opt);
+  });
+  quickBtns.forEach((btn) => {
+    const key = btn.dataset.migQuick;
+    const opt = optionByKey.get(key);
+    const svg = opt?.querySelector('.mig-opt-logo svg');
+    if (svg) btn.replaceChildren(svg.cloneNode(true));
+  });
+
+  let activeSource = 'mintlify';
   let modeOverride = null; // null | 'auto' | 'upgrade'
   let dryRun = false;
+
+  function setOpen(open) {
+    dropdown.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', String(open));
+  }
 
   function renderCmd() {
     if (!cmdBtn || !cmdText) return;
@@ -389,29 +633,61 @@ function initMigrationPicker() {
     });
   }
 
-  function select(idx, focusTab = false) {
-    const curIdx = (idx + tabs.length) % tabs.length;
-    const selected = tabs[curIdx];
-    activeSource = selected.dataset.mig || 'docusaurus';
+  function selectSource(key) {
+    const opt = optionByKey.get(key);
+    if (!opt) return;
+    activeSource = key;
     modeOverride = null;
-    const targetId = `mig-pane-${activeSource}`;
-    tabs.forEach((t, i) => {
-      const cur = i === curIdx;
-      t.classList.toggle('active', cur);
-      t.setAttribute('aria-selected', String(cur));
-      t.setAttribute('tabindex', cur ? '0' : '-1');
+
+    options.forEach((o) => {
+      const on = o === opt;
+      o.classList.toggle('is-selected', on);
+      o.setAttribute('aria-selected', String(on));
     });
-    panes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+    quickBtns.forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.migQuick === key);
+    });
+
+    if (triggerLabel) triggerLabel.textContent = opt.dataset.label || key;
+    const svg = opt.querySelector('.mig-opt-logo svg');
+    if (triggerLogo && svg) triggerLogo.replaceChildren(svg.cloneNode(true));
+
+    const rows = MIGRATE_MAPPINGS[key];
+    if (mapEl && rows) {
+      rows.forEach(([from, to], idx) => {
+        const fromEl = mapEl.querySelector(`[data-mig-from="${idx}"]`);
+        const toEl = mapEl.querySelector(`[data-mig-to="${idx}"]`);
+        if (fromEl) fromEl.textContent = from;
+        if (toEl) toEl.textContent = to;
+      });
+    }
+
     renderCmd();
-    if (focusTab) selected.focus();
+    setOpen(false);
   }
 
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => select(idx));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); select(idx + 1, true); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); select(idx - 1, true); }
-    });
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!dropdown.classList.contains('is-open'));
+  });
+
+  options.forEach((opt) => {
+    opt.addEventListener('click', () => selectSource(opt.dataset.mig));
+  });
+
+  quickBtns.forEach((btn) => {
+    btn.addEventListener('click', () => selectSource(btn.dataset.migQuick));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
+      setOpen(false);
+      trigger.focus();
+    }
   });
 
   flagChips.forEach((chip) => {
@@ -426,7 +702,7 @@ function initMigrationPicker() {
     });
   });
 
-  renderCmd();
+  selectSource('mintlify');
 }
 
 function initHomeLiveSearch() {

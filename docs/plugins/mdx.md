@@ -1,12 +1,14 @@
 ---
-title: "MDX Components — docmd Extension"
-description: "Interactive MDX and JSX components with zero client overhead."
+title: "MDX Components Plugin for Markdown Docs — docmd"
+description: "Interactive MDX and JSX components with zero client overhead. Ships built-in with @docmd/core (0 KB unused overhead)."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
-  - "plugin"
+  - "docmd plugin"
+  - "markdown documentation"
   - "mdx components"
+  - "@docmd/plugin-mdx"
   - "mdx"
   - "jsx"
   - "components"
@@ -22,7 +24,17 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
+  <meta property="og:url" content="https://docmd.io/plugins/mdx/">
+  <meta property="og:title" content="MDX Components Plugin for Markdown Docs — docmd">
+  <meta property="og:description" content="Interactive MDX and JSX components with zero client overhead. Ships built-in with @docmd/core (0 KB unused overhead).">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MDX Components Plugin for Markdown Docs — docmd">
+  <meta name="twitter:description" content="Interactive MDX and JSX components with zero client overhead. Ships built-in with @docmd/core (0 KB unused overhead).">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MDX Components (@docmd/plugin-mdx)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/mdx/","description":"Author documentation using JSX components (<Callout>, <Card>, <Tabs>) and dynamic expressions alongside Markdown. Powered by lite-mdx, compiles directly to static HTML and accessible docmd containers at build time.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/mdx","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

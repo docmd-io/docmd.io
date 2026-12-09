@@ -26,8 +26,52 @@ customHead: |
   <link rel="manifest" href="/assets/manifest.json">
   <meta property="og:site_name" content="docmd">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://docmd.io/">
   <meta property="og:title" content="docmd — Documentation for Humans & AI Agents">
   <meta property="og:description" content="One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="docmd — Documentation for Humans & AI Agents">
+  <meta name="twitter:description" content="One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "docmd",
+        "url": "https://docmd.io",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "Open-source Markdown documentation compiler and knowledge surface engine generating fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "codeRepository": "https://github.com/docmd-io/docmd"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes docmd different from traditional documentation generators?",
+            "acceptedAnswer": { "@type": "Answer", "text": "docmd compiles a single folder of plain Markdown into every knowledge surface at once: fast zero-framework HTML docs, offline Int8 vector search, llms.txt streams, a local MCP server for AI IDEs, and OKF concept graphs." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does docmd work completely offline without external search or hosting APIs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both semantic vector search and BM25 search run locally in the browser with zero external API calls, and --offline produces self-contained file:// builds." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I migrate an existing documentation site from Docusaurus, Mintlify, GitBook, or MkDocs?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run npx @docmd/core migrate --auto (or pass any of 20 supported tool flags) to convert navigation, frontmatter, static assets, and callout syntax into a clean docmd workspace." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -296,7 +340,7 @@ customHead: |
       </div>
     </div>
 
-    <!-- Product Showcase Frame (preview.webp) -->
+    <!-- Pure-HTML Live-Themed Documentation Preview (0 KB image, crisp at any DPI) -->
     <div class="container showcase-container">
       <div class="browser-bezel">
         <div class="browser-topbar" aria-hidden="true">
@@ -305,15 +349,107 @@ customHead: |
             <span translate="no">docs.docmd.io</span>
             <span class="bezel-status"><i></i><span translate="no">0 KB FRAMEWORK JS</span></span>
           </div>
-          <div class="browser-meta" translate="no">45 ms rebuild · Light &amp; Dark</div>
+          <div class="browser-meta" translate="no">45 ms rebuild · Auto Light &amp; Dark</div>
         </div>
         <div class="browser-viewport">
-          <img src="/assets/images/preview.webp" alt="docmd documentation interface in light and dark modes with workspace switcher, version selector, copy context button, and AI assistant" width="1600" height="940" loading="eager" decoding="async" />
+          <div class="live-doc-preview" id="hero-doc-preview">
+            <!-- Left Sidebar -->
+            <aside class="ldp-sidebar" aria-label="Preview documentation navigation">
+              <div class="ldp-side-head">
+                <span class="ldp-ws-pill" translate="no">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/></svg>
+                  docmd <em>v0.10</em>
+                </span>
+                <span class="ldp-search-pill" translate="no">Search… <kbd>⌘K</kbd></span>
+              </div>
+              <div class="ldp-nav-group">
+                <span class="ldp-nav-label">Getting Started</span>
+                <button type="button" class="ldp-nav-item is-active" data-ldp="quickstart">Quick Start</button>
+                <button type="button" class="ldp-nav-item" data-ldp="mcp">MCP &amp; AI Agents</button>
+                <button type="button" class="ldp-nav-item" data-ldp="search">Offline Vector Search</button>
+              </div>
+              <div class="ldp-nav-group">
+                <span class="ldp-nav-label">Capabilities</span>
+                <span class="ldp-nav-static">MDX &amp; Containers</span>
+                <span class="ldp-nav-static">OpenAPI Explorer</span>
+                <span class="ldp-nav-static">Multilingual &amp; RTL</span>
+                <span class="ldp-nav-static">Migrate (20 tools)</span>
+              </div>
+            </aside>
+
+            <!-- Center Article (Locked Grid Stack: 0px height shift) -->
+            <div class="ldp-main stage-stack">
+              <article class="stage-pane is-active ldp-article" id="ldp-pane-quickstart">
+                <div class="ldp-crumb-row">
+                  <span class="ldp-crumb" translate="no">Getting Started / Quick Start</span>
+                  <span class="ldp-ai-pill" translate="no">Copy Markdown · llms.txt</span>
+                </div>
+                <h3>Ship docs from plain Markdown in one command</h3>
+                <p>Drop <code>.md</code> or <code>.mdx</code> files into <code>docs/</code>. docmd infers navigation, emits static HTML with 0 KB framework JS, and generates search and agent feeds alongside every page.</p>
+                <div class="ldp-callout">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <div><strong>Zero-config defaults</strong> — Edit <code>docmd.config.json</code> only when you need custom domains, versions, or locales.</div>
+                </div>
+                <div class="ldp-code" translate="no">
+                  <div class="ldp-code-bar"><span>Terminal</span><span>71 ms cold start</span></div>
+                  <pre><code><span class="c-dim">$</span> npx @docmd/core init &amp;&amp; npx @docmd/core dev
+<span class="c-ok">✓</span> Built 140 pages, search index, llms.txt &amp; OKF in <b>480 ms</b></code></pre>
+                </div>
+              </article>
+
+              <article class="stage-pane ldp-article" id="ldp-pane-mcp">
+                <div class="ldp-crumb-row">
+                  <span class="ldp-crumb" translate="no">Knowledge Surfaces / MCP Server</span>
+                  <span class="ldp-ai-pill" translate="no">JSON-RPC 2.0 · &lt; 2 ms</span>
+                </div>
+                <h3>Connect Cursor, Claude, and Windsurf directly to your docs</h3>
+                <p>Run <code>docmd mcp</code> to expose <code>search_docs</code>, <code>read_doc</code>, <code>list_docs</code>, and <code>get_llms_context</code> over stdio or HTTP with mtime-validated caching.</p>
+                <div class="ldp-callout ldp-callout--tip">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                  <div><strong>Grounded answers</strong> — Agents read exact source Markdown instead of scraping noisy HTML.</div>
+                </div>
+                <div class="ldp-code" translate="no">
+                  <div class="ldp-code-bar"><span>.cursor/mcp.json</span><span>Stdio / HTTP</span></div>
+                  <pre><code>{ "mcpServers": { "docs": { "command": "npx", "args": ["@docmd/core", "mcp"] } } }</code></pre>
+                </div>
+              </article>
+
+              <article class="stage-pane ldp-article" id="ldp-pane-search">
+                <div class="ldp-crumb-row">
+                  <span class="ldp-crumb" translate="no">Knowledge Surfaces / Offline Search</span>
+                  <span class="ldp-ai-pill" translate="no">3.2 KB client · 0 APIs</span>
+                </div>
+                <h3>Private Int8 semantic vectors fused with BM25</h3>
+                <p>Indexes build locally on Rust, Python, or Node.js and ship as static chunks alongside your site — works air-gapped and over <code>file://</code>.</p>
+                <div class="ldp-callout">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <div><strong>Zero third-party crawlers</strong> — No Algolia keys, rate limits, or external tracking.</div>
+                </div>
+                <div class="ldp-code" translate="no">
+                  <div class="ldp-code-bar"><span>docmd.config.json</span><span>Hybrid RRF</span></div>
+                  <pre><code>{ "plugins": { "search": { "semantic": true, "quantization": "int8" } } }</code></pre>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right TOC & Assistant Rail -->
+            <aside class="ldp-toc" aria-hidden="true">
+              <span class="ldp-nav-label">On this page</span>
+              <span class="ldp-toc-item is-active">Overview</span>
+              <span class="ldp-toc-item">Zero-config defaults</span>
+              <span class="ldp-toc-item">Live preview</span>
+              <span class="ldp-toc-item">Build surfaces</span>
+              <div class="ldp-toc-ai">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                <span>Ask AI · ⌘I</span>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Adopters Horizon -->
+    <!-- Adopters Horizon — uncomment once official brand logos are added
     <div class="adopter-strip" aria-label="Projects and teams building with docmd">
       <div class="logo-marquee">
         <div class="logo-marquee-track">
@@ -336,6 +472,7 @@ customHead: |
         </div>
       </div>
     </div>
+    -->
   </section>
 
   <!-- 2. CENTRED HEADER + LOCKED-PROPORTION VISUAL MULTI-SURFACE WORKBENCH -->
@@ -891,173 +1028,127 @@ customHead: |
     <div class="container">
       <div class="foundation-split">
         <div class="migrate-card arch-cell--dots">
-          <h2 class="section-h2" data-i18n="migrate.heading">Switch in one command.</h2>
+          <div class="mig-card-head">
+            <h2 class="section-h2" data-i18n="migrate.heading">Switch in one command.</h2>
+            <span class="mig-count-pill" translate="no">20 platforms</span>
+          </div>
           <p class="migrate-desc" data-i18n="migrate.sub">Keep your Markdown files, assets, and URL structure intact.</p>
 
-          <div class="migrate-tabs" role="tablist" aria-label="Source framework">
-            <button type="button" class="mig-tab active" id="mig-tab-docusaurus" role="tab" aria-selected="true" data-mig="docusaurus" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25C2A0" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.4 14.2c-.8.5-2.1.8-3.5.8-2.9 0-4.9-1.8-4.9-4.6 0-2.7 2-4.8 4.9-4.8 2.4 0 4.3 1.4 4.6 3.5h-2.3c-.3-.9-1.1-1.5-2.3-1.5-1.6 0-2.6 1.2-2.6 2.8s1 2.7 2.7 2.7c.9 0 1.6-.2 2-.5v-1.2h-2v-1.7h4.2v4.5z"/></svg>
-              <span>Docusaurus</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-mintlify" role="tab" aria-selected="false" tabindex="-1" data-mig="mintlify" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#18E299" d="M19.5 3.5C13.5 3.5 8.5 7 6.5 12.5c-.8 2.2-.8 4.4-.5 6.5 2.1.3 4.3.3 6.5-.5C18 16.5 21.5 11.5 21.5 5.5c0-.7-.1-1.4-.2-2-.6 0-1.2 0-1.8 0zm-9.2 12.2c2-2 4.3-4.3 7.2-6.2-2.9 2.9-5.2 5.2-6.2 7.2-.3-.3-.7-.7-1-1z"/></svg>
-              <span>Mintlify</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-gitbook" role="tab" aria-selected="false" tabindex="-1" data-mig="gitbook" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3884FF" d="M4.5 5.5A2.5 2.5 0 0 1 7 3h11.5a1 1 0 0 1 1 1v14.5a1 1 0 0 1-1 1H7a2.5 2.5 0 0 1-2.5-2.5V5.5zm2.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h10.5V5H7zm1.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
-              <span>GitBook</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-mkdocs" role="tab" aria-selected="false" tabindex="-1" data-mig="mkdocs" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#526CFE" d="M3 5.5 12 2l9 3.5v13L12 22l-9-3.5v-13zm2.2 2v9.4L11 19.2V9.8L5.2 7.5zm13.6 0L13 9.8v9.4l5.8-2.3V7.5z"/></svg>
-              <span>MkDocs</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-vitepress" role="tab" aria-selected="false" tabindex="-1" data-mig="vitepress" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#646CFF" d="M13.6 2 4.5 13.4h6.1L9.6 22l9.9-12h-6.2L13.6 2z"/></svg>
-              <span>VitePress</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-starlight" role="tab" aria-selected="false" tabindex="-1" data-mig="starlight" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#A855F7" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
-              <span>Starlight</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-nextra" role="tab" aria-selected="false" tabindex="-1" data-mig="nextra" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h4.2l8.1 11.4V4H20v16h-4.1L7.7 8.4V20H4V4z"/></svg>
-              <span>Nextra</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-fumadocs" role="tab" aria-selected="false" tabindex="-1" data-mig="fumadocs" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F97316" d="M12 2.5 3.5 7.4v9.2L12 21.5l8.5-4.9V7.4L12 2.5zm0 2.7 5.8 3.3-5.8 3.4-5.8-3.4L12 5.2zm-6.2 5.5 5.2 3v5.2l-5.2-3v-5.2zm12.4 0v5.2l-5.2 3v-5.2l5.2-3z"/></svg>
-              <span>Fumadocs</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-vocs" role="tab" aria-selected="false" tabindex="-1" data-mig="vocs" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3.5 4.5h4.3L12 15.2 16.2 4.5h4.3L14 20h-4L3.5 4.5z"/></svg>
-              <span>Vocs</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-rspress" role="tab" aria-selected="false" tabindex="-1" data-mig="rspress" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F59E0B" d="M5 4h9a5 5 0 0 1 1.6 9.7L20 20h-4.5l-3.8-5.5H8.8V20H5V4zm3.8 3.4v4h4.7a2 2 0 1 0 0-4H8.8z"/></svg>
-              <span>Rspress</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-docsify" role="tab" aria-selected="false" tabindex="-1" data-mig="docsify" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#42B983" d="M5 3h8.5a6.5 6.5 0 0 1 0 13H9v5H5V3zm4 3.5v6h4.4a3 3 0 1 0 0-6H9z"/></svg>
-              <span>Docsify</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-mdbook" role="tab" aria-selected="false" tabindex="-1" data-mig="mdbook" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA580C" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18.5v-14zm2.5-.5a.5.5 0 0 0-.5.5V16a2.5 2.5 0 0 1 1.5-.5H18V4H6.5zm1 13.5a1 1 0 0 0 0 2H18v-2H7.5z"/></svg>
-              <span>mdBook</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-hugo" role="tab" aria-selected="false" tabindex="-1" data-mig="hugo" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF4088" d="M12 2 3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm-3.5 5.5h2.4v3.4h2.2V7.5h2.4v9h-2.4v-3.5h-2.2v3.5H8.5v-9z"/></svg>
-              <span>Hugo</span>
-            </button>
-            <button type="button" class="mig-tab" id="mig-tab-readme" role="tab" aria-selected="false" tabindex="-1" data-mig="readme" translate="no">
-              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#018EF5" d="M3 6.5A2.5 2.5 0 0 1 5.5 4H11a2 2 0 0 1 2 2v13.5c-.8-.6-1.9-1-3-1H5.5A2.5 2.5 0 0 1 3 16V6.5zm18 0A2.5 2.5 0 0 0 18.5 4H13a2 2 0 0 0-2 2v13.5c.8-.6 1.9-1 3-1h4.5A2.5 2.5 0 0 0 21 16V6.5z"/></svg>
-              <span>ReadMe</span>
-            </button>
-          </div>
+          <!-- Architectural Dropdown Selector + Quick-Pick Real Brand Logos (20 Platforms) -->
+          <div class="mig-selector-bar">
+            <div class="mig-dropdown" id="mig-dropdown">
+              <button type="button" class="mig-trigger" id="mig-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="mig-menu">
+                <span class="mig-trigger-logo" id="mig-trigger-logo" aria-hidden="true">
+                  <svg viewBox="-2.7 0 24 24" fill="none"><path fill="#18E299" d="M18.4725 9.60528V3.91396C18.4725 3.30323 17.977 2.81641 17.3754 2.81641H11.6867C10.7931 2.81641 9.90842 2.99342 9.08564 3.32977C8.26285 3.67497 7.51085 4.17064 6.88271 4.80793L6.83847 4.85219C6.00684 5.69305 5.41408 6.73749 5.11328 7.88815C5.65296 7.74653 6.2103 7.67572 6.76767 7.66687C8.25399 7.64916 9.71378 8.12713 10.8993 9.02111C11.9698 9.81771 12.7837 10.9153 13.2261 12.181C13.6861 13.4644 13.7392 14.8629 13.3942 16.1817C14.5354 15.8808 15.5883 15.2878 16.4288 14.4558L16.473 14.4115C17.1011 13.7831 17.6054 13.0307 17.9504 12.2075C18.2955 11.3844 18.4636 10.4993 18.4636 9.60528H18.4725Z"/><path fill="#0C8C5E" d="M4.9434 9.50941C4.95221 7.76347 5.64849 6.08807 6.87361 4.83594L2.14058 9.57113C2.12296 9.58876 2.10532 9.59758 2.08769 9.61522C0.933084 10.7615 0.23681 12.2959 0.122231 13.9183C0.0164654 15.435 0.413078 16.934 1.2592 18.1862C1.33991 18.3056 1.5589 18.3449 1.68229 18.2303L4.58202 15.338C5.48985 14.4298 5.7719 13.0806 5.34002 11.8726C5.06679 11.1231 4.93459 10.3207 4.9434 9.50941Z"/><path fill="#0C8C5E" d="M16.4445 14.4121C15.5367 15.3027 14.3997 15.92 13.1658 16.1933C11.923 16.4667 10.6362 16.3873 9.43757 15.9641C9.43757 15.9641 9.42874 15.9641 9.41992 15.9641C8.21243 15.532 6.86394 15.8141 5.95612 16.7136L3.05634 19.6058C2.93295 19.7293 2.95057 19.9321 3.10041 20.0291C4.35197 20.8668 5.85035 21.2724 7.36632 21.1666C8.98806 21.052 10.5128 20.3553 11.6674 19.2002L11.7115 19.1561L16.4445 14.4209V14.4121Z"/></svg>
+                </span>
+                <span class="mig-trigger-label" id="mig-trigger-label" translate="no">Mintlify</span>
+                <svg class="mig-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
 
-          <!-- Visual File-Mapping Mockup in Locked .stage-stack (0.0px Height Shift!) -->
-          <div class="stage-stack mig-stage-stack">
-            <div class="stage-pane is-active" id="mig-pane-docusaurus" role="tabpanel" aria-labelledby="mig-tab-docusaurus">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>docusaurus.config.js</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>:::tip[Title] / sidebar_label</code><span>→</span><code class="is-to">::: callout / nav_title</code></div>
-                <div class="mig-map-row"><code>docs/*.mdx + static/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
+              <div class="mig-menu" id="mig-menu" role="listbox" aria-label="Choose a docs tool to migrate from">
+                <button type="button" class="mig-opt is-selected" role="option" aria-selected="true" data-mig="mintlify" data-label="Mintlify">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="-2.7 0 24 24" fill="none"><path fill="#18E299" d="M18.4725 9.60528V3.91396C18.4725 3.30323 17.977 2.81641 17.3754 2.81641H11.6867C10.7931 2.81641 9.90842 2.99342 9.08564 3.32977C8.26285 3.67497 7.51085 4.17064 6.88271 4.80793L6.83847 4.85219C6.00684 5.69305 5.41408 6.73749 5.11328 7.88815C5.65296 7.74653 6.2103 7.67572 6.76767 7.66687C8.25399 7.64916 9.71378 8.12713 10.8993 9.02111C11.9698 9.81771 12.7837 10.9153 13.2261 12.181C13.6861 13.4644 13.7392 14.8629 13.3942 16.1817C14.5354 15.8808 15.5883 15.2878 16.4288 14.4558L16.473 14.4115C17.1011 13.7831 17.6054 13.0307 17.9504 12.2075C18.2955 11.3844 18.4636 10.4993 18.4636 9.60528H18.4725Z"/><path fill="#0C8C5E" d="M4.9434 9.50941C4.95221 7.76347 5.64849 6.08807 6.87361 4.83594L2.14058 9.57113C2.12296 9.58876 2.10532 9.59758 2.08769 9.61522C0.933084 10.7615 0.23681 12.2959 0.122231 13.9183C0.0164654 15.435 0.413078 16.934 1.2592 18.1862C1.33991 18.3056 1.5589 18.3449 1.68229 18.2303L4.58202 15.338C5.48985 14.4298 5.7719 13.0806 5.34002 11.8726C5.06679 11.1231 4.93459 10.3207 4.9434 9.50941Z"/><path fill="#0C8C5E" d="M16.4445 14.4121C15.5367 15.3027 14.3997 15.92 13.1658 16.1933C11.923 16.4667 10.6362 16.3873 9.43757 15.9641C9.43757 15.9641 9.42874 15.9641 9.41992 15.9641C8.21243 15.532 6.86394 15.8141 5.95612 16.7136L3.05634 19.6058C2.93295 19.7293 2.95057 19.9321 3.10041 20.0291C4.35197 20.8668 5.85035 21.2724 7.36632 21.1666C8.98806 21.052 10.5128 20.3553 11.6674 19.2002L11.7115 19.1561L16.4445 14.4209V14.4121Z"/></svg></span>
+                  <span translate="no">Mintlify</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="fumadocs" data-label="Fumadocs">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 180 180" fill="none"><defs><linearGradient id="mig-fuma-g" gradientTransform="rotate(45)"><stop offset="45%" stop-color="var(--bg-elevated)"/><stop offset="100%" stop-color="#dd7627"/></linearGradient></defs><circle cx="90" cy="90" r="84" fill="url(#mig-fuma-g)" stroke="#dd7627" stroke-width="10"/></svg></span>
+                  <span translate="no">Fumadocs</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="docusaurus" data-label="Docusaurus">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 200 200"><g fill="#3ECC5F"><path d="M23 163c-7.4 0-14-4-17.3-10A20 20 0 003 163c0 11 9 20 20 20h20v-20H23zm141 20h9v-4h-8z"/><path d="M183 53V43c0-11-9-20-20-20H73c-4-8-6-8-10 0-4-8-6-8-10 0-4-8-6-8-10 0-7-9-9-5-10.3 2.3-9-3-10.3-1.7-7.3 7.3-9 2-10 3-2.4 10.4-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10-8 4-8 6 0 10 0 11 9 20 20 20h120c11 0 20-9 20-20"/></g><path fill="#FFF" d="M183 83l-70-4.3c-13.3-1.5-13.3-19.8 0-21.3l70-4.4"/><path d="M103 183h60c11 0 20-9 20-20V93h-60c-11 0-20 9-20 20v70z" fill="#FFFF50"/><circle cx="143" cy="39.3" r="3.5"/><circle cx="163" cy="38" r="3.5"/><path d="M83 123h40v-20H83zm0 60h40v-40H83z" fill="#3ECC5F"/></svg></span>
+                  <span translate="no">Docusaurus</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="starlight" data-label="Starlight">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 25 26" fill="none"><defs><linearGradient id="mig-sl-g" x1="2.5" x2="21.61" y1="2.65" y2="25.4" gradientUnits="userSpaceOnUse"><stop stop-color="#FBD57F"/><stop offset="1" stop-color="#D17F0D"/></linearGradient></defs><path fill="url(#mig-sl-g)" fill-rule="evenodd" d="M15.22 7.77 12.06.94 8.91 7.77l-.15.29L7 6.3a1.18 1.18 0 1 0-1.68 1.68l1.75 1.74-.2.1-.04.02L0 13l6.83 3.16.24.11-1.75 1.76A1.18 1.18 0 1 0 7 19.7l1.76-1.76.15.3 3.15 6.82 3.16-6.83.12-.24 1.71 1.71a1.18 1.18 0 1 0 1.68-1.67L17 16.3l.29-.15L24.13 13 17.3 9.84 17 9.7l1.73-1.73a1.18 1.18 0 1 0-1.68-1.67L15.35 8a4.15 4.15 0 0 1-.12-.21l-.01-.03Zm-3.17.36-.42.9a7.27 7.27 0 0 1-3.55 3.55l-.9.42.9.42a7.27 7.27 0 0 1 3.55 3.55l.42.9.42-.9a7.27 7.27 0 0 1 3.55-3.55l.9-.42-.9-.42a7.27 7.27 0 0 1-3.55-3.55l-.42-.9Z" clip-rule="evenodd"/></svg></span>
+                  <span translate="no">Starlight</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="nextra" data-label="Nextra">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.68 21.031c-4.98-4.98-4.98-13.083 0-18.063l.978-.978c.22-.22.342-.513.342-.825 0-.311-.122-.604-.342-.824-.44-.441-1.207-.44-1.648 0l-.979.978c-4.98 4.98-13.084 4.98-18.063 0L1.99.34a1.17 1.17 0 0 0-1.649 0 1.168 1.168 0 0 0 0 1.649l.978.978c4.98 4.98 4.98 13.083 0 18.063l-.977.978c-.221.22-.342.513-.342.825 0 .31.121.604.341.824.442.443 1.21.441 1.65 0l.977-.977c4.98-4.983 13.083-4.98 18.064 0l.978.977c.22.22.513.342.824.342.312 0 .605-.122.824-.342.22-.22.342-.512.342-.824 0-.313-.122-.605-.342-.825l-.977-.978z"/></svg></span>
+                  <span translate="no">Nextra</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="gitbook" data-label="GitBook">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.513 1.097c-.645 0-1.233.34-2.407 1.017L3.675 5.82A7.233 7.233 0 0 0 0 12.063v.236a7.233 7.233 0 0 0 3.667 6.238L7.69 20.86c2.354 1.36 3.531 2.042 4.824 2.042 1.292.001 2.47-.678 4.825-2.038l4.251-2.453c1.177-.68 1.764-1.02 2.087-1.579.323-.56.324-1.24.323-2.6v-2.63a1.04 1.04 0 0 0-1.558-.903l-8.728 5.024c-.587.337-.88.507-1.201.507-.323 0-.616-.168-1.204-.506l-5.904-3.393c-.297-.171-.446-.256-.565-.271a.603.603 0 0 0-.634.368c-.045.111-.045.282-.043.625.002.252 0 .378.025.494.053.259.189.493.387.667.089.077.198.14.416.266l6.315 3.65c.589.34.884.51 1.207.51.324 0 .617-.17 1.206-.509l7.74-4.469c.202-.116.302-.172.377-.13.075.044.075.16.075.392v1.193c0 .34.001.51-.08.649-.08.14-.227.224-.522.394l-6.382 3.685c-1.178.68-1.767 1.02-2.413 1.02-.646 0-1.236-.34-2.412-1.022l-5.97-3.452-.043-.025a4.106 4.106 0 0 1-2.031-3.52V11.7c0-.801.427-1.541 1.12-1.944a1.979 1.979 0 0 1 1.982-.001l4.946 2.858c1.174.679 1.762 1.019 2.407 1.02.645 0 1.233-.34 2.41-1.017l7.482-4.306a1.091 1.091 0 0 0 0-1.891L14.92 2.11c-1.175-.675-1.762-1.013-2.406-1.013Z"/></svg></span>
+                  <span translate="no">GitBook</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="mkdocs" data-label="MkDocs">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#526CFE" d="m17.029 18.772.777 1.166-5.417 2.709L0 16.451V4.063l5.417-2.709 5.298 7.948 7.867-5.24L24 1.354V16.84l-5.417 2.709zm2.023-13.827v13.253l3.949-1.975V2.97zM5.076 2.642 1.458 4.45 12.73 21.358l3.618-1.809z"/></svg></span>
+                  <span translate="no">MkDocs</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="readme" data-label="ReadMe">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#018EF5" d="M22.0113 3.269h-5.8219a4.2894 4.2894 0 0 0-4.1854 3.3452A4.2894 4.2894 0 0 0 7.8186 3.269h-5.818A2.0007 2.0007 0 0 0 0 5.2697v10.2434a2.0007 2.0007 0 0 0 2.0007 2.0007h3.7372c4.2574 0 5.5299 1.0244 6.138 3.133a.112.112 0 0 0 .1121.084h.024a.112.112 0 0 0 .112-.084c.6122-2.1086 1.8847-3.133 6.138-3.133h3.7373A2.0007 2.0007 0 0 0 24 15.5131V5.2697a2.0007 2.0007 0 0 0-1.9887-2.0006Zm-11.928 11.0557a.144.144 0 0 1-.144.144H3.2571a.144.144 0 0 1-.144-.144v-.9523a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144zm0-2.5368a.144.144 0 0 1-.144.144H3.2571a.144.144 0 0 1-.144-.144v-.9523a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144zm0-2.5368a.144.144 0 0 1-.144.144H3.2571a.144.144 0 0 1-.144-.144v-.9524a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144zm10.8037 5.0696a.144.144 0 0 1-.144.144h-6.6823a.144.144 0 0 1-.144-.144v-.9523a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144zm0-2.5368a.144.144 0 0 1-.144.144h-6.6823a.144.144 0 0 1-.144-.144v-.9523a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144zm0-2.5368a.144.144 0 0 1-.144.144h-6.6823a.144.144 0 0 1-.144-.144v-.9484a.144.144 0 0 1 .144-.144h6.6822a.144.144 0 0 1 .144.144v.9524z"/></svg></span>
+                  <span translate="no">ReadMe</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="vitepress" data-label="VitePress">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="mig-vp-a" x1="6.48" y1="1.98" x2="39.05" y2="48.2" gradientUnits="userSpaceOnUse"><stop stop-color="#49C7FF"/><stop offset="1" stop-color="#BD36FF"/></linearGradient><linearGradient id="mig-vp-b" x1="11.88" y1="16.43" x2="26.72" y2="31.42" gradientUnits="userSpaceOnUse"><stop stop-color="#41D1FF"/><stop offset="1" stop-color="#BD34FE"/></linearGradient><linearGradient id="mig-vp-c" x1="21.81" y1="13.7" x2="26.25" y2="28.81" gradientUnits="userSpaceOnUse"><stop stop-color="#FFEA83"/><stop offset="1" stop-color="#FFA800"/></linearGradient></defs><path fill="url(#mig-vp-a)" d="M5.04 7.88C4.75 5.84 6.16 3.95 8.17 3.67L33.68.04c2.01-.29 3.87 1.13 4.16 3.17l5.12 36.91c.28 2.04-1.12 3.92-3.13 4.21l-25.51 3.63c-2.01.29-3.87-1.13-4.16-3.17L5.04 7.88Z"/><path fill="#fff" d="M6.86 7.62c-.14-1.02.56-1.96 1.57-2.1l25.51-3.64c1.01-.14 1.94.57 2.08 1.59l5.12 36.91c.14 1.02-.56 1.96-1.57 2.1l-25.51 3.64c-1.01.14-1.94-.57-2.08-1.59L6.86 7.62Z"/><path fill="url(#mig-vp-b)" d="M33.19 14.92 25.85 34.16c-.15.4-.67.47-.93.13L12.33 17.83c-.28-.37-.01-.9.45-.88l10.13.41c.06 0 .13-.01.19-.03l9.41-3.13c.43-.14.84.29.68.72Z"/><path fill="url(#mig-vp-c)" d="M27.03 12.58l-7.09 2.46c-.12.04-.19.16-.18.28l.63 7.74c.02.18.2.3.37.23l1.96-.76c.19-.07.38.07.37.27l-.18 3.08c-.01.21.2.35.38.27l1.2-.56c.19-.09.4.06.39.27l-.29 4.84c-.02.3.39.41.51.13l4.33-13.03c.07-.21-.13-.42-.35-.35l-2.03.7c-.19.07-.38-.09-.35-.3l.69-4.98c.03-.2-.17-.36-.36-.29Z"/></svg></span>
+                  <span translate="no">VitePress</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="fern" data-label="Fern">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 -3.2 486.4 486.4"><path fill="#51C233" d="M437.327 234.854C405.742 208.151 358.16 197.446 315.988 228.619C314.047 230.031 311.636 227.619 313.106 225.737C323.105 212.856 334.692 198.976 344.044 185.036C353.572 170.744 367.806 160.51 384.216 155.51C471.558 129.043 445.326 0 445.326 0C445.326 0 310.401 8.70482 327.046 125.102C329.81 144.571 324.634 164.392 312.459 179.86C297.52 198.74 280.169 216.797 267.582 229.854C264.936 232.56 260.466 229.972 261.524 226.325C273.699 185.33 282.581 121.926 240.409 81.0489L181.063 31.7608L169.653 46.8178C135.716 91.577 145.656 154.687 190.474 188.565C216.177 207.975 227.822 229.09 225.999 252.263C224.882 266.144 218.588 279.142 209.178 289.435C191.474 308.845 174.946 329.666 162.183 353.78C160.419 357.133 155.302 355.839 155.478 352.016C157.301 312.197 153.478 222.443 86.4274 190.388L11.3775 161.392L5.55465 178.743C-13.3255 234.736 17.5532 294.552 73.4878 313.55C122.129 330.077 139.48 361.426 127.775 408.421C127.246 410.126 118.776 458.532 119.953 480H173.888C175.711 446.71 210.648 424.83 240.938 438.417C249.467 442.24 258.231 447.71 267.229 454.768C315.459 492.763 386.509 483.764 424.446 435.476L435.268 421.713L367.041 372.719C320.223 335.9 257.76 352.545 211.53 384.071C207.648 386.717 202.708 382.483 204.884 378.248C260.76 268.614 333.398 268.849 361.865 293.199C396.391 322.725 448.678 317.432 477.969 282.789L486.38 272.849L437.268 234.854H437.327Z"/></svg></span>
+                  <span translate="no">Fern</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="redocly" data-label="Redocly">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 18 18"><path fill="currentColor" d="M14.625 6.2C14.625 8.69 12.62 10.71 10.14 10.71H2.81v-.44c2.24 0 4.05-1.82 4.05-4.07S5.05 2.13 2.81 2.13v-.44h7.33c2.48 0 4.49 2.02 4.49 4.51Z"/><path fill="currentColor" d="M14.625 16.875c0-2.49-2.01-4.51-4.48-4.51H2.81v.44c2.24 0 4.05 1.82 4.05 4.07h7.76Z"/></svg></span>
+                  <span translate="no">Redocly</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="vuepress" data-label="VuePress">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4.5 5.1 21 2.7c.5-.1 1 .2 1.1.6l7 20.4c.2.5-.1 1-.6 1.1l-18.1 3.8c-.5.1-1.1-.2-1.2-.8L3.8 6c-.1-.4.2-.8.7-.9Z" fill="#3EAF7C"/><path d="M6.3 2.4 22.7 0c.4-.1.9.2 1 .6l7.1 20c.2.5-.1 1-.6 1.1l-17.8 3.6c-.5.1-1.1-.2-1.2-.7L5.6 3.2c-.1-.4.2-.8.7-.8Z" fill="#EAF4EF"/><path d="M12.9 5.4 10.8 5.7l7.5 7 2.7-8.6-2 .3-1.6 5.1-4.5-4.1Z" fill="#41B883"/><path d="M12.9 5.4l1.9-.3 1.7 1.5.7-1.9 1.8-.3-1.6 5.1-4.5-4.1Z" fill="#35495E"/></svg></span>
+                  <span translate="no">VuePress</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="docsify" data-label="Docsify">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 122 94"><g transform="translate(-98 2)"><path fill="#2ECE53" stroke="#0E1320" stroke-width="4" d="M159 104c32.6 0 59-26.4 59-59s-26.4-59-59-59c-32.6 0-29.9 27.7-29.9 60.3S126.4 104 159 104Z" transform="translate(159 45) rotate(-90) translate(-159 -45)"/><circle fill="#000" cx="139" cy="38" r="7"/><circle fill="#000" cx="183" cy="38" r="7"/><path d="M159.5 78.3c9.7 0 17.5-7.8 17.5-17.5s-7.3-4.3-17-4.3-18-5.3-18 4.3 7.8 17.5 17.5 17.5Z" fill="#000"/></g></svg></span>
+                  <span translate="no">Docsify</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="docus" data-label="Docus">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 33 32"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M16.0752 0C7.21095 0 0 7.18587 0 16.0501V30.3853C0 31.2771 0.722918 32 1.61468 32H16.1002C24.9367 32 32.1002 24.8366 32.1002 16C32.1002 7.16344 24.9117 0 16.0752 0ZM24.802 19.402C26.697 19.402 28.2332 17.8658 28.2332 15.9708C28.2332 14.0758 26.697 12.5396 24.802 12.5396C22.907 12.5396 21.3708 14.0758 21.3708 15.9708C21.3708 17.8658 22.907 19.402 24.802 19.402ZM14.6182 19.4022C16.5133 19.4022 18.0494 17.866 18.0494 15.971C18.0494 14.076 16.5133 12.5398 14.6182 12.5398C12.7233 12.5398 11.1871 14.076 11.1871 15.971C11.1871 17.866 12.7233 19.4022 14.6182 19.4022Z"/></svg></span>
+                  <span translate="no">Docus</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="mdbook" data-label="mdBook">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22.77 5.343c.023.337 0 .613-.073.817l-4.314 14.227c-.072.252-.24.445-.504.6a1.67 1.67 0 0 1-.805.23H3.772c-1.154 0-1.839-.337-2.079-1.01-.096-.264-.096-.469.012-.625.108-.144.288-.216.553-.216h12.52c.89 0 1.514-.168 1.85-.493.337-.324.686-1.07 1.034-2.21l3.954-13.05c.216-.71.12-1.334-.265-1.875-.384-.54-.937-.817-1.646-.817H8.735c-.12 0-.373.048-.734.132l.012-.048A2.458 2.458 0 0 0 7.33.933c-.19.01-.36.07-.517.168a1.79 1.79 0 0 0-.385.337c-.096.12-.18.264-.276.456L2.04 16.4c-.216.576-.204 1.19.024 1.826.264.745.745 1.382 1.43 1.899.685.516 1.406.769 2.139.769H17.05c.625 0 1.214-.205 1.767-.625.553-.42.925-.937 1.105-1.55l3.966-13.05c.216-.696.12-1.31-.265-1.862-.204-.3-.48-.505-.853-.649Z"/></svg></span>
+                  <span translate="no">mdBook</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="jekyll" data-label="Jekyll">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#CC0000" d="M8.073 24c-.348 0-.689-.063-1.02-.189-1.375-.525-2.104-2.02-1.726-3.402L12.399 2.01c.105-.27.057-.91.006-1.267.108-.292.45-.439 1.008-.439.673 0 1.602.21 2.551.573.797.307 1.523.689 2.033 1.075.602.45.842.854.707 1.2-.314.271-.764.735-.84.945l-7.063 18.421c-.494.948-1.457 1.557-2.543 1.561H8.073zm6.76-15.225s-.964 1.109-1.843 1.509c-.88.398-1.529.293-2.32.756-.789.461-1.188 1.103-1.188 1.103L6.27 20.505c-.348.944.168 2.05 1.125 2.42.96.369 2.04-.12 2.412-1.056l5.029-13.094z"/></svg></span>
+                  <span translate="no">Jekyll</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="github-wiki" data-label="GitHub Wiki">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                  <span translate="no">GitHub Wiki</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="vocs" data-label="Vocs">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path fill="#8B5CF6" d="M2 5.5 7.2 19h2.9L15.3 5.5h-2.8L8.7 15.8 4.8 5.5H2Z"/><path fill="#C4B5FD" d="M12.2 5.5 16 15.8 19.8 5.5H22L17.4 19h-2.8l-4.6-13.5h2.2Z"/></svg></span>
+                  <span translate="no">Vocs</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="rspress" data-label="Rspress">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><defs><linearGradient id="mig-rsp-g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#FFCA28"/><stop offset="1" stop-color="#FF6D00"/></linearGradient></defs><path fill="url(#mig-rsp-g)" d="M13.5 2 3.5 12.2l5.2 2.4L6.8 22l13.7-11.2-5.4-2.1L13.5 2Z"/></svg></span>
+                  <span translate="no">Rspress</span>
+                </button>
+                <button type="button" class="mig-opt" role="option" aria-selected="false" data-mig="hugo" data-label="Hugo">
+                  <span class="mig-opt-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#FF4088" d="M12 1.2 2.6 6.6v10.8L12 22.8l9.4-5.4V6.6L12 1.2Z"/><path fill="#fff" d="M8.3 7h2.4v3.8h2.6V7h2.4v10h-2.4v-4h-2.6v4H8.3V7Z"/></svg></span>
+                  <span translate="no">Hugo</span>
+                </button>
               </div>
             </div>
-            <div class="stage-pane" id="mig-pane-mintlify" role="tabpanel" aria-labelledby="mig-tab-mintlify">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>docs.json / mint.json</code><span>→</span><code class="is-to">docmd.config.js (nav + logo)</code></div>
-                <div class="mig-map-row"><code>&lt;Note&gt; / &lt;Check&gt; / &lt;CardGroup&gt;</code><span>→</span><code class="is-to">&lt;Callout&gt; / &lt;Cards&gt;</code></div>
-                <div class="mig-map-row"><code>*.mdx + logo/* + favicon</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-gitbook" role="tabpanel" aria-labelledby="mig-tab-gitbook">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>.gitbook.yaml + SUMMARY.md</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
-                <div class="mig-map-row"><code>{% hint style="info" %}</code><span>→</span><code class="is-to">::: callout info</code></div>
-                <div class="mig-map-row"><code>README.md + .gitbook/assets</code><span>→</span><code class="is-to">docs/index.md + static/</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-mkdocs" role="tabpanel" aria-labelledby="mig-tab-mkdocs">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>mkdocs.yml (nav + site_dir)</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>!!! note / ??? details</code><span>→</span><code class="is-to">::: callout / collapsible</code></div>
-                <div class="mig-map-row"><code>docs/*</code><span>→</span><code class="is-to">docs/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-vitepress" role="tabpanel" aria-labelledby="mig-tab-vitepress">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>.vitepress/config.mts</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>::: details / ::: tip</code><span>→</span><code class="is-to">::: collapsible / callout</code></div>
-                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-starlight" role="tabpanel" aria-labelledby="mig-tab-starlight">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>astro.config.mjs</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>&lt;CardGrid&gt; / &lt;Aside&gt;</code><span>→</span><code class="is-to">&lt;Cards&gt; / &lt;Callout&gt;</code></div>
-                <div class="mig-map-row"><code>src/content/docs/* + public/</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-nextra" role="tabpanel" aria-labelledby="mig-tab-nextra">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>theme.config.tsx + _meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
-                <div class="mig-map-row"><code>pages/*.mdx / content/*</code><span>→</span><code class="is-to">docs/* (plugins.mdx)</code></div>
-                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-fumadocs" role="tabpanel" aria-labelledby="mig-tab-fumadocs">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>source.config.ts + meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
-                <div class="mig-map-row"><code>content/docs/*.mdx</code><span>→</span><code class="is-to">docs/* (plugins.mdx)</code></div>
-                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-vocs" role="tabpanel" aria-labelledby="mig-tab-vocs">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>vocs.config.ts</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>:::info / :::tip / :::warning</code><span>→</span><code class="is-to">::: callout</code></div>
-                <div class="mig-map-row"><code>docs/pages/* + public/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-rspress" role="tabpanel" aria-labelledby="mig-tab-rspress">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>rspress.config.ts + _meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
-                <div class="mig-map-row"><code>:::tip{title="..."}</code><span>→</span><code class="is-to">::: callout tip "..."</code></div>
-                <div class="mig-map-row"><code>docs/public/*</code><span>→</span><code class="is-to">static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-docsify" role="tabpanel" aria-labelledby="mig-tab-docsify">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>index.html + _sidebar.md</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
-                <div class="mig-map-row"><code>?&gt; / !&gt; blockquotes</code><span>→</span><code class="is-to">::: callout tip / warning</code></div>
-                <div class="mig-map-row"><code>README.md + *.md</code><span>→</span><code class="is-to">docs/index.md + docs/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-mdbook" role="tabpanel" aria-labelledby="mig-tab-mdbook">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>book.toml</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>src/SUMMARY.md</code><span>→</span><code class="is-to">navigation tree</code></div>
-                <div class="mig-map-row"><code>src/*.md</code><span>→</span><code class="is-to">docs/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-hugo" role="tabpanel" aria-labelledby="mig-tab-hugo">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>hugo.toml / config.toml</code><span>→</span><code class="is-to">docmd.config.js</code></div>
-                <div class="mig-map-row"><code>{{&lt; callout &gt;}} / _index.md</code><span>→</span><code class="is-to">::: callout / index.md</code></div>
-                <div class="mig-map-row"><code>content/docs/* + static/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
-              </div>
-            </div>
-            <div class="stage-pane" id="mig-pane-readme" role="tabpanel" aria-labelledby="mig-tab-readme">
-              <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>_order.yaml + excerpt</code><span>→</span><code class="is-to">navigation + description</code></div>
-                <div class="mig-map-row"><code>&gt; 📘 / &gt; 🚧 / &gt; ❗️</code><span>→</span><code class="is-to">::: callout info/warn/danger</code></div>
-                <div class="mig-map-row"><code>docs/*.md</code><span>→</span><code class="is-to">docs/*</code></div>
-              </div>
+
+            <div class="mig-quick-strip" aria-label="Popular migration sources">
+              <button type="button" class="mig-quick-btn is-active" data-mig-quick="mintlify" title="Mintlify" aria-label="Mintlify"></button>
+              <button type="button" class="mig-quick-btn" data-mig-quick="fumadocs" title="Fumadocs" aria-label="Fumadocs"></button>
+              <button type="button" class="mig-quick-btn" data-mig-quick="docusaurus" title="Docusaurus" aria-label="Docusaurus"></button>
+              <button type="button" class="mig-quick-btn" data-mig-quick="gitbook" title="GitBook" aria-label="GitBook"></button>
+              <button type="button" class="mig-quick-btn" data-mig-quick="mkdocs" title="MkDocs" aria-label="MkDocs"></button>
+              <button type="button" class="mig-quick-btn" data-mig-quick="vitepress" title="VitePress" aria-label="VitePress"></button>
             </div>
           </div>
 
-          <button type="button" class="cmd-pill cmd-pill--wide" id="mig-cmd-btn" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate --docusaurus" aria-label="Copy npx @docmd/core migrate --docusaurus">
+          <!-- Fixed 3-Row File/Syntax Mapping Preview (0.0px Height Shift!) -->
+          <div class="mig-map mig-map--live" id="mig-map" translate="no">
+            <div class="mig-map-row"><code data-mig-from="0">docs.json / mint.json</code><span>→</span><code class="is-to" data-mig-to="0">docmd.config.js (nav + logo)</code></div>
+            <div class="mig-map-row"><code data-mig-from="1">&lt;Note&gt; / &lt;Check&gt; / &lt;CardGroup&gt;</code><span>→</span><code class="is-to" data-mig-to="1">&lt;Callout&gt; / &lt;Cards&gt;</code></div>
+            <div class="mig-map-row"><code data-mig-from="2">*.mdx + logo/* + favicon</code><span>→</span><code class="is-to" data-mig-to="2">docs/* + static/*</code></div>
+          </div>
+
+          <button type="button" class="cmd-pill cmd-pill--wide" id="mig-cmd-btn" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate --mintlify" aria-label="Copy npx @docmd/core migrate --mintlify">
             <span class="cmd-prompt" aria-hidden="true">$</span>
-            <span class="cmd-text" id="mig-cmd-text" translate="no">npx @docmd/core migrate --docusaurus</span>
+            <span class="cmd-text" id="mig-cmd-text" translate="no">npx @docmd/core migrate --mintlify</span>
             <span class="copy-icon" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             </span>

@@ -41,7 +41,52 @@ async function fetchDownloads(pkg, retries = 3) {
   return 0;
 }
 
+function parseSemver(v) {
+  const m = String(v || '').trim().replace(/^v/, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/);
+  if (!m) return null;
+  return {
+    major: Number(m[1]),
+    minor: Number(m[2]),
+    patch: Number(m[3]),
+    pre: m[4] ? m[4].split('.').map((p) => (/^\d+$/.test(p) ? Number(p) : p)) : null
+  };
+}
+
+function compareSemver(a, b) {
+  const pa = parseSemver(a);
+  const pb = parseSemver(b);
+  if (!pa && !pb) return 0;
+  if (!pa) return -1;
+  if (!pb) return 1;
+  for (const k of ['major', 'minor', 'patch']) {
+    if (pa[k] !== pb[k]) return pa[k] - pb[k];
+  }
+  if (!pa.pre && !pb.pre) return 0;
+  if (!pa.pre) return 1;  // stable > prerelease of same patch
+  if (!pb.pre) return -1;
+  const len = Math.max(pa.pre.length, pb.pre.length);
+  for (let i = 0; i < len; i++) {
+    if (pa.pre[i] === undefined) return -1;
+    if (pb.pre[i] === undefined) return 1;
+    if (pa.pre[i] === pb.pre[i]) continue;
+    if (typeof pa.pre[i] === 'number' && typeof pb.pre[i] === 'number') return pa.pre[i] - pb.pre[i];
+    return String(pa.pre[i]).localeCompare(String(pb.pre[i]));
+  }
+  return 0;
+}
+
 async function fetchVersion(pkg) {
+  try {
+    const res = await fetch(`https://registry.npmjs.org/-/package/${encodeURIComponent(pkg)}/dist-tags`);
+    if (res.ok) {
+      const tags = await res.json();
+      const versions = Object.values(tags).filter((v) => typeof v === 'string' && parseSemver(v));
+      if (versions.length > 0) {
+        versions.sort(compareSemver);
+        return versions[versions.length - 1];
+      }
+    }
+  } catch (e) {}
   try {
     const res = await fetch(`https://registry.npmjs.org/${pkg}/latest`);
     if (!res.ok) return null;
@@ -49,6 +94,18 @@ async function fetchVersion(pkg) {
     return data.version || null;
   } catch (e) {
     return null;
+  }
+}
+
+function updateNavVersionBadge(filePath, version) {
+  if (!version || !fs.existsSync(filePath)) return;
+  let content = fs.readFileSync(filePath, 'utf-8');
+  const slug = version.replace(/\./g, '-');
+  const badgeRe = /<a href="https:\/\/docs\.docmd\.io\/release-notes\/[^"]*" class="nav-version-badge" translate="no" aria-label="Release notes [^"]*">v[^<]+<\/a>/g;
+  const replacement = `<a href="https://docs.docmd.io/release-notes/${slug}" class="nav-version-badge" translate="no" aria-label="Release notes v${version}">v${version}</a>`;
+  const next = content.replace(badgeRe, replacement);
+  if (next !== content) {
+    fs.writeFileSync(filePath, next, 'utf-8');
   }
 }
 
@@ -127,7 +184,10 @@ async function main() {
   // 1. Save stats.json for static bundle
   fs.writeFileSync(outPath, JSON.stringify(stats, null, 2), 'utf-8');
 
-  // 2. Automatically update source Markdown docs before compiler runs
+  // 2. Automatically update source Markdown docs & shared nav template before compiler runs
+  for (const rel of ['../docs/index.md', '../docs/privacy.md', '../docs/terms.md', '../templates/nav.js']) {
+    updateNavVersionBadge(path.join(__dirname, rel), stats.docmd.version);
+  }
   updateDocBadge(
     path.join(__dirname, '../docs/index.md'),
     'docmd',

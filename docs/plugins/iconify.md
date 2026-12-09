@@ -1,12 +1,14 @@
 ---
-title: "Iconify Icons — docmd Extension"
-description: "Over 200,000+ open-source icons in docmd containers."
+title: "Iconify Icons Plugin for Markdown Docs — docmd"
+description: "Over 200,000+ open-source icons in docmd containers. Install in one command with docmd add iconify."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
-  - "plugin"
+  - "docmd plugin"
+  - "markdown documentation"
   - "iconify icons"
+  - "@docmd/plugin-iconify"
   - "icons"
   - "iconify"
   - "svg"
@@ -22,7 +24,17 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
+  <meta property="og:url" content="https://docmd.io/plugins/iconify/">
+  <meta property="og:title" content="Iconify Icons Plugin for Markdown Docs — docmd">
+  <meta property="og:description" content="Over 200,000+ open-source icons in docmd containers. Install in one command with docmd add iconify.">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Iconify Icons Plugin for Markdown Docs — docmd">
+  <meta name="twitter:description" content="Over 200,000+ open-source icons in docmd containers. Install in one command with docmd add iconify.">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Iconify Icons (@docmd/plugin-iconify)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/iconify/","description":"Integrate over 200,000+ vector icons from popular icon sets including Material Design, Carbon, Tabler, FontAwesome, Lucide, and Solar. Inlines SVGs at build time for optimal performance.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/iconify","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

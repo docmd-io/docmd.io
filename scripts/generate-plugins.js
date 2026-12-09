@@ -596,15 +596,40 @@ function renderDetail(plugin) {
     .map(p => renderPluginCard(p, 'h3'))
     .join('\n');
 
+  const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const pageTitle = `${nameEn} Plugin for Markdown Docs — docmd`;
+  const pageUrl = `https://docmd.io/plugins/${plugin.slug}/`;
+  const seoDesc = `${taglineEn} ${isBuiltIn ? 'Ships built-in with @docmd/core (0 KB unused overhead).' : `Install in one command with ${plugin.install || `docmd add ${plugin.slug}`}.`}`.trim();
+  const detailJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `${nameEn} (${plugin.npmPackage})`,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Cross-platform',
+    softwareVersion: plugin.version || '0.10.3',
+    url: pageUrl,
+    description: descEn || taglineEn,
+    codeRepository: plugin.repo,
+    license: 'https://opensource.org/licenses/MIT',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    isPartOf: {
+      '@type': 'SoftwareApplication',
+      name: 'docmd',
+      url: 'https://docmd.io'
+    }
+  });
+
   return `---
-title: "${nameEn} — docmd Extension"
-description: "${taglineEn.replace(/"/g, '&quot;')}"
+title: "${escAttr(pageTitle)}"
+description: "${escAttr(seoDesc)}"
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
-  - "plugin"
+  - "docmd plugin"
+  - "markdown documentation"
   - "${nameEn.toLowerCase()}"
+  - "${plugin.npmPackage}"
   - ${(plugin.tags || []).map(tag => `"${tag}"`).join('\n  - ')}
 components:
   meta: true
@@ -617,7 +642,17 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
+  <meta property="og:url" content="${pageUrl}">
+  <meta property="og:title" content="${escAttr(pageTitle)}">
+  <meta property="og:description" content="${escAttr(seoDesc)}">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escAttr(pageTitle)}">
+  <meta name="twitter:description" content="${escAttr(seoDesc)}">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">${detailJsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -719,17 +754,39 @@ ${footerNote}
 
 function renderListing() {
   const cards = plugins.map(p => renderPluginCard(p, 'h2')).join('\n');
+  const listingTitle = 'docmd Plugins — Built-in Markdown Docs Capabilities & CLI Extensions';
+  const listingDesc = 'Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.';
+  const listingJsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: listingTitle,
+    url: 'https://docmd.io/plugins/',
+    description: listingDesc,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: plugins.length,
+      itemListElement: plugins.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: getField(p.name, 'en'),
+        url: `https://docmd.io/plugins/${p.slug}/`
+      }))
+    }
+  });
 
   return `---
-title: "docmd Plugins — Built-in Capabilities & CLI Extensions"
-description: "Browse official docmd plugins and extensions. Core capabilities ship built-in with zero unused overhead; CLI add-ons install in one command."
+title: "${listingTitle}"
+description: "${listingDesc}"
 titleAppend: false
 noStyle: true
 keywords:
-  - "docmd"
-  - "plugins"
-  - "extensions"
-  - "documentation compiler"
+  - "docmd plugins"
+  - "markdown documentation plugins"
+  - "offline semantic search docs"
+  - "llms.txt generator"
+  - "openapi documentation"
+  - "mdx documentation"
+  - "mermaid markdown"
 components:
   meta: true
   favicon: true
@@ -741,9 +798,17 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
-  <meta property="og:title" content="docmd Extensions — Core Capabilities & CLI Add-ons">
-  <meta property="og:description" content="Official compiler capabilities and one-command CLI extensions for docmd.">
+  <meta property="og:url" content="https://docmd.io/plugins/">
+  <meta property="og:title" content="${listingTitle}">
+  <meta property="og:description" content="${listingDesc}">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${listingTitle}">
+  <meta name="twitter:description" content="${listingDesc}">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">${listingJsonLd}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

@@ -1,12 +1,14 @@
 ---
-title: "Sitemap — docmd Extension"
-description: "sitemap.xml and robots.txt at the site root."
+title: "Sitemap Plugin for Markdown Docs — docmd"
+description: "sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead)."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
-  - "plugin"
+  - "docmd plugin"
+  - "markdown documentation"
   - "sitemap"
+  - "@docmd/plugin-sitemap"
   - "sitemap"
   - "seo"
   - "xml"
@@ -21,7 +23,17 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
+  <meta property="og:url" content="https://docmd.io/plugins/sitemap/">
+  <meta property="og:title" content="Sitemap Plugin for Markdown Docs — docmd">
+  <meta property="og:description" content="sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead).">
+  <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitemap Plugin for Markdown Docs — docmd">
+  <meta name="twitter:description" content="sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead).">
+  <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sitemap (@docmd/plugin-sitemap)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/sitemap/","description":"Walks the rendered output and writes a standards-compliant sitemap.xml and robots.txt. Respects page-level noindex frontmatter and uses canonical URLs configured in docmd.config.json.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/sitemap","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
