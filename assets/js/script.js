@@ -230,9 +230,10 @@ function initAgentTabs() {
 
   const fileMap = {
     ui: 'site/routing/index.html',
-    llms: 'site/llms-full.txt',
-    mcp: 'docmd mcp · JSON-RPC',
-    okf: 'site/okf/index.yaml'
+    llms: 'site/llms.txt',
+    mcp: 'docmd mcp · stdio',
+    okf: 'site/okf/okf.yaml',
+    search: 'site/search-index.json'
   };
 
   let activeIdx = 0;
@@ -481,6 +482,55 @@ function initHeroDocPreview() {
 
   navBtns.forEach((btn) => {
     btn.addEventListener('click', () => select(btn.dataset.ldp));
+  });
+
+  // Independent Preview Theme Toggle with Cascading Component-by-Component Wave
+  const themeBtn = document.getElementById('ldp-theme-toggle');
+  let userOverrodePreviewTheme = false;
+  const syncPreviewToPageTheme = () => {
+    if (userOverrodePreviewTheme) return;
+    const pageTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-preview-theme', pageTheme);
+  };
+  syncPreviewToPageTheme();
+
+  let morphTimer = null;
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      userOverrodePreviewTheme = true;
+      const cur = root.getAttribute('data-preview-theme') === 'dark' ? 'dark' : 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      root.classList.add('is-morphing');
+      requestAnimationFrame(() => {
+        root.setAttribute('data-preview-theme', next);
+      });
+      clearTimeout(morphTimer);
+      morphTimer = setTimeout(() => {
+        root.classList.remove('is-morphing');
+      }, 720);
+    });
+  }
+
+  // Follow outer page theme toggle unless user manually flipped preview theme
+  const outerThemeBtn = document.getElementById('theme-toggle');
+  if (outerThemeBtn) {
+    outerThemeBtn.addEventListener('click', () => {
+      setTimeout(syncPreviewToPageTheme, 0);
+    });
+  }
+
+  // Interactive Copy Context button inside preview
+  root.querySelectorAll('[data-ldp-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const span = btn.querySelector('span');
+      if (!span) return;
+      btn.classList.add('is-copied');
+      span.textContent = 'Copied!';
+      setTimeout(() => {
+        btn.classList.remove('is-copied');
+        span.textContent = 'Copy Context';
+      }, 1400);
+    });
   });
 
   // In-preview Search dialog
