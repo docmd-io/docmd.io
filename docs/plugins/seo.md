@@ -1,5 +1,5 @@
 ---
-title: "SEO Plugin for Markdown Docs — docmd"
+title: "SEO Plugin for Markdown Docs - docmd"
 description: "Meta tags, Open Graph, Twitter cards, JSON-LD. Ships built-in with @docmd/core (0 KB unused overhead)."
 titleAppend: false
 noStyle: true
@@ -26,11 +26,11 @@ customHead: |
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
   <meta property="og:url" content="https://docmd.io/plugins/seo/">
-  <meta property="og:title" content="SEO Plugin for Markdown Docs — docmd">
+  <meta property="og:title" content="SEO Plugin for Markdown Docs - docmd">
   <meta property="og:description" content="Meta tags, Open Graph, Twitter cards, JSON-LD. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SEO Plugin for Markdown Docs — docmd">
+  <meta name="twitter:title" content="SEO Plugin for Markdown Docs - docmd">
   <meta name="twitter:description" content="Meta tags, Open Graph, Twitter cards, JSON-LD. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SEO (@docmd/plugin-seo)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/seo/","description":"Reads frontmatter from every page and emits the corresponding meta tags, canonical links, OpenGraph preview cards, Twitter cards, and structured JSON-LD data for search crawlers.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/seo","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
@@ -228,7 +228,7 @@ customHead: |
                 <span data-i18n="marketplace.detail.copy">Copy</span>
               </button>
             </div>
-            <pre class="mp-code" id="install-seo" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>
+            <pre class="mp-code" id="install-seo" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core. Active automatically when needed.</span>
 <span class="tok-cmt"># Optional customisation in docmd.config.json:</span>
 {
   <span class="tok-cmd">"plugins"</span>: {

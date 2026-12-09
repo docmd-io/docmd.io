@@ -453,17 +453,24 @@ function initHeroDocPreview() {
   const navBtns = Array.from(root.querySelectorAll('.ldp-nav-item[data-ldp]'));
   const panes = Array.from(root.querySelectorAll('.ldp-main > .stage-pane'));
   const tocItems = Array.from(root.querySelectorAll('.ldp-toc-item'));
+  const headerTitle = document.getElementById('ldp-header-title');
   if (!navBtns.length || !panes.length) return;
 
   const tocLabels = {
-    quickstart: ['Overview', 'Zero-config defaults', 'Live preview', 'Build surfaces'],
-    mcp: ['Overview', 'Grounded answers', 'MCP config', 'IDE clients'],
-    search: ['Overview', 'Int8 quantization', 'Zero crawlers', 'Offline chunks']
+    quickstart: ['Overview', 'Configuration', 'CLI usage'],
+    mcp: ['Overview', 'Markdown chunks', 'IDE config'],
+    search: ['Overview', 'Int8 embeddings', 'Offline build']
   };
 
   function select(id) {
-    navBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.ldp === id));
+    let activeTitle = '';
+    navBtns.forEach((b) => {
+      const on = b.dataset.ldp === id;
+      b.classList.toggle('is-active', on);
+      if (on) activeTitle = b.dataset.title || b.textContent.trim();
+    });
     panes.forEach((p) => p.classList.toggle('is-active', p.id === `ldp-pane-${id}`));
+    if (headerTitle && activeTitle) headerTitle.textContent = activeTitle;
     const labels = tocLabels[id];
     if (labels && tocItems.length) {
       tocItems.forEach((item, idx) => {
@@ -474,6 +481,99 @@ function initHeroDocPreview() {
 
   navBtns.forEach((btn) => {
     btn.addEventListener('click', () => select(btn.dataset.ldp));
+  });
+
+  // In-preview Search dialog
+  const searchTrigger = document.getElementById('ldp-search-trigger');
+  const searchModal = document.getElementById('ldp-search-modal');
+  const searchInput = document.getElementById('ldp-search-input');
+  const searchClose = document.getElementById('ldp-search-close');
+  const searchItems = Array.from(root.querySelectorAll('.ldp-sr-item[data-ldp-jump]'));
+
+  function setSearchOpen(open) {
+    if (!searchModal) return;
+    searchModal.classList.toggle('is-open', open);
+    searchModal.setAttribute('aria-hidden', String(!open));
+    if (open && searchInput) {
+      searchInput.value = '';
+      searchItems.forEach((item) => { item.style.display = ''; });
+      setTimeout(() => searchInput.focus(), 40);
+    }
+  }
+
+  if (searchTrigger) {
+    searchTrigger.addEventListener('click', () => setSearchOpen(true));
+  }
+  if (searchClose) {
+    searchClose.addEventListener('click', () => setSearchOpen(false));
+  }
+  if (searchModal) {
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) setSearchOpen(false);
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      searchItems.forEach((item) => {
+        const hay = item.textContent.toLowerCase();
+        item.style.display = (!q || hay.includes(q)) ? '' : 'none';
+      });
+    });
+  }
+  searchItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      select(item.dataset.ldpJump);
+      setSearchOpen(false);
+    });
+  });
+
+  // In-preview Ask AI dock (hover expands via CSS; click locks open & focuses input)
+  const aiDock = document.getElementById('ldp-ai-dock');
+  const aiFab = document.getElementById('ldp-ai-fab');
+  const aiClose = document.getElementById('ldp-ai-close');
+  const aiInput = document.getElementById('ldp-ai-input');
+  const aiChips = Array.from(root.querySelectorAll('.ldp-ai-chip[data-ai-fill]'));
+
+  function setAiOpen(open) {
+    if (!aiDock || !aiFab) return;
+    aiDock.classList.toggle('is-open', open);
+    aiFab.setAttribute('aria-expanded', String(open));
+    if (open && aiInput) setTimeout(() => aiInput.focus(), 50);
+  }
+
+  if (aiFab) {
+    aiFab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAiOpen(!aiDock.classList.contains('is-open'));
+    });
+  }
+  if (aiClose) {
+    aiClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAiOpen(false);
+      if (aiInput) aiInput.blur();
+    });
+  }
+  aiChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      setAiOpen(true);
+      if (aiInput) {
+        aiInput.value = chip.dataset.aiFill || '';
+        aiInput.focus();
+      }
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (aiDock && aiDock.classList.contains('is-open') && !aiDock.contains(e.target)) {
+      setAiOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (searchModal?.classList.contains('is-open')) setSearchOpen(false);
+      if (aiDock?.classList.contains('is-open')) setAiOpen(false);
+    }
   });
 }
 

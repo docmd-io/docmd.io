@@ -549,7 +549,7 @@ function renderDetail(plugin) {
   const caps = new Set(plugin.capabilities || []);
 
   const codeContent = isBuiltIn
-    ? `<span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>\n<span class="tok-cmt"># Optional customisation in docmd.config.json:</span>\n{\n  <span class="tok-cmd">"plugins"</span>: {\n    <span class="tok-cmd">"${plugin.slug}"</span>: {}\n  }\n}`
+    ? `<span class="tok-cmt"># Ships inside @docmd/core. Active automatically when needed.</span>\n<span class="tok-cmt"># Optional customisation in docmd.config.json:</span>\n{\n  <span class="tok-cmd">"plugins"</span>: {\n    <span class="tok-cmd">"${plugin.slug}"</span>: {}\n  }\n}`
     : `<span class="tok-cmd">${plugin.install || `docmd add ${plugin.slug}`}</span>`;
 
   const codeLabel = isBuiltIn ? 'docmd.config.json' : 'Terminal';
@@ -597,7 +597,7 @@ function renderDetail(plugin) {
     .join('\n');
 
   const escAttr = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const pageTitle = `${nameEn} Plugin for Markdown Docs — docmd`;
+  const pageTitle = `${nameEn} Plugin for Markdown Docs - docmd`;
   const pageUrl = `https://docmd.io/plugins/${plugin.slug}/`;
   const seoDesc = `${taglineEn} ${isBuiltIn ? 'Ships built-in with @docmd/core (0 KB unused overhead).' : `Install in one command with ${plugin.install || `docmd add ${plugin.slug}`}.`}`.trim();
   const detailJsonLd = JSON.stringify({
@@ -754,7 +754,7 @@ ${footerNote}
 
 function renderListing() {
   const cards = plugins.map(p => renderPluginCard(p, 'h2')).join('\n');
-  const listingTitle = 'docmd Plugins — Built-in Markdown Docs Capabilities & CLI Extensions';
+  const listingTitle = 'docmd Plugins - Built-in Markdown Docs Capabilities & CLI Extensions';
   const listingDesc = 'Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.';
   const listingJsonLd = JSON.stringify({
     '@context': 'https://schema.org',

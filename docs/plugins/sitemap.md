@@ -1,5 +1,5 @@
 ---
-title: "Sitemap Plugin for Markdown Docs — docmd"
+title: "Sitemap Plugin for Markdown Docs - docmd"
 description: "sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead)."
 titleAppend: false
 noStyle: true
@@ -26,11 +26,11 @@ customHead: |
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
   <meta property="og:url" content="https://docmd.io/plugins/sitemap/">
-  <meta property="og:title" content="Sitemap Plugin for Markdown Docs — docmd">
+  <meta property="og:title" content="Sitemap Plugin for Markdown Docs - docmd">
   <meta property="og:description" content="sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sitemap Plugin for Markdown Docs — docmd">
+  <meta name="twitter:title" content="Sitemap Plugin for Markdown Docs - docmd">
   <meta name="twitter:description" content="sitemap.xml and robots.txt at the site root. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sitemap (@docmd/plugin-sitemap)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/sitemap/","description":"Walks the rendered output and writes a standards-compliant sitemap.xml and robots.txt. Respects page-level noindex frontmatter and uses canonical URLs configured in docmd.config.json.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/sitemap","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
@@ -228,7 +228,7 @@ customHead: |
                 <span data-i18n="marketplace.detail.copy">Copy</span>
               </button>
             </div>
-            <pre class="mp-code" id="install-sitemap" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>
+            <pre class="mp-code" id="install-sitemap" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core. Active automatically when needed.</span>
 <span class="tok-cmt"># Optional customisation in docmd.config.json:</span>
 {
   <span class="tok-cmd">"plugins"</span>: {

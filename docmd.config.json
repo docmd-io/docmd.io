@@ -38,7 +38,7 @@
   },
   "plugins": {
     "seo": {
-      "defaultDescription": "Open-source documentation compiler. One Markdown source, one command – generates website, search, AI context, agent protocols, and knowledge formats together.",
+      "defaultDescription": "Documentation for humans and AI agents. One Markdown source compiles into a static website, offline vector search, llms.txt, OKF knowledge graphs, and a local MCP server.",
       "breadcrumbs": true,
       "organization": {
         "name": "docmd",

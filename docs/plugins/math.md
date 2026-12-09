@@ -1,5 +1,5 @@
 ---
-title: "Math Plugin for Markdown Docs — docmd"
+title: "Math Plugin for Markdown Docs - docmd"
 description: "KaTeX-rendered math from $...$ and $$...$$ blocks. Install in one command with docmd add math."
 titleAppend: false
 noStyle: true
@@ -26,11 +26,11 @@ customHead: |
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
   <meta property="og:url" content="https://docmd.io/plugins/math/">
-  <meta property="og:title" content="Math Plugin for Markdown Docs — docmd">
+  <meta property="og:title" content="Math Plugin for Markdown Docs - docmd">
   <meta property="og:description" content="KaTeX-rendered math from $...$ and $$...$$ blocks. Install in one command with docmd add math.">
   <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Math Plugin for Markdown Docs — docmd">
+  <meta name="twitter:title" content="Math Plugin for Markdown Docs - docmd">
   <meta name="twitter:description" content="KaTeX-rendered math from $...$ and $$...$$ blocks. Install in one command with docmd add math.">
   <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Math (@docmd/plugin-math)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/math/","description":"Adds LaTeX-style math support via KaTeX. Inline $...$ and display $$...$$ blocks render at build time, so the client only needs a small CSS file plus the KaTeX font.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/math","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>

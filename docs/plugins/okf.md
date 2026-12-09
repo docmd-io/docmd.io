@@ -1,5 +1,5 @@
 ---
-title: "OKF Plugin for Markdown Docs — docmd"
+title: "OKF Plugin for Markdown Docs - docmd"
 description: "Open Knowledge Format bundle for AI agent consumption. Ships built-in with @docmd/core (0 KB unused overhead)."
 titleAppend: false
 noStyle: true
@@ -26,11 +26,11 @@ customHead: |
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="docmd">
   <meta property="og:url" content="https://docmd.io/plugins/okf/">
-  <meta property="og:title" content="OKF Plugin for Markdown Docs — docmd">
+  <meta property="og:title" content="OKF Plugin for Markdown Docs - docmd">
   <meta property="og:description" content="Open Knowledge Format bundle for AI agent consumption. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OKF Plugin for Markdown Docs — docmd">
+  <meta name="twitter:title" content="OKF Plugin for Markdown Docs - docmd">
   <meta name="twitter:description" content="Open Knowledge Format bundle for AI agent consumption. Ships built-in with @docmd/core (0 KB unused overhead).">
   <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OKF (@docmd/plugin-okf)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/okf/","description":"Emits an OKF bundle (site/okf/) containing a structured representation of the doc hierarchy, semantic anchors, cross-references, and code snippets designed for deterministic ingestion by LLM pipelines.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/okf","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
@@ -228,7 +228,7 @@ customHead: |
                 <span data-i18n="marketplace.detail.copy">Copy</span>
               </button>
             </div>
-            <pre class="mp-code" id="install-okf" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core — active automatically when needed.</span>
+            <pre class="mp-code" id="install-okf" translate="no"><code><span class="tok-cmt"># Ships inside @docmd/core. Active automatically when needed.</span>
 <span class="tok-cmt"># Optional customisation in docmd.config.json:</span>
 {
   <span class="tok-cmd">"plugins"</span>: {

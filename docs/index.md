@@ -1,11 +1,12 @@
 ---
-title: "docmd — Documentation for Humans & AI Agents"
-description: "One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server."
+title: "docmd - Documentation for humans and AI agents"
+description: "Documentation for humans and AI agents. Turn plain Markdown into fast docs, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server."
 titleAppend: false
 noStyle: true
 keywords:
   - "docmd"
   - "markdown documentation"
+  - "documentation for humans and ai agents"
   - "documentation for AI agents"
   - "knowledge surface"
   - "documentation compiler"
@@ -27,12 +28,12 @@ customHead: |
   <meta property="og:site_name" content="docmd">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://docmd.io/">
-  <meta property="og:title" content="docmd — Documentation for Humans & AI Agents">
-  <meta property="og:description" content="One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
+  <meta property="og:title" content="docmd - Documentation for humans and AI agents">
+  <meta property="og:description" content="Documentation for humans and AI agents. Turn plain Markdown into fast docs, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
   <meta property="og:image" content="https://docmd.io/assets/images/preview.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="docmd — Documentation for Humans & AI Agents">
-  <meta name="twitter:description" content="One source. Every surface. Turn plain Markdown into fast docs for humans, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
+  <meta name="twitter:title" content="docmd - Documentation for humans and AI agents">
+  <meta name="twitter:description" content="Documentation for humans and AI agents. Turn plain Markdown into fast docs, offline vector search, llms.txt feeds, OKF knowledge graphs, and an IDE MCP server.">
   <meta name="twitter:image" content="https://docmd.io/assets/images/preview.webp">
   <script type="application/ld+json">
   {
@@ -340,116 +341,243 @@ customHead: |
       </div>
     </div>
 
-    <!-- Pure-HTML Live-Themed Documentation Preview (0 KB image, crisp at any DPI) -->
+    <!-- Minimal Floating Documentation Preview (Authentic docmd Layout, Fictional Brand: Kestrel) -->
     <div class="container showcase-container">
-      <div class="browser-bezel">
-        <div class="browser-topbar" aria-hidden="true">
-          <div class="bezel-brand">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-            <span translate="no">docs.docmd.io</span>
-            <span class="bezel-status"><i></i><span translate="no">0 KB FRAMEWORK JS</span></span>
-          </div>
-          <div class="browser-meta" translate="no">45 ms rebuild · Auto Light &amp; Dark</div>
-        </div>
-        <div class="browser-viewport">
-          <div class="live-doc-preview" id="hero-doc-preview">
-            <!-- Left Sidebar -->
-            <aside class="ldp-sidebar" aria-label="Preview documentation navigation">
-              <div class="ldp-side-head">
-                <span class="ldp-ws-pill" translate="no">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/></svg>
-                  docmd <em>v0.10</em>
-                </span>
-                <span class="ldp-search-pill" translate="no">Search… <kbd>⌘K</kbd></span>
-              </div>
-              <div class="ldp-nav-group">
-                <span class="ldp-nav-label">Getting Started</span>
-                <button type="button" class="ldp-nav-item is-active" data-ldp="quickstart">Quick Start</button>
-                <button type="button" class="ldp-nav-item" data-ldp="mcp">MCP &amp; AI Agents</button>
-                <button type="button" class="ldp-nav-item" data-ldp="search">Offline Vector Search</button>
-              </div>
-              <div class="ldp-nav-group">
-                <span class="ldp-nav-label">Capabilities</span>
-                <span class="ldp-nav-static">MDX &amp; Containers</span>
-                <span class="ldp-nav-static">OpenAPI Explorer</span>
-                <span class="ldp-nav-static">Multilingual &amp; RTL</span>
-                <span class="ldp-nav-static">Migrate (20 tools)</span>
-              </div>
-            </aside>
-
-            <!-- Center Article (Locked Grid Stack: 0px height shift) -->
-            <div class="ldp-main stage-stack">
-              <article class="stage-pane is-active ldp-article" id="ldp-pane-quickstart">
-                <div class="ldp-crumb-row">
-                  <span class="ldp-crumb" translate="no">Getting Started / Quick Start</span>
-                  <span class="ldp-ai-pill" translate="no">Copy Markdown · llms.txt</span>
-                </div>
-                <h3>Ship docs from plain Markdown in one command</h3>
-                <p>Drop <code>.md</code> or <code>.mdx</code> files into <code>docs/</code>. docmd infers navigation, emits static HTML with 0 KB framework JS, and generates search and agent feeds alongside every page.</p>
-                <div class="ldp-callout">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                  <div><strong>Zero-config defaults</strong> — Edit <code>docmd.config.json</code> only when you need custom domains, versions, or locales.</div>
-                </div>
-                <div class="ldp-code" translate="no">
-                  <div class="ldp-code-bar"><span>Terminal</span><span>71 ms cold start</span></div>
-                  <pre><code><span class="c-dim">$</span> npx @docmd/core init &amp;&amp; npx @docmd/core dev
-<span class="c-ok">✓</span> Built 140 pages, search index, llms.txt &amp; OKF in <b>480 ms</b></code></pre>
-                </div>
-              </article>
-
-              <article class="stage-pane ldp-article" id="ldp-pane-mcp">
-                <div class="ldp-crumb-row">
-                  <span class="ldp-crumb" translate="no">Knowledge Surfaces / MCP Server</span>
-                  <span class="ldp-ai-pill" translate="no">JSON-RPC 2.0 · &lt; 2 ms</span>
-                </div>
-                <h3>Connect Cursor, Claude, and Windsurf directly to your docs</h3>
-                <p>Run <code>docmd mcp</code> to expose <code>search_docs</code>, <code>read_doc</code>, <code>list_docs</code>, and <code>get_llms_context</code> over stdio or HTTP with mtime-validated caching.</p>
-                <div class="ldp-callout ldp-callout--tip">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                  <div><strong>Grounded answers</strong> — Agents read exact source Markdown instead of scraping noisy HTML.</div>
-                </div>
-                <div class="ldp-code" translate="no">
-                  <div class="ldp-code-bar"><span>.cursor/mcp.json</span><span>Stdio / HTTP</span></div>
-                  <pre><code>{ "mcpServers": { "docs": { "command": "npx", "args": ["@docmd/core", "mcp"] } } }</code></pre>
-                </div>
-              </article>
-
-              <article class="stage-pane ldp-article" id="ldp-pane-search">
-                <div class="ldp-crumb-row">
-                  <span class="ldp-crumb" translate="no">Knowledge Surfaces / Offline Search</span>
-                  <span class="ldp-ai-pill" translate="no">3.2 KB client · 0 APIs</span>
-                </div>
-                <h3>Private Int8 semantic vectors fused with BM25</h3>
-                <p>Indexes build locally on Rust, Python, or Node.js and ship as static chunks alongside your site — works air-gapped and over <code>file://</code>.</p>
-                <div class="ldp-callout">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <div><strong>Zero third-party crawlers</strong> — No Algolia keys, rate limits, or external tracking.</div>
-                </div>
-                <div class="ldp-code" translate="no">
-                  <div class="ldp-code-bar"><span>docmd.config.json</span><span>Hybrid RRF</span></div>
-                  <pre><code>{ "plugins": { "search": { "semantic": true, "quantization": "int8" } } }</code></pre>
-                </div>
-              </article>
+      <div class="preview-stage arch-cell--dots">
+        <div class="live-doc-preview" id="hero-doc-preview" aria-label="Interactive preview of a documentation site built with docmd">
+          <!-- Left Fixed Sidebar (Authentic docmd Sidebar + Workspace Switcher) -->
+          <aside class="ldp-sidebar" aria-label="Preview documentation navigation">
+            <div class="ldp-brand-head" translate="no">
+              <span class="ldp-brand-mark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 17.5 11.2 4.5 14.5 11 20 7.5 13 19.5 9.8 13.5 4 17.5Z" fill="currentColor"/></svg>
+              </span>
+              <span class="ldp-brand-name">Kestrel</span>
             </div>
 
-            <!-- Right TOC & Assistant Rail -->
-            <aside class="ldp-toc" aria-hidden="true">
-              <span class="ldp-nav-label">On this page</span>
-              <span class="ldp-toc-item is-active">Overview</span>
-              <span class="ldp-toc-item">Zero-config defaults</span>
-              <span class="ldp-toc-item">Live preview</span>
-              <span class="ldp-toc-item">Build surfaces</span>
-              <div class="ldp-toc-ai">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                <span>Ask AI · ⌘I</span>
+            <div class="ldp-ws-switcher" translate="no" aria-hidden="true">
+              <span class="ldp-ws-dot"></span>
+              <span>Kestrel Core</span>
+              <span class="ldp-ws-ver">v2.4</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </div>
+
+            <div class="ldp-nav-group">
+              <div class="ldp-nav-section" translate="no">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                <span>Getting Started</span>
               </div>
-            </aside>
+              <div class="ldp-nav-list">
+                <button type="button" class="ldp-nav-item is-active" data-ldp="quickstart" data-title="Quick Start">Quick Start</button>
+                <button type="button" class="ldp-nav-item" data-ldp="mcp" data-title="MCP & Agents">MCP &amp; Agents</button>
+                <button type="button" class="ldp-nav-item" data-ldp="search" data-title="Vector Search">Vector Search</button>
+              </div>
+            </div>
+
+            <!-- Calm static placeholder navigation (leaves room to imagination) -->
+            <div class="ldp-nav-group ldp-nav-group--muted" aria-hidden="true">
+              <div class="ldp-nav-section" translate="no">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                <span>API Reference</span>
+              </div>
+              <div class="ldp-skel-nav">
+                <span class="ldp-skel-bar" style="width: 74%"></span>
+                <span class="ldp-skel-bar" style="width: 58%"></span>
+                <span class="ldp-skel-bar" style="width: 68%"></span>
+              </div>
+            </div>
+
+            <div class="ldp-nav-group ldp-nav-group--muted" aria-hidden="true">
+              <div class="ldp-skel-nav">
+                <span class="ldp-skel-bar ldp-skel-bar--head" style="width: 50%"></span>
+                <span class="ldp-skel-bar" style="width: 66%"></span>
+                <span class="ldp-skel-bar" style="width: 52%"></span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Content Shell (Authentic docmd Page Header + Content + Right TOC) -->
+          <div class="ldp-shell">
+            <header class="ldp-page-header">
+              <div class="ldp-header-left">
+                <span class="ldp-collapse-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                </span>
+                <span class="ldp-header-title" id="ldp-header-title" translate="no">Quick Start</span>
+              </div>
+              <div class="ldp-header-right">
+                <button type="button" class="ldp-search-btn" id="ldp-search-trigger" aria-label="Open preview search">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span translate="no">Search</span>
+                  <kbd translate="no">⌘K</kbd>
+                </button>
+                <span class="ldp-hdr-pill" aria-hidden="true" translate="no">EN</span>
+                <span class="ldp-hdr-icon" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                </span>
+              </div>
+            </header>
+
+            <div class="ldp-body">
+              <!-- Center Article (Locked Grid Stack: 0px height shift) -->
+              <div class="ldp-main stage-stack">
+                <article class="stage-pane is-active ldp-article" id="ldp-pane-quickstart">
+                  <div class="ldp-crumb-row">
+                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> Quick Start</span>
+                    <div class="ldp-copy-widgets" aria-hidden="true" translate="no">
+                      <span class="ldp-copy-pill">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        Copy Context
+                      </span>
+                    </div>
+                  </div>
+                  <h3>Quick Start</h3>
+                  <p>Point the Kestrel CLI at any schema directory to start a local cluster with zero boilerplate configuration.</p>
+                  <div class="ldp-callout">
+                    <span class="ldp-callout-title">Note</span>
+                    <p>Defaults work out of the box. Add <code>kestrel.json</code> only when you need custom shards or edge regions.</p>
+                  </div>
+                  <div class="ldp-code" translate="no">
+                    <div class="ldp-code-bar"><span>bash</span><span>Copy</span></div>
+                    <pre><code><span class="c-dim">$</span> npx kestrel init &amp;&amp; npx kestrel dev
+<span class="c-ok">✓</span> Ready on http://localhost:4100 in <b>38 ms</b></code></pre>
+                  </div>
+                  <div class="ldp-skel-block" aria-hidden="true">
+                    <span class="ldp-skel-bar ldp-skel-bar--title" style="width: 34%"></span>
+                    <span class="ldp-skel-bar" style="width: 92%"></span>
+                    <span class="ldp-skel-bar" style="width: 78%"></span>
+                  </div>
+                </article>
+
+                <article class="stage-pane ldp-article" id="ldp-pane-mcp">
+                  <div class="ldp-crumb-row">
+                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> MCP &amp; Agents</span>
+                    <div class="ldp-copy-widgets" aria-hidden="true" translate="no">
+                      <span class="ldp-copy-pill">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        Copy Context
+                      </span>
+                    </div>
+                  </div>
+                  <h3>MCP &amp; Agents</h3>
+                  <p>Expose <code>search_docs</code>, <code>read_doc</code>, and <code>get_llms_context</code> over local stdio so coding agents query exact documentation.</p>
+                  <div class="ldp-callout ldp-callout--tip">
+                    <span class="ldp-callout-title">Tip</span>
+                    <p>Agents read clean Markdown chunks directly instead of scraping rendered HTML chrome.</p>
+                  </div>
+                  <div class="ldp-code" translate="no">
+                    <div class="ldp-code-bar"><span>.cursor/mcp.json</span><span>Copy</span></div>
+                    <pre><code>{ "mcpServers": { "kestrel": { "command": "npx", "args": ["kestrel", "mcp"] } } }</code></pre>
+                  </div>
+                  <div class="ldp-skel-block" aria-hidden="true">
+                    <span class="ldp-skel-bar ldp-skel-bar--title" style="width: 38%"></span>
+                    <span class="ldp-skel-bar" style="width: 88%"></span>
+                    <span class="ldp-skel-bar" style="width: 72%"></span>
+                  </div>
+                </article>
+
+                <article class="stage-pane ldp-article" id="ldp-pane-search">
+                  <div class="ldp-crumb-row">
+                    <span class="ldp-crumb" translate="no">Getting Started <i>›</i> Vector Search</span>
+                    <div class="ldp-copy-widgets" aria-hidden="true" translate="no">
+                      <span class="ldp-copy-pill">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        Copy Context
+                      </span>
+                    </div>
+                  </div>
+                  <h3>Vector Search</h3>
+                  <p>Compile Int8 semantic embeddings alongside BM25 chunks at build time for instant offline queries in the browser.</p>
+                  <div class="ldp-callout">
+                    <span class="ldp-callout-title">Note</span>
+                    <p>Zero external API keys, crawlers, or query logs. Works air-gapped and over <code>file://</code>.</p>
+                  </div>
+                  <div class="ldp-code" translate="no">
+                    <div class="ldp-code-bar"><span>kestrel.json</span><span>Copy</span></div>
+                    <pre><code>{ "search": { "semantic": true, "quantization": "int8", "offline": true } }</code></pre>
+                  </div>
+                  <div class="ldp-skel-block" aria-hidden="true">
+                    <span class="ldp-skel-bar ldp-skel-bar--title" style="width: 36%"></span>
+                    <span class="ldp-skel-bar" style="width: 86%"></span>
+                    <span class="ldp-skel-bar" style="width: 64%"></span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Right On-This-Page TOC Rail -->
+              <aside class="ldp-toc" aria-hidden="true">
+                <span class="ldp-toc-label" translate="no">On this page</span>
+                <div class="ldp-toc-list">
+                  <span class="ldp-toc-item is-active">Overview</span>
+                  <span class="ldp-toc-item">Configuration</span>
+                  <span class="ldp-toc-item">CLI usage</span>
+                </div>
+                <div class="ldp-skel-toc">
+                  <span class="ldp-skel-bar" style="width: 78%"></span>
+                  <span class="ldp-skel-bar" style="width: 60%"></span>
+                </div>
+              </aside>
+            </div>
           </div>
+
+          <!-- Floating In-Preview Ask AI Dock (Hover or Click to Expand Input) -->
+          <div class="ldp-ai-dock" id="ldp-ai-dock">
+            <div class="ldp-ai-popover" id="ldp-ai-popover" aria-label="Preview AI assistant input">
+              <div class="ldp-ai-pop-head">
+                <span translate="no">Ask Kestrel AI</span>
+                <button type="button" class="ldp-ai-close" id="ldp-ai-close" aria-label="Close AI preview">×</button>
+              </div>
+              <div class="ldp-ai-chips">
+                <button type="button" class="ldp-ai-chip" data-ai-fill="How do I configure MCP?">Configure MCP</button>
+                <button type="button" class="ldp-ai-chip" data-ai-fill="Run an offline build">Offline build</button>
+              </div>
+              <div class="ldp-ai-input-row">
+                <input type="text" class="ldp-ai-input" id="ldp-ai-input" placeholder="Ask anything about Kestrel docs..." autocomplete="off" />
+                <span class="ldp-ai-send" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </span>
+              </div>
+            </div>
+            <button type="button" class="ldp-ai-fab" id="ldp-ai-fab" aria-expanded="false" aria-controls="ldp-ai-popover">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              <span translate="no">Ask AI</span>
+            </button>
+          </div>
+
+          <!-- In-Preview Search Modal (Confined Inside Preview Card) -->
+          <div class="ldp-search-overlay" id="ldp-search-modal" aria-hidden="true" role="dialog" aria-label="Preview documentation search">
+            <div class="ldp-search-dialog">
+              <div class="ldp-search-top">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="ldp-search-input" placeholder="Search Kestrel docs..." autocomplete="off" />
+                <button type="button" class="ldp-search-esc" id="ldp-search-close" aria-label="Close search">ESC</button>
+              </div>
+              <div class="ldp-search-results" id="ldp-search-results">
+                <button type="button" class="ldp-sr-item" data-ldp-jump="quickstart">
+                  <strong>Quick Start</strong>
+                  <span translate="no">/getting-started/quick-start</span>
+                </button>
+                <button type="button" class="ldp-sr-item" data-ldp-jump="mcp">
+                  <strong>MCP &amp; Agents</strong>
+                  <span translate="no">/getting-started/mcp</span>
+                </button>
+                <button type="button" class="ldp-sr-item" data-ldp-jump="search">
+                  <strong>Vector Search</strong>
+                  <span translate="no">/getting-started/vector-search</span>
+                </button>
+                <div class="ldp-sr-skel" aria-hidden="true">
+                  <span class="ldp-skel-bar" style="width: 44%"></span>
+                  <span class="ldp-skel-bar" style="width: 28%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ldp-bottom-fade" aria-hidden="true"></div>
         </div>
       </div>
     </div>
 
-    <!-- Adopters Horizon — uncomment once official brand logos are added
+    <!-- Adopters Horizon - uncomment once official brand logos are added
     <div class="adopter-strip" aria-label="Projects and teams building with docmd">
       <div class="logo-marquee">
         <div class="logo-marquee-track">
@@ -529,7 +657,7 @@ customHead: |
                   <p>Drop files into <code>docs/</code> to build routes and search.</p>
                   <div class="mock-callout-bar">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span><strong>Smart config</strong> — Tracks new locales automatically.</span>
+                    <span><strong>Smart config:</strong> Tracks new locales automatically.</span>
                   </div>
                 </div>
               </div>
@@ -1236,7 +1364,7 @@ customHead: |
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q2">Do I need a config file to start?</summary>
-            <div class="faq-answer" data-i18n-html="faq.a2">No. Run <code>npx @docmd/core dev</code> in any Markdown folder — navigation, themes, and search build automatically.</div>
+            <div class="faq-answer" data-i18n-html="faq.a2">No. Run <code>npx @docmd/core dev</code> in any Markdown folder. Navigation, themes, and search build automatically.</div>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q3">How do Cursor and Claude Code read my docs?</summary>
