@@ -363,12 +363,38 @@ function initAuthoringGrid() {
 function initMigrationPicker() {
   const tabs = Array.from(document.querySelectorAll('.mig-tab[data-mig]'));
   const panes = Array.from(document.querySelectorAll('.mig-stage-stack > .stage-pane'));
+  const cmdBtn = document.getElementById('mig-cmd-btn');
+  const cmdText = document.getElementById('mig-cmd-text');
+  const flagChips = Array.from(document.querySelectorAll('.mig-flag-chip[data-mig-flag]'));
   if (!tabs.length || !panes.length) return;
+
+  let activeSource = tabs[0].dataset.mig || 'docusaurus';
+  let modeOverride = null; // null | 'auto' | 'upgrade'
+  let dryRun = false;
+
+  function renderCmd() {
+    if (!cmdBtn || !cmdText) return;
+    const base = modeOverride
+      ? `npx @docmd/core migrate --${modeOverride}`
+      : `npx @docmd/core migrate --${activeSource}`;
+    const full = dryRun ? `${base} --dry-run` : base;
+    cmdBtn.dataset.cmd = full;
+    cmdBtn.setAttribute('aria-label', `Copy ${full}`);
+    cmdText.textContent = full;
+    flagChips.forEach((chip) => {
+      const flag = chip.dataset.migFlag;
+      const isOn = (flag === 'dry-run' && dryRun) || (flag === modeOverride);
+      chip.classList.toggle('is-on', isOn);
+      chip.setAttribute('aria-pressed', String(isOn));
+    });
+  }
 
   function select(idx, focusTab = false) {
     const curIdx = (idx + tabs.length) % tabs.length;
     const selected = tabs[curIdx];
-    const targetId = `mig-pane-${selected.dataset.mig}`;
+    activeSource = selected.dataset.mig || 'docusaurus';
+    modeOverride = null;
+    const targetId = `mig-pane-${activeSource}`;
     tabs.forEach((t, i) => {
       const cur = i === curIdx;
       t.classList.toggle('active', cur);
@@ -376,6 +402,7 @@ function initMigrationPicker() {
       t.setAttribute('tabindex', cur ? '0' : '-1');
     });
     panes.forEach((p) => p.classList.toggle('is-active', p.id === targetId));
+    renderCmd();
     if (focusTab) selected.focus();
   }
 
@@ -386,6 +413,20 @@ function initMigrationPicker() {
       else if (e.key === 'ArrowLeft') { e.preventDefault(); select(idx - 1, true); }
     });
   });
+
+  flagChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const flag = chip.dataset.migFlag;
+      if (flag === 'dry-run') {
+        dryRun = !dryRun;
+      } else if (flag === 'auto' || flag === 'upgrade') {
+        modeOverride = modeOverride === flag ? null : flag;
+      }
+      renderCmd();
+    });
+  });
+
+  renderCmd();
 }
 
 function initHomeLiveSearch() {

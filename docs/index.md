@@ -894,51 +894,179 @@ customHead: |
           <p class="migrate-desc" data-i18n="migrate.sub">Keep your Markdown files, assets, and URL structure intact.</p>
 
           <div class="migrate-tabs" role="tablist" aria-label="Source framework">
-            <button type="button" class="mig-tab active" id="mig-tab-docusaurus" role="tab" aria-selected="true" data-mig="docusaurus" translate="no">Docusaurus</button>
-            <button type="button" class="mig-tab" id="mig-tab-vitepress" role="tab" aria-selected="false" tabindex="-1" data-mig="vitepress" translate="no">VitePress</button>
-            <button type="button" class="mig-tab" id="mig-tab-mkdocs" role="tab" aria-selected="false" tabindex="-1" data-mig="mkdocs" translate="no">MkDocs</button>
-            <button type="button" class="mig-tab" id="mig-tab-starlight" role="tab" aria-selected="false" tabindex="-1" data-mig="starlight" translate="no">Starlight</button>
+            <button type="button" class="mig-tab active" id="mig-tab-docusaurus" role="tab" aria-selected="true" data-mig="docusaurus" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25C2A0" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.4 14.2c-.8.5-2.1.8-3.5.8-2.9 0-4.9-1.8-4.9-4.6 0-2.7 2-4.8 4.9-4.8 2.4 0 4.3 1.4 4.6 3.5h-2.3c-.3-.9-1.1-1.5-2.3-1.5-1.6 0-2.6 1.2-2.6 2.8s1 2.7 2.7 2.7c.9 0 1.6-.2 2-.5v-1.2h-2v-1.7h4.2v4.5z"/></svg>
+              <span>Docusaurus</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-mintlify" role="tab" aria-selected="false" tabindex="-1" data-mig="mintlify" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#18E299" d="M19.5 3.5C13.5 3.5 8.5 7 6.5 12.5c-.8 2.2-.8 4.4-.5 6.5 2.1.3 4.3.3 6.5-.5C18 16.5 21.5 11.5 21.5 5.5c0-.7-.1-1.4-.2-2-.6 0-1.2 0-1.8 0zm-9.2 12.2c2-2 4.3-4.3 7.2-6.2-2.9 2.9-5.2 5.2-6.2 7.2-.3-.3-.7-.7-1-1z"/></svg>
+              <span>Mintlify</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-gitbook" role="tab" aria-selected="false" tabindex="-1" data-mig="gitbook" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#3884FF" d="M4.5 5.5A2.5 2.5 0 0 1 7 3h11.5a1 1 0 0 1 1 1v14.5a1 1 0 0 1-1 1H7a2.5 2.5 0 0 1-2.5-2.5V5.5zm2.5-.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h10.5V5H7zm1.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+              <span>GitBook</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-mkdocs" role="tab" aria-selected="false" tabindex="-1" data-mig="mkdocs" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#526CFE" d="M3 5.5 12 2l9 3.5v13L12 22l-9-3.5v-13zm2.2 2v9.4L11 19.2V9.8L5.2 7.5zm13.6 0L13 9.8v9.4l5.8-2.3V7.5z"/></svg>
+              <span>MkDocs</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-vitepress" role="tab" aria-selected="false" tabindex="-1" data-mig="vitepress" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#646CFF" d="M13.6 2 4.5 13.4h6.1L9.6 22l9.9-12h-6.2L13.6 2z"/></svg>
+              <span>VitePress</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-starlight" role="tab" aria-selected="false" tabindex="-1" data-mig="starlight" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#A855F7" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z"/></svg>
+              <span>Starlight</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-nextra" role="tab" aria-selected="false" tabindex="-1" data-mig="nextra" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h4.2l8.1 11.4V4H20v16h-4.1L7.7 8.4V20H4V4z"/></svg>
+              <span>Nextra</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-fumadocs" role="tab" aria-selected="false" tabindex="-1" data-mig="fumadocs" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F97316" d="M12 2.5 3.5 7.4v9.2L12 21.5l8.5-4.9V7.4L12 2.5zm0 2.7 5.8 3.3-5.8 3.4-5.8-3.4L12 5.2zm-6.2 5.5 5.2 3v5.2l-5.2-3v-5.2zm12.4 0v5.2l-5.2 3v-5.2l5.2-3z"/></svg>
+              <span>Fumadocs</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-vocs" role="tab" aria-selected="false" tabindex="-1" data-mig="vocs" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#8B5CF6" d="M3.5 4.5h4.3L12 15.2 16.2 4.5h4.3L14 20h-4L3.5 4.5z"/></svg>
+              <span>Vocs</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-rspress" role="tab" aria-selected="false" tabindex="-1" data-mig="rspress" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F59E0B" d="M5 4h9a5 5 0 0 1 1.6 9.7L20 20h-4.5l-3.8-5.5H8.8V20H5V4zm3.8 3.4v4h4.7a2 2 0 1 0 0-4H8.8z"/></svg>
+              <span>Rspress</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-docsify" role="tab" aria-selected="false" tabindex="-1" data-mig="docsify" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#42B983" d="M5 3h8.5a6.5 6.5 0 0 1 0 13H9v5H5V3zm4 3.5v6h4.4a3 3 0 1 0 0-6H9z"/></svg>
+              <span>Docsify</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-mdbook" role="tab" aria-selected="false" tabindex="-1" data-mig="mdbook" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA580C" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18.5v-14zm2.5-.5a.5.5 0 0 0-.5.5V16a2.5 2.5 0 0 1 1.5-.5H18V4H6.5zm1 13.5a1 1 0 0 0 0 2H18v-2H7.5z"/></svg>
+              <span>mdBook</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-hugo" role="tab" aria-selected="false" tabindex="-1" data-mig="hugo" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF4088" d="M12 2 3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm-3.5 5.5h2.4v3.4h2.2V7.5h2.4v9h-2.4v-3.5h-2.2v3.5H8.5v-9z"/></svg>
+              <span>Hugo</span>
+            </button>
+            <button type="button" class="mig-tab" id="mig-tab-readme" role="tab" aria-selected="false" tabindex="-1" data-mig="readme" translate="no">
+              <svg class="mig-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#018EF5" d="M3 6.5A2.5 2.5 0 0 1 5.5 4H11a2 2 0 0 1 2 2v13.5c-.8-.6-1.9-1-3-1H5.5A2.5 2.5 0 0 1 3 16V6.5zm18 0A2.5 2.5 0 0 0 18.5 4H13a2 2 0 0 0-2 2v13.5c.8-.6 1.9-1 3-1h4.5A2.5 2.5 0 0 0 21 16V6.5z"/></svg>
+              <span>ReadMe</span>
+            </button>
           </div>
 
           <!-- Visual File-Mapping Mockup in Locked .stage-stack (0.0px Height Shift!) -->
           <div class="stage-stack mig-stage-stack">
             <div class="stage-pane is-active" id="mig-pane-docusaurus" role="tabpanel" aria-labelledby="mig-tab-docusaurus">
               <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>sidebars.js</code><span>→</span><code class="is-to">docmd.config.json</code></div>
-                <div class="mig-map-row"><code>:::tip / :::note</code><span>→</span><code class="is-to">::: callout</code></div>
-                <div class="mig-map-row"><code>static/*</code><span>→</span><code class="is-to">assets/*</code></div>
+                <div class="mig-map-row"><code>docusaurus.config.js</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>:::tip[Title] / sidebar_label</code><span>→</span><code class="is-to">::: callout / nav_title</code></div>
+                <div class="mig-map-row"><code>docs/*.mdx + static/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
               </div>
             </div>
-            <div class="stage-pane" id="mig-pane-vitepress" role="tabpanel" aria-labelledby="mig-tab-vitepress">
+            <div class="stage-pane" id="mig-pane-mintlify" role="tabpanel" aria-labelledby="mig-tab-mintlify">
               <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>.vitepress/config.mts</code><span>→</span><code class="is-to">docmd.config.json</code></div>
-                <div class="mig-map-row"><code>::: details / ::: tip</code><span>→</span><code class="is-to">::: collapsible / callout</code></div>
-                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">assets/*</code></div>
+                <div class="mig-map-row"><code>docs.json / mint.json</code><span>→</span><code class="is-to">docmd.config.js (nav + logo)</code></div>
+                <div class="mig-map-row"><code>&lt;Note&gt; / &lt;Check&gt; / &lt;CardGroup&gt;</code><span>→</span><code class="is-to">&lt;Callout&gt; / &lt;Cards&gt;</code></div>
+                <div class="mig-map-row"><code>*.mdx + logo/* + favicon</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-gitbook" role="tabpanel" aria-labelledby="mig-tab-gitbook">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>.gitbook.yaml + SUMMARY.md</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
+                <div class="mig-map-row"><code>{% hint style="info" %}</code><span>→</span><code class="is-to">::: callout info</code></div>
+                <div class="mig-map-row"><code>README.md + .gitbook/assets</code><span>→</span><code class="is-to">docs/index.md + static/</code></div>
               </div>
             </div>
             <div class="stage-pane" id="mig-pane-mkdocs" role="tabpanel" aria-labelledby="mig-tab-mkdocs">
               <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>mkdocs.yml (nav)</code><span>→</span><code class="is-to">docmd.config.json</code></div>
-                <div class="mig-map-row"><code>!!! note / === "Tab"</code><span>→</span><code class="is-to">::: callout / tabs</code></div>
-                <div class="mig-map-row"><code>docs/assets/*</code><span>→</span><code class="is-to">assets/*</code></div>
+                <div class="mig-map-row"><code>mkdocs.yml (nav + site_dir)</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>!!! note / ??? details</code><span>→</span><code class="is-to">::: callout / collapsible</code></div>
+                <div class="mig-map-row"><code>docs/*</code><span>→</span><code class="is-to">docs/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-vitepress" role="tabpanel" aria-labelledby="mig-tab-vitepress">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>.vitepress/config.mts</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>::: details / ::: tip</code><span>→</span><code class="is-to">::: collapsible / callout</code></div>
+                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
               </div>
             </div>
             <div class="stage-pane" id="mig-pane-starlight" role="tabpanel" aria-labelledby="mig-tab-starlight">
               <div class="mig-map" translate="no">
-                <div class="mig-map-row"><code>astro.config.mjs</code><span>→</span><code class="is-to">docmd.config.json</code></div>
-                <div class="mig-map-row"><code>&lt;Aside&gt; / &lt;Tabs&gt;</code><span>→</span><code class="is-to">::: callout / tabs</code></div>
-                <div class="mig-map-row"><code>src/content/docs/*</code><span>→</span><code class="is-to">docs/*</code></div>
+                <div class="mig-map-row"><code>astro.config.mjs</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>&lt;CardGrid&gt; / &lt;Aside&gt;</code><span>→</span><code class="is-to">&lt;Cards&gt; / &lt;Callout&gt;</code></div>
+                <div class="mig-map-row"><code>src/content/docs/* + public/</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-nextra" role="tabpanel" aria-labelledby="mig-tab-nextra">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>theme.config.tsx + _meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
+                <div class="mig-map-row"><code>pages/*.mdx / content/*</code><span>→</span><code class="is-to">docs/* (plugins.mdx)</code></div>
+                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-fumadocs" role="tabpanel" aria-labelledby="mig-tab-fumadocs">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>source.config.ts + meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
+                <div class="mig-map-row"><code>content/docs/*.mdx</code><span>→</span><code class="is-to">docs/* (plugins.mdx)</code></div>
+                <div class="mig-map-row"><code>public/*</code><span>→</span><code class="is-to">static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-vocs" role="tabpanel" aria-labelledby="mig-tab-vocs">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>vocs.config.ts</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>:::info / :::tip / :::warning</code><span>→</span><code class="is-to">::: callout</code></div>
+                <div class="mig-map-row"><code>docs/pages/* + public/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-rspress" role="tabpanel" aria-labelledby="mig-tab-rspress">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>rspress.config.ts + _meta.json</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
+                <div class="mig-map-row"><code>:::tip{title="..."}</code><span>→</span><code class="is-to">::: callout tip "..."</code></div>
+                <div class="mig-map-row"><code>docs/public/*</code><span>→</span><code class="is-to">static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-docsify" role="tabpanel" aria-labelledby="mig-tab-docsify">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>index.html + _sidebar.md</code><span>→</span><code class="is-to">docmd.config.js (nav)</code></div>
+                <div class="mig-map-row"><code>?&gt; / !&gt; blockquotes</code><span>→</span><code class="is-to">::: callout tip / warning</code></div>
+                <div class="mig-map-row"><code>README.md + *.md</code><span>→</span><code class="is-to">docs/index.md + docs/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-mdbook" role="tabpanel" aria-labelledby="mig-tab-mdbook">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>book.toml</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>src/SUMMARY.md</code><span>→</span><code class="is-to">navigation tree</code></div>
+                <div class="mig-map-row"><code>src/*.md</code><span>→</span><code class="is-to">docs/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-hugo" role="tabpanel" aria-labelledby="mig-tab-hugo">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>hugo.toml / config.toml</code><span>→</span><code class="is-to">docmd.config.js</code></div>
+                <div class="mig-map-row"><code>{{&lt; callout &gt;}} / _index.md</code><span>→</span><code class="is-to">::: callout / index.md</code></div>
+                <div class="mig-map-row"><code>content/docs/* + static/*</code><span>→</span><code class="is-to">docs/* + static/*</code></div>
+              </div>
+            </div>
+            <div class="stage-pane" id="mig-pane-readme" role="tabpanel" aria-labelledby="mig-tab-readme">
+              <div class="mig-map" translate="no">
+                <div class="mig-map-row"><code>_order.yaml + excerpt</code><span>→</span><code class="is-to">navigation + description</code></div>
+                <div class="mig-map-row"><code>&gt; 📘 / &gt; 🚧 / &gt; ❗️</code><span>→</span><code class="is-to">::: callout info/warn/danger</code></div>
+                <div class="mig-map-row"><code>docs/*.md</code><span>→</span><code class="is-to">docs/*</code></div>
               </div>
             </div>
           </div>
 
-          <button type="button" class="cmd-pill cmd-pill--wide" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate" aria-label="Copy npx @docmd/core migrate">
+          <button type="button" class="cmd-pill cmd-pill--wide" id="mig-cmd-btn" onclick="copyCmd(this)" data-cmd="npx @docmd/core migrate --docusaurus" aria-label="Copy npx @docmd/core migrate --docusaurus">
             <span class="cmd-prompt" aria-hidden="true">$</span>
-            <span class="cmd-text" translate="no">npx @docmd/core migrate</span>
+            <span class="cmd-text" id="mig-cmd-text" translate="no">npx @docmd/core migrate --docusaurus</span>
             <span class="copy-icon" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             </span>
           </button>
+
+          <div class="mig-flags" translate="no" aria-label="Migration CLI flags">
+            <button type="button" class="mig-flag-chip" data-mig-flag="auto"><code>--auto</code><span>detect</span></button>
+            <button type="button" class="mig-flag-chip" data-mig-flag="dry-run"><code>--dry-run</code><span>preview</span></button>
+            <button type="button" class="mig-flag-chip" data-mig-flag="upgrade"><code>--upgrade</code><span>config</span></button>
+          </div>
         </div>
 
         <div class="libs-card">
