@@ -2725,11 +2725,67 @@ code, pre, kbd { font-family: var(--mono); }
 
 /* Filetree preview */
 .cs-ft-list { list-style: none; margin: 0; padding: 8px 10px; font-family: var(--mono); font-size: 0.79rem; }
-.cs-ft-row { display: flex; align-items: center; gap: 7px; padding: 4px 8px; border-radius: 6px; color: var(--text-2); }
+.cs-ft-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; color: var(--text-2); }
 .cs-ft-row.is-hi { background: var(--accent-soft); color: var(--accent); font-weight: 580; }
 .cs-ft-row.l1 { padding-left: 24px; }
 .cs-ft-row.l2 { padding-left: 42px; }
+.cs-ft-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--text-4); }
+.cs-ft-ico.is-dir { color: var(--accent); }
+.cs-ft-row.is-hi .cs-ft-ico { color: var(--accent); }
 .cs-ft-note { margin-left: auto; font-family: var(--font); font-size: 0.72rem; color: var(--text-4); }
+
+/* Large Mermaid diagram preview */
+.cs-mermaid-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cs-mermaid-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+.cs-mermaid-zoom {
+  display: inline-flex;
+  gap: 4px;
+}
+.cs-mermaid-zoom span {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-3);
+  font-size: 0.69rem;
+}
+.cs-mermaid-canvas {
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.cs-mermaid-svg {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  display: block;
+}
+.cs-m-node { fill: var(--bg-subtle); stroke: var(--border-hover); stroke-width: 1.25; }
+.cs-m-node--hi { fill: var(--accent-soft); stroke: var(--accent-border); stroke-width: 1.5; }
+.cs-m-node--em { fill: var(--emerald-soft); stroke: var(--emerald-border); stroke-width: 1.3; }
+.cs-m-edge { stroke: var(--border-hover); stroke-width: 1.5; fill: none; }
+.cs-m-txt { font-family: var(--mono); font-size: 12px; font-weight: 540; fill: var(--text-2); }
+.cs-m-txt--hi { fill: var(--accent); font-weight: 620; }
+.cs-m-txt--em { fill: var(--emerald); font-weight: 580; }
+.cs-m-sub { font-family: var(--font); font-size: 10px; fill: var(--text-4); }
 
 /* Colors preview */
 .cs-colors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }

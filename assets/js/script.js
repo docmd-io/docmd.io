@@ -332,7 +332,10 @@ function initComponentStudio() {
     log: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
     embed: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
     tag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
-    thread: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+    thread: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    ftDir: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+    ftFile: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>',
+    ftCode: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg>'
   };
 
   const CATALOG = [
@@ -403,7 +406,7 @@ function initComponentStudio() {
     },
     {
       id: 'openapi', cat: 'code', isNew: true, icon: 'api',
-      title: 'OpenAPI & Try It', desc: 'REST explorer with Live or Mock requests.',
+      title: 'OpenAPI Explorer', desc: 'REST reference with interactive API console.',
       syntax: '::: openapi', docs: '/plugins/openapi',
       markdown: '---\nlayout: reference\n---\n\n::: openapi ./api/spec.yaml GET /v1/docs/search /:::',
       preview: () => `
@@ -411,7 +414,7 @@ function initComponentStudio() {
           <div class="cs-oa-bar">
             <span class="http-get">GET</span>
             <code style="font-family:var(--mono);font-size:0.8rem;">/v1/docs/search?q=offline</code>
-            <button type="button" class="cs-oa-run" data-cs-oa-run>Send (Mock)</button>
+            <button type="button" class="cs-oa-run" data-cs-oa-run>Send Request</button>
           </div>
           <div class="cs-oa-res" data-cs-oa-out>
             <div class="cs-oa-status">200 OK · Mock response · 0.4 ms</div>
@@ -428,12 +431,12 @@ function initComponentStudio() {
         <div class="cs-code-box">
           <div class="cs-diff-head"><strong>Workspace</strong><span style="color:var(--text-4);">filetree</span></div>
           <ul class="cs-ft-list">
-            <li class="cs-ft-row"><span>📁</span><span>docs/</span><span class="cs-ft-note">Markdown source</span></li>
-            <li class="cs-ft-row l1 is-hi"><span>📄</span><span>index.md</span><span class="cs-ft-note">Entry point</span></li>
-            <li class="cs-ft-row l1"><span>📁</span><span>containers/</span></li>
-            <li class="cs-ft-row l2"><span>📄</span><span>code-group.md</span></li>
-            <li class="cs-ft-row l1" style="color:var(--text-4);"><span>…</span><span>More pages</span></li>
-            <li class="cs-ft-row"><span>⚙️</span><span>docmd.config.json</span><span class="cs-ft-note">Manifest</span></li>
+            <li class="cs-ft-row"><span class="cs-ft-ico is-dir" aria-hidden="true">${ICONS.ftDir}</span><span>docs/</span><span class="cs-ft-note">Markdown source</span></li>
+            <li class="cs-ft-row l1 is-hi"><span class="cs-ft-ico" aria-hidden="true">${ICONS.ftFile}</span><span>index.md</span><span class="cs-ft-note">Entry point</span></li>
+            <li class="cs-ft-row l1"><span class="cs-ft-ico is-dir" aria-hidden="true">${ICONS.ftDir}</span><span>containers/</span></li>
+            <li class="cs-ft-row l2"><span class="cs-ft-ico" aria-hidden="true">${ICONS.ftFile}</span><span>code-group.md</span></li>
+            <li class="cs-ft-row l1" style="color:var(--text-4);"><span class="cs-ft-ico" aria-hidden="true">…</span><span>More pages</span></li>
+            <li class="cs-ft-row"><span class="cs-ft-ico" aria-hidden="true">${ICONS.ftCode}</span><span>docmd.config.json</span><span class="cs-ft-note">Manifest</span></li>
           </ul>
         </div>`
     },
@@ -523,7 +526,7 @@ function initComponentStudio() {
           <div class="cs-tile">
             <div class="cs-tile-top"><span class="cs-tile-ico">${ICONS.api}</span><span class="cs-tile-badge">Interactive</span></div>
             <h4>OpenAPI Reference</h4>
-            <p>Two-column endpoint docs with synced snippets and Try It requests.</p>
+            <p>Two-column endpoint docs with synced snippets and API console.</p>
             <span class="cs-tile-cta">Inspect OpenAPI -></span>
           </div>
         </div>`
@@ -591,31 +594,58 @@ function initComponentStudio() {
       id: 'cards', cat: 'layout', isNew: false, icon: 'grid',
       title: 'Cards & Grids', desc: 'Auto-balanced multi-column responsive grids.',
       syntax: '::: grids', docs: '/content/containers/grids',
-      markdown: '::: grids\n::: card "Rust Engine" icon:zap\nMulti-threaded Markdown compiler.\n:::\n::: card "Native RTL" icon:languages\nAutomatic layout mirroring across locales.\n:::\n:::',
+      markdown: '::: grids\n::: card "Rust & JS Engines" icon:zap\nMulti-threaded compiler with identical HTML parity.\n:::\n::: card "Balanced Rows" icon:layout-grid\nEqual-height rows with bottom-aligned CTAs.\n:::\n::: card "Zero Hydration" icon:gauge\nStatic semantic HTML with no framework bundle.\n:::\n::: card "Native Dark Mode" icon:moon\nPalette tokens adapt cleanly across themes.\n:::\n:::',
       preview: () => `
         <div class="cs-grid-2">
-          <div class="cs-card"><strong style="display:block;font-size:0.86rem;margin-bottom:4px;">Rust &amp; JS Engines</strong><p style="margin:0;font-size:0.79rem;color:var(--text-3);">Compile thousands of Markdown pages in seconds with identical HTML parity.</p></div>
-          <div class="cs-card"><strong style="display:block;font-size:0.86rem;margin-bottom:4px;">Balanced Row Heights</strong><p style="margin:0;font-size:0.79rem;color:var(--text-3);">Bottom CTAs and cards align automatically across equal-height grid rows.</p></div>
+          <div class="cs-card"><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">Rust &amp; JS Engines</strong><p style="margin:0;font-size:0.78rem;color:var(--text-3);">Compile thousands of Markdown pages in seconds with identical HTML parity.</p></div>
+          <div class="cs-card"><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">Balanced Row Heights</strong><p style="margin:0;font-size:0.78rem;color:var(--text-3);">Cards and bottom actions align automatically across equal-height grid rows.</p></div>
+          <div class="cs-card"><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">Zero Client Hydration</strong><p style="margin:0;font-size:0.78rem;color:var(--text-3);">Pure static HTML output with no runtime framework overhead on page load.</p></div>
+          <div class="cs-card"><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">Native Theme Palettes</strong><p style="margin:0;font-size:0.78rem;color:var(--text-3);">Switch accent palettes and light or dark appearance without writing CSS.</p></div>
         </div>`
     },
     {
       id: 'mermaid', cat: 'visual', isNew: false, icon: 'flow',
       title: 'Mermaid Diagrams', desc: 'Code-split flowcharts and architecture maps.',
       syntax: '::: mermaid', docs: '/content/containers/mermaid',
-      markdown: '```mermaid\ngraph LR\n  A[Markdown] --> B[docmd]\n  B --> C[HTML + MCP + OKF]\n```',
+      markdown: '```mermaid\ngraph LR\n  A[docs/*.md] --> B[docmd Engine]\n  B --> C[Static HTML]\n  B --> D[MCP & llms.txt]\n  B --> E[Offline Search]\n```',
       preview: () => `
-        <div class="cs-card" style="text-align:center;">
-          <svg class="mini-flow-svg" viewBox="0 0 340 62" fill="none" style="max-width:340px;margin:0 auto;">
-            <rect x="4" y="14" width="76" height="34" rx="7" class="mf-node"/>
-            <text x="42" y="35" text-anchor="middle" class="mf-txt">docs/*.md</text>
-            <path d="M 82 31 L 122 31" class="mf-edge"/>
-            <rect x="124" y="14" width="84" height="34" rx="7" class="mf-node mf-node--hi"/>
-            <text x="166" y="35" text-anchor="middle" class="mf-txt mf-txt--hi">docmd</text>
-            <path d="M 210 31 L 250 31" class="mf-edge"/>
-            <rect x="252" y="14" width="84" height="34" rx="7" class="mf-node"/>
-            <text x="294" y="35" text-anchor="middle" class="mf-txt">HTML + AI</text>
-          </svg>
-          <p style="margin:10px 0 0;font-size:0.77rem;color:var(--text-4);">Code-split diagram bundle loads only on pages containing diagrams.</p>
+        <div class="cs-mermaid-card">
+          <div class="cs-mermaid-bar">
+            <span>graph LR · architecture</span>
+            <span class="cs-mermaid-zoom" aria-hidden="true"><span>−</span><span>100%</span><span>+</span></span>
+          </div>
+          <div class="cs-mermaid-canvas">
+            <svg class="cs-mermaid-svg" viewBox="0 0 540 162" fill="none" role="img" aria-label="docmd architecture flowchart">
+              <defs>
+                <marker id="cs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <g style="color:var(--border-hover);">
+                <path d="M 124 81 L 178 81" class="cs-m-edge" marker-end="url(#cs-arrow)"/>
+                <path d="M 314 81 C 344 81, 344 30, 376 30" class="cs-m-edge" marker-end="url(#cs-arrow)"/>
+                <path d="M 314 81 L 376 81" class="cs-m-edge" marker-end="url(#cs-arrow)"/>
+                <path d="M 314 81 C 344 81, 344 132, 376 132" class="cs-m-edge" marker-end="url(#cs-arrow)"/>
+              </g>
+              <rect x="8" y="56" width="114" height="50" rx="9" class="cs-m-node"/>
+              <text x="65" y="79" text-anchor="middle" class="cs-m-txt">docs/*.md</text>
+              <text x="65" y="95" text-anchor="middle" class="cs-m-sub">Single source</text>
+
+              <rect x="182" y="52" width="132" height="58" rx="10" class="cs-m-node cs-m-node--hi"/>
+              <text x="248" y="78" text-anchor="middle" class="cs-m-txt cs-m-txt--hi">docmd Engine</text>
+              <text x="248" y="95" text-anchor="middle" class="cs-m-sub">Rust / JS build</text>
+
+              <rect x="380" y="10" width="152" height="40" rx="8" class="cs-m-node"/>
+              <text x="456" y="34" text-anchor="middle" class="cs-m-txt">Static HTML</text>
+
+              <rect x="380" y="61" width="152" height="40" rx="8" class="cs-m-node cs-m-node--em"/>
+              <text x="456" y="85" text-anchor="middle" class="cs-m-txt cs-m-txt--em">MCP &amp; llms.txt</text>
+
+              <rect x="380" y="112" width="152" height="40" rx="8" class="cs-m-node"/>
+              <text x="456" y="136" text-anchor="middle" class="cs-m-txt">Offline Search</text>
+            </svg>
+            <span style="font-size:0.74rem;color:var(--text-4);">Code-split diagram bundle loads only on pages containing diagrams.</span>
+          </div>
         </div>`
     },
     {
@@ -651,12 +681,12 @@ function initComponentStudio() {
       id: 'changelog', cat: 'layout', isNew: false, icon: 'log',
       title: 'Changelogs', desc: 'Dated version timelines with structured log entries.',
       syntax: '::: changelog', docs: '/content/containers/changelogs',
-      markdown: '::: changelog\n::: log "v0.11.0" date:"2026"\nNew editorial default template, color blocks, diff viewer, and Try It API client.\n:::\n:::',
+      markdown: '::: changelog\n::: log "v0.11.0" date:"2026"\nNew editorial default template, color blocks, diff viewer, and OpenAPI console.\n:::\n:::',
       preview: () => `
         <div class="cs-card">
           <div class="cs-log-row">
             <span class="cs-log-ver">v0.11.0</span>
-            <div class="cs-log-body"><strong>New Default Template &amp; Built-in Containers</strong><p>Added code groups, diff viewer, filetree, param schemas, colors, and OpenAPI Try It.</p></div>
+            <div class="cs-log-body"><strong>New Default Template &amp; Built-in Containers</strong><p>Added code groups, diff viewer, filetree, param schemas, colors, and OpenAPI console.</p></div>
           </div>
           <div class="cs-log-row">
             <span class="cs-log-ver">v0.10.3</span>
