@@ -867,5 +867,18 @@
   "legal.terms.s6.h": "6. Изменения условий",
   "legal.terms.s6.p": "Мы можем обновлять настоящие Условия в любое время, публикуя обновлённую дату на этой странице.",
   "legal.terms.s7.h": "7. Контакты",
-  "legal.terms.s7.p": "По всем вопросам обращайтесь через <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a>."
+  "legal.terms.s7.p": "По всем вопросам обращайтесь через <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a>.",
+  "components.heading": "Встроенные компоненты. Чистый Markdown.",
+  "components.sub": "Контейнеры, диаграммы, API-обозреватель и интерактивные виджеты готовы из коробки. Без JSX-импортов и лишнего рантайма.",
+  "components.link": "Все контейнеры",
+  "components.cat.all": "Все",
+  "components.cat.code": "Код и API",
+  "components.cat.layout": "Макет и карточки",
+  "components.cat.visual": "Визуал и медиа",
+  "components.cat.scale": "Масштаб и ревью",
+  "components.docsLink": "Документация",
+  "components.mode.preview": "Предпросмотр",
+  "components.mode.markdown": "Markdown",
+  "components.copy": "Копировать",
+  "components.footNote": "Каждый компонент компилируется в статический HTML и поддерживает псевдонимы VitePress и Docusaurus."
 }

@@ -878,5 +878,18 @@
   "legal.terms.s6.h": "6. 条款变更",
   "legal.terms.s6.p": "我们保留随时更新本条款的权利，变更将在本页公布并更新修订日期。",
   "legal.terms.s7.h": "7. 联系方式",
-  "legal.terms.s7.p": "如对本条款有任何疑问，欢迎通过 <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> 与我们联系。"
+  "legal.terms.s7.p": "如对本条款有任何疑问，欢迎通过 <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> 与我们联系。",
+  "components.heading": "内置组件，纯 Markdown 编写。",
+  "components.sub": "容器、图表、API 浏览器和交互组件开箱即用，无需 JSX 导入，也无运行时负担。",
+  "components.link": "浏览全部容器",
+  "components.cat.all": "全部",
+  "components.cat.code": "代码与 API",
+  "components.cat.layout": "布局与卡片",
+  "components.cat.visual": "视觉与媒体",
+  "components.cat.scale": "规模化与审阅",
+  "components.docsLink": "文档",
+  "components.mode.preview": "预览",
+  "components.mode.markdown": "Markdown",
+  "components.copy": "复制",
+  "components.footNote": "每个组件都会编译为静态 HTML，并原生兼容 VitePress 与 Docusaurus 容器别名。"
 }

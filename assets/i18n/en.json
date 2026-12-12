@@ -927,5 +927,18 @@
   "legal.terms.s6.h": "6. Modifications to Terms",
   "legal.terms.s6.p": "We reserve the right to modify or replace these Terms at any time. Changes will be posted to this page with an updated revision date.",
   "legal.terms.s7.h": "7. Contact Information",
-  "legal.terms.s7.p": "If you have any questions regarding these Terms, please reach out via <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a>."
+  "legal.terms.s7.p": "If you have any questions regarding these Terms, please reach out via <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a>.",
+  "components.heading": "Built-in components. Plain Markdown.",
+  "components.sub": "Containers, diagrams, API explorers, and interactive widgets ship ready to use. Zero JSX imports or runtime bloat.",
+  "components.link": "Browse all containers",
+  "components.cat.all": "All",
+  "components.cat.code": "Code & API",
+  "components.cat.layout": "Layout & Cards",
+  "components.cat.visual": "Visual & Media",
+  "components.cat.scale": "Scale & Review",
+  "components.docsLink": "Docs",
+  "components.mode.preview": "Preview",
+  "components.mode.markdown": "Markdown",
+  "components.copy": "Copy",
+  "components.footNote": "Every component compiles to static HTML and works with VitePress & Docusaurus aliases."
 }

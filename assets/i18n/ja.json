@@ -867,5 +867,18 @@
   "legal.terms.s6.h": "6. 規約の変更",
   "legal.terms.s6.p": "本規約は随時更新される場合があり、変更は本ページに更新日とともに掲示されます。",
   "legal.terms.s7.h": "7. お問い合わせ",
-  "legal.terms.s7.p": "本規約に関するご質問は <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> よりお問い合わせください。"
+  "legal.terms.s7.p": "本規約に関するご質問は <a href=\"https://github.com/orgs/docmd-io/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a> よりお問い合わせください。",
+  "components.heading": "組み込みコンポーネント。プレーンなMarkdownで。",
+  "components.sub": "コンテナ、図表、APIエクスプローラー、インタラクティブウィジェットを標準搭載。JSXインポートもランタイム負荷も不要です。",
+  "components.link": "すべてのコンテナを見る",
+  "components.cat.all": "すべて",
+  "components.cat.code": "コード & API",
+  "components.cat.layout": "レイアウト & カード",
+  "components.cat.visual": "ビジュアル & メディア",
+  "components.cat.scale": "スケール & レビュー",
+  "components.docsLink": "ドキュメント",
+  "components.mode.preview": "プレビュー",
+  "components.mode.markdown": "Markdown",
+  "components.copy": "コピー",
+  "components.footNote": "すべてのコンポーネントは静的HTMLにコンパイルされ、VitePress・Docusaurusの構文エイリアスにも対応します。"
 }

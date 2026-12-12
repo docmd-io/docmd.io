@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMarqueeToggle();
   initVerticalShowcase();
   initAgentTabs();
+  initComponentStudio();
   initAuthoringGrid();
   initMigrationPicker();
   initHomeLiveSearch();
@@ -298,6 +299,644 @@ function initAgentTabs() {
   setInterval(() => {
     if (!paused) selectTab(activeIdx + 1);
   }, 5400);
+}
+
+function initComponentStudio() {
+  const studio = document.getElementById('comp-studio');
+  const navEl = document.getElementById('comp-nav');
+  const viewport = document.getElementById('comp-viewport');
+  const syntaxPill = document.getElementById('comp-syntax-pill');
+  const docLink = document.getElementById('comp-doc-link');
+  const copyBtn = document.getElementById('comp-copy-btn');
+  const catBtns = document.querySelectorAll('.comp-cat-btn[data-comp-cat]');
+  const modeBtns = document.querySelectorAll('.comp-mode-btn[data-comp-mode]');
+  if (!studio || !navEl || !viewport) return;
+
+  const ICONS = {
+    code: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    diff: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v14"/><path d="M5 10h14"/><path d="M5 21h14"/></svg>',
+    api: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+    tree: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+    param: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="14" y1="12" y2="12"/><line x1="4" x2="18" y1="18" y2="18"/></svg>',
+    play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+    callout: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>',
+    tile: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>',
+    colors: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+    tabs: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 3v6"/></svg>',
+    acc: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+    steps: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="21" y1="6" y2="6"/><line x1="10" x2="21" y1="12" y2="12"/><line x1="10" x2="21" y1="18" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
+    grid: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
+    flow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="6" height="6" x="2" y="9" rx="1"/><rect width="6" height="6" x="16" y="4" rx="1"/><rect width="6" height="6" x="16" y="14" rx="1"/><path d="M8 12h4"/><path d="M12 7v10"/><path d="M12 7h4"/><path d="M12 17h4"/></svg>',
+    math: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>',
+    hero: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 10h6"/><path d="M6 14h4"/></svg>',
+    log: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>',
+    embed: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
+    tag: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
+    thread: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
+  };
+
+  const CATALOG = [
+    {
+      id: 'code-group', cat: 'code', isNew: true, icon: 'code',
+      title: 'Code Groups', desc: 'Synced code tabs remembered across pages.',
+      syntax: '::: code-group', docs: '/content/containers/code-group',
+      markdown: '::: code-group group:"install"\n```bash [npm]\nnpm install @docmd/core\n```\n```bash [pnpm]\npnpm add @docmd/core\n```\n```python [Python]\npip install docmd-sdk\n```\n:::',
+      preview: () => `
+        <div class="cs-stack">
+          <div class="cs-code-box" data-cs-sync="demo-pkg">
+            <div class="cs-code-tabs">
+              <button type="button" class="cs-tab-btn is-on" data-cs-tab="npm" data-cs-code="$ npm install @docmd/core">npm</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="pnpm" data-cs-code="$ pnpm add @docmd/core">pnpm</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="bun" data-cs-code="$ bun add @docmd/core">bun</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="py" data-cs-code="$ pip install docmd-sdk">Python</button>
+              <span class="cs-sync-tag">Synced</span>
+            </div>
+            <pre class="cs-code-pre" data-cs-out>$ npm install @docmd/core</pre>
+          </div>
+          <div class="cs-code-box" data-cs-sync="demo-pkg">
+            <div class="cs-code-tabs">
+              <button type="button" class="cs-tab-btn is-on" data-cs-tab="npm" data-cs-code="$ npx docmd dev">npm</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="pnpm" data-cs-code="$ pnpm exec docmd dev">pnpm</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="bun" data-cs-code="$ bunx docmd dev">bun</button>
+              <button type="button" class="cs-tab-btn" data-cs-tab="py" data-cs-code="$ docmd-sdk serve">Python</button>
+              <span class="cs-sync-tag">Follows above</span>
+            </div>
+            <pre class="cs-code-pre" data-cs-out>$ npx docmd dev</pre>
+          </div>
+        </div>`
+    },
+    {
+      id: 'diff', cat: 'code', isNew: true, icon: 'diff',
+      title: 'Diff Viewer', desc: 'Unified and split diffs from blocks or files.',
+      syntax: '::: diff', docs: '/content/containers/diff',
+      markdown: '::: diff title="docmd.config.json" view:unified\n```json [Before]\n{ "theme": { "name": "sky" } }\n```\n```json [After]\n{ "template": "default", "theme": { "palette": "ocean" } }\n```\n:::',
+      preview: () => `
+        <div class="cs-code-box" data-cs-diff>
+          <div class="cs-diff-head">
+            <strong>docmd.config.json</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="cs-diff-stats"><span class="cs-diff-add-num">+2</span><span class="cs-diff-del-num">-1</span></span>
+              <button type="button" class="cs-tab-btn is-on" data-cs-diff-mode="unified">Unified</button>
+              <button type="button" class="cs-tab-btn" data-cs-diff-mode="split">Split</button>
+            </div>
+          </div>
+          <div class="cs-diff-lines" data-cs-diff-pane="unified">
+            <div class="cs-diff-row"><span class="cs-diff-ln">1</span><span> </span><span>{</span></div>
+            <div class="cs-diff-row is-del"><span class="cs-diff-ln">2</span><span>-</span><span>  "theme": { "name": "sky" }</span></div>
+            <div class="cs-diff-row is-add"><span class="cs-diff-ln">2</span><span>+</span><span>  "template": "default",</span></div>
+            <div class="cs-diff-row is-add"><span class="cs-diff-ln">3</span><span>+</span><span>  "theme": { "palette": "ocean" }</span></div>
+            <div class="cs-diff-row"><span class="cs-diff-ln">4</span><span> </span><span>}</span></div>
+          </div>
+          <div class="cs-diff-lines cs-diff-split" data-cs-diff-pane="split" style="display:none;">
+            <div class="cs-diff-split-col">
+              <div class="cs-diff-row"><span class="cs-diff-ln">1</span><span> </span><span>{</span></div>
+              <div class="cs-diff-row is-del"><span class="cs-diff-ln">2</span><span>-</span><span>  "theme": { "name": "sky" }</span></div>
+              <div class="cs-diff-row"><span class="cs-diff-ln">3</span><span> </span><span>}</span></div>
+            </div>
+            <div class="cs-diff-split-col">
+              <div class="cs-diff-row"><span class="cs-diff-ln">1</span><span> </span><span>{</span></div>
+              <div class="cs-diff-row is-add"><span class="cs-diff-ln">2</span><span>+</span><span>  "template": "default",</span></div>
+              <div class="cs-diff-row is-add"><span class="cs-diff-ln">3</span><span>+</span><span>  "theme": { "palette": "ocean" }</span></div>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'openapi', cat: 'code', isNew: true, icon: 'api',
+      title: 'OpenAPI & Try It', desc: 'REST explorer with Live or Mock requests.',
+      syntax: '::: openapi', docs: '/plugins/openapi',
+      markdown: '---\nlayout: reference\n---\n\n::: openapi ./api/spec.yaml GET /v1/docs/search /:::',
+      preview: () => `
+        <div class="cs-code-box">
+          <div class="cs-oa-bar">
+            <span class="http-get">GET</span>
+            <code style="font-family:var(--mono);font-size:0.8rem;">/v1/docs/search?q=offline</code>
+            <button type="button" class="cs-oa-run" data-cs-oa-run>Send (Mock)</button>
+          </div>
+          <div class="cs-oa-res" data-cs-oa-out>
+            <div class="cs-oa-status">200 OK · Mock response · 0.4 ms</div>
+            <pre style="margin:0;white-space:pre-wrap;">{ "hits": [{ "title": "Offline Search", "score": 0.98 }] }</pre>
+          </div>
+        </div>`
+    },
+    {
+      id: 'filetree', cat: 'code', isNew: true, icon: 'tree',
+      title: 'Filetree', desc: 'Visual directory trees from Markdown lists.',
+      syntax: '::: filetree', docs: '/content/containers/filetree',
+      markdown: '::: filetree "Workspace"\n- docs/ # Markdown source\n  - **index.md** # Entry point\n  - containers/\n    - code-group.md\n  - ... # More pages\n- docmd.config.json\n:::',
+      preview: () => `
+        <div class="cs-code-box">
+          <div class="cs-diff-head"><strong>Workspace</strong><span style="color:var(--text-4);">filetree</span></div>
+          <ul class="cs-ft-list">
+            <li class="cs-ft-row"><span>📁</span><span>docs/</span><span class="cs-ft-note">Markdown source</span></li>
+            <li class="cs-ft-row l1 is-hi"><span>📄</span><span>index.md</span><span class="cs-ft-note">Entry point</span></li>
+            <li class="cs-ft-row l1"><span>📁</span><span>containers/</span></li>
+            <li class="cs-ft-row l2"><span>📄</span><span>code-group.md</span></li>
+            <li class="cs-ft-row l1" style="color:var(--text-4);"><span>…</span><span>More pages</span></li>
+            <li class="cs-ft-row"><span>⚙️</span><span>docmd.config.json</span><span class="cs-ft-note">Manifest</span></li>
+          </ul>
+        </div>`
+    },
+    {
+      id: 'param', cat: 'code', isNew: true, icon: 'param',
+      title: 'Parameters & Fields', desc: 'Nested API, CLI, and config option schemas.',
+      syntax: '::: param', docs: '/content/containers/param',
+      markdown: '::: param name="Authorization" type="string" required in="header"\nBearer API token.\n:::\n\n::: param name="timeoutMs" type="number" optional default="5000"\nMax request wait time.\n:::',
+      preview: () => `
+        <div class="cs-card">
+          <div class="cs-param-row">
+            <div class="cs-param-head">
+              <span class="cs-param-name">Authorization</span>
+              <span class="cs-pill">string</span>
+              <span class="cs-pill is-in">header</span>
+              <span class="cs-pill is-req">required</span>
+            </div>
+            <p class="cs-param-desc">Bearer API token formatted as <code>Bearer &lt;token&gt;</code>.</p>
+          </div>
+          <div class="cs-param-row">
+            <div class="cs-param-head">
+              <span class="cs-param-name">options</span>
+              <span class="cs-pill">object</span>
+              <span class="cs-pill">optional</span>
+            </div>
+            <div class="cs-param-nest">
+              <div class="cs-param-head">
+                <span class="cs-param-name">timeoutMs</span>
+                <span class="cs-pill">number</span>
+                <span class="cs-pill">default: 5000</span>
+              </div>
+              <p class="cs-param-desc">Maximum duration in milliseconds before aborting.</p>
+            </div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'playground', cat: 'code', isNew: false, icon: 'play',
+      title: 'Live Playground', desc: 'Interactive HTML, CSS, and JS sandboxes inline.',
+      syntax: '::: playground', docs: '/content/containers/playground',
+      markdown: '::: playground "Interactive Counter"\n```html\n<button id="c">Clicks: 0</button>\n```\n```js\nlet n = 0;\nc.onclick = () => c.textContent = "Clicks: " + (++n);\n```\n:::',
+      preview: () => `
+        <div class="cs-code-box">
+          <div class="cs-diff-head">
+            <strong>Interactive Counter</strong>
+            <span class="cs-tag is-green">Live Sandbox</span>
+          </div>
+          <div style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="font-size:0.83rem;color:var(--text-3);">Click the sandbox button to test live state:</span>
+            <button type="button" class="cs-btn-demo is-solid" style="border:none;cursor:pointer;" data-cs-counter="0">Clicks: 0</button>
+          </div>
+        </div>`
+    },
+    {
+      id: 'colors', cat: 'visual', isNew: true, icon: 'colors',
+      title: 'Color Blocks', desc: 'WCAG palette cards and compact copy pills.',
+      syntax: '::: colors', docs: '/content/containers/colors',
+      markdown: '::: colors\n#0369a1 "Ocean" "Primary links"\n#0d9488 "Teal" "Success states"\n#6366f1 "Indigo" "Controls"\n#f8fafc "Surface" "Canvas"\n:::',
+      preview: () => `
+        <div>
+          <div class="cs-colors-grid">
+            <button type="button" class="cs-color-btn" data-cs-copy-color="#0369a1"><span class="cs-color-chip" style="background:#0369a1;"><span class="cs-color-hint">Copy</span></span><span class="cs-color-meta"><strong>Ocean</strong><code>#0369a1</code></span></button>
+            <button type="button" class="cs-color-btn" data-cs-copy-color="#0d9488"><span class="cs-color-chip" style="background:#0d9488;"><span class="cs-color-hint">Copy</span></span><span class="cs-color-meta"><strong>Teal</strong><code>#0d9488</code></span></button>
+            <button type="button" class="cs-color-btn" data-cs-copy-color="#6366f1"><span class="cs-color-chip" style="background:#6366f1;"><span class="cs-color-hint">Copy</span></span><span class="cs-color-meta"><strong>Indigo</strong><code>#6366f1</code></span></button>
+            <button type="button" class="cs-color-btn" data-cs-copy-color="#f8fafc"><span class="cs-color-chip is-dark-ink" style="background:#f8fafc;"><span class="cs-color-hint">Copy</span></span><span class="cs-color-meta"><strong>Surface</strong><code>#f8fafc</code></span></button>
+          </div>
+          <div class="cs-colors-compact">
+            <button type="button" class="cs-color-pill" data-cs-copy-color="#0ea5e9"><i style="background:#0ea5e9;"></i><span>Sky</span><code>#0ea5e9</code></button>
+            <button type="button" class="cs-color-pill" data-cs-copy-color="#10b981"><i style="background:#10b981;"></i><span>Emerald</span><code>#10b981</code></button>
+            <button type="button" class="cs-color-pill" data-cs-copy-color="#f59e0b"><i style="background:#f59e0b;"></i><span>Amber</span><code>#f59e0b</code></button>
+          </div>
+        </div>`
+    },
+    {
+      id: 'tile', cat: 'layout', isNew: true, icon: 'tile',
+      title: 'Preview Tiles', desc: 'Icon or cover-banner links balanced in grids.',
+      syntax: '::: tile', docs: '/content/containers/tile',
+      markdown: '::: grids\n::: grid\n::: tile "Quick Start" url:"/start" icon:"rocket" badge:"Guide"\nCompile your first site in under 30 seconds.\n:::\n:::\n:::',
+      preview: () => `
+        <div class="cs-grid-2">
+          <div class="cs-tile">
+            <div class="cs-tile-top"><span class="cs-tile-ico">${ICONS.code}</span><span class="cs-tile-badge">New</span></div>
+            <h4>Synced Code Groups</h4>
+            <p>Tabs that remember language and package manager choices across pages.</p>
+            <span class="cs-tile-cta">Explore -></span>
+          </div>
+          <div class="cs-tile">
+            <div class="cs-tile-top"><span class="cs-tile-ico">${ICONS.api}</span><span class="cs-tile-badge">Interactive</span></div>
+            <h4>OpenAPI Reference</h4>
+            <p>Two-column endpoint docs with synced snippets and Try It requests.</p>
+            <span class="cs-tile-cta">Inspect OpenAPI -></span>
+          </div>
+        </div>`
+    },
+    {
+      id: 'callout', cat: 'layout', isNew: false, icon: 'callout',
+      title: 'Callouts', desc: 'Semantic tip, info, warning, and danger notices.',
+      syntax: '::: callout', docs: '/content/containers/callouts',
+      markdown: '::: callout tip "Zero-Config Aliases"\nVitePress and Docusaurus callouts (`:::tip`, `:::warning`) work out of the box.\n:::',
+      preview: () => `
+        <div class="cs-stack">
+          <div class="cs-callout is-tip"><strong>Tip · Zero-Config Aliases</strong><p>VitePress and Docusaurus syntax like <code>:::tip</code> and <code>:::warning</code> compiles cleanly with zero rewrites.</p></div>
+          <div class="cs-callout is-warn"><strong>Warning · Project Confinement</strong><p>File-backed diffs and playgrounds strictly confine reads inside your project root.</p></div>
+        </div>`
+    },
+    {
+      id: 'tabs', cat: 'layout', isNew: false, icon: 'tabs',
+      title: 'Synced Tabs', desc: 'Rich Markdown panes with optional cross-page sync.',
+      syntax: '::: tabs', docs: '/content/containers/tabs',
+      markdown: '::: tabs sync:"deploy"\n::: tab "Cloudflare"\nRun `docmd deploy --cloudflare`.\n:::\n::: tab "Vercel"\nRun `docmd deploy --vercel`.\n:::\n:::',
+      preview: () => `
+        <div class="cs-code-box" data-cs-sync="demo-tabs">
+          <div class="cs-code-tabs">
+            <button type="button" class="cs-tab-btn is-on" data-cs-tab="cf" data-cs-code="Generates wrangler.jsonc, site/_headers, and 301 _redirects automatically.">Cloudflare</button>
+            <button type="button" class="cs-tab-btn" data-cs-tab="vc" data-cs-code="Generates vercel.json with clean URLs, caching headers, and redirects.">Vercel</button>
+            <button type="button" class="cs-tab-btn" data-cs-tab="gh" data-cs-code="Generates .github/workflows/deploy.yml ready for GitHub Pages.">GitHub Pages</button>
+          </div>
+          <div style="padding:16px;font-size:0.83rem;color:var(--text-2);" data-cs-out>Generates wrangler.jsonc, site/_headers, and 301 _redirects automatically.</div>
+        </div>`
+    },
+    {
+      id: 'accordion', cat: 'layout', isNew: true, icon: 'acc',
+      title: 'Accordions', desc: 'Collapsible blocks and exclusive FAQ stacks.',
+      syntax: '::: accordion-group', docs: '/content/containers/collapsible',
+      markdown: '::: accordion-group exclusive\n::: accordion open "Does docmd ship React?"\nNo. Pages compile to plain semantic HTML.\n:::\n::: accordion "Can I use offline search?"\nYes, BM25 + Int8 vectors run 100% locally.\n:::\n:::',
+      preview: () => `
+        <div class="cs-acc-group" data-cs-acc-group>
+          <div class="cs-acc-item is-open">
+            <button type="button" class="cs-acc-btn" data-cs-acc-toggle><span>Does docmd ship a framework runtime?</span><span class="cs-acc-chev">▾</span></button>
+            <div class="cs-acc-body">No. Every page compiles to plain semantic HTML with zero hydration overhead.</div>
+          </div>
+          <div class="cs-acc-item">
+            <button type="button" class="cs-acc-btn" data-cs-acc-toggle><span>Can search work on air-gapped networks?</span><span class="cs-acc-chev">▾</span></button>
+            <div class="cs-acc-body">Yes. Offline BM25 + Int8 vector search runs directly in the browser with zero external API calls.</div>
+          </div>
+          <div class="cs-acc-item">
+            <button type="button" class="cs-acc-btn" data-cs-acc-toggle><span>Are keyboard shortcuts built in?</span><span class="cs-acc-chev">▾</span></button>
+            <div class="cs-acc-body">Press <code>?</code> on any docs page to open the shortcuts sheet (<code>⌘K</code>, <code>[</code>, <code>T</code>, <code>←/→</code>).</div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'steps', cat: 'layout', isNew: false, icon: 'steps',
+      title: 'Steps Timeline', desc: 'Numbered vertical walkthroughs with Markdown content.',
+      syntax: '::: steps', docs: '/content/containers/steps',
+      markdown: '::: steps\n::: step "Initialize"\nRun `npx @docmd/core init`.\n:::\n::: step "Write & Preview"\nAuthor Markdown with instant hot reload.\n:::\n::: step "Ship"\nDeploy static HTML + MCP + llms.txt.\n:::\n:::',
+      preview: () => `
+        <div class="cs-card cs-steps">
+          <div class="cs-step"><span class="cs-step-num">1</span><div><strong>Initialize</strong><p>Run <code>npx @docmd/core init</code> to scaffold your docs directory.</p></div></div>
+          <div class="cs-step"><span class="cs-step-num">2</span><div><strong>Write &amp; Preview</strong><p>Author plain Markdown with live hot reload and built-in containers.</p></div></div>
+          <div class="cs-step"><span class="cs-step-num">3</span><div><strong>Ship Every Surface</strong><p>Publish static HTML, <code>llms.txt</code>, OKF, and offline search in one build.</p></div></div>
+        </div>`
+    },
+    {
+      id: 'cards', cat: 'layout', isNew: false, icon: 'grid',
+      title: 'Cards & Grids', desc: 'Auto-balanced multi-column responsive grids.',
+      syntax: '::: grids', docs: '/content/containers/grids',
+      markdown: '::: grids\n::: card "Rust Engine" icon:zap\nMulti-threaded Markdown compiler.\n:::\n::: card "Native RTL" icon:languages\nAutomatic layout mirroring across locales.\n:::\n:::',
+      preview: () => `
+        <div class="cs-grid-2">
+          <div class="cs-card"><strong style="display:block;font-size:0.86rem;margin-bottom:4px;">Rust &amp; JS Engines</strong><p style="margin:0;font-size:0.79rem;color:var(--text-3);">Compile thousands of Markdown pages in seconds with identical HTML parity.</p></div>
+          <div class="cs-card"><strong style="display:block;font-size:0.86rem;margin-bottom:4px;">Balanced Row Heights</strong><p style="margin:0;font-size:0.79rem;color:var(--text-3);">Bottom CTAs and cards align automatically across equal-height grid rows.</p></div>
+        </div>`
+    },
+    {
+      id: 'mermaid', cat: 'visual', isNew: false, icon: 'flow',
+      title: 'Mermaid Diagrams', desc: 'Code-split flowcharts and architecture maps.',
+      syntax: '::: mermaid', docs: '/content/containers/mermaid',
+      markdown: '```mermaid\ngraph LR\n  A[Markdown] --> B[docmd]\n  B --> C[HTML + MCP + OKF]\n```',
+      preview: () => `
+        <div class="cs-card" style="text-align:center;">
+          <svg class="mini-flow-svg" viewBox="0 0 340 62" fill="none" style="max-width:340px;margin:0 auto;">
+            <rect x="4" y="14" width="76" height="34" rx="7" class="mf-node"/>
+            <text x="42" y="35" text-anchor="middle" class="mf-txt">docs/*.md</text>
+            <path d="M 82 31 L 122 31" class="mf-edge"/>
+            <rect x="124" y="14" width="84" height="34" rx="7" class="mf-node mf-node--hi"/>
+            <text x="166" y="35" text-anchor="middle" class="mf-txt mf-txt--hi">docmd</text>
+            <path d="M 210 31 L 250 31" class="mf-edge"/>
+            <rect x="252" y="14" width="84" height="34" rx="7" class="mf-node"/>
+            <text x="294" y="35" text-anchor="middle" class="mf-txt">HTML + AI</text>
+          </svg>
+          <p style="margin:10px 0 0;font-size:0.77rem;color:var(--text-4);">Code-split diagram bundle loads only on pages containing diagrams.</p>
+        </div>`
+    },
+    {
+      id: 'math', cat: 'visual', isNew: false, icon: 'math',
+      title: 'KaTeX Math', desc: 'Build-time equations with zero client JS overhead.',
+      syntax: '$$ ... $$', docs: '/plugins/math',
+      markdown: '$$\n\\text{score}(q, d) = \\alpha \\cdot \\text{BM25}(q, d) + (1 - \\alpha) \\cdot \\cos(\\vec{q}, \\vec{d})\n$$',
+      preview: () => `
+        <div class="cs-card" style="text-align:center;padding:24px;">
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:1.15rem;color:var(--text);letter-spacing:0.01em;">
+            score(<em>q</em>, <em>d</em>) = <em>α</em> · BM25(<em>q</em>, <em>d</em>) + (1 − <em>α</em>) · cos(<em>q</em>, <em>d</em>)
+          </div>
+          <div style="margin-top:10px;"><span class="cs-tag is-blue">Server-rendered at build time · 0 KB JS</span></div>
+        </div>`
+    },
+    {
+      id: 'hero', cat: 'layout', isNew: false, icon: 'hero',
+      title: 'Hero & Sliders', desc: 'Editorial landing headers with interactive slides.',
+      syntax: '::: hero', docs: '/content/containers/hero',
+      markdown: '::: hero "Ship docs faster" subtitle:"One Markdown source for humans and AI agents."\n::: button "Get Started" url:"/guide" /:::\n:::',
+      preview: () => `
+        <div class="cs-card" style="text-align:center;padding:24px 20px;background:linear-gradient(180deg,var(--accent-soft),var(--bg-elevated));">
+          <span class="cs-tag is-blue" style="margin-bottom:8px;display:inline-block;">v0.11</span>
+          <h4 style="margin:0 0 6px;font-size:1.15rem;color:var(--text);">One source. Every surface.</h4>
+          <p style="margin:0 0 14px;font-size:0.82rem;color:var(--text-3);">Compile plain Markdown into static HTML, offline search, and MCP tools.</p>
+          <div class="cs-btn-row" style="justify-content:center;">
+            <span class="cs-btn-demo is-solid">Get Started</span>
+            <span class="cs-btn-demo is-outline">Explore API</span>
+          </div>
+        </div>`
+    },
+    {
+      id: 'changelog', cat: 'layout', isNew: false, icon: 'log',
+      title: 'Changelogs', desc: 'Dated version timelines with structured log entries.',
+      syntax: '::: changelog', docs: '/content/containers/changelogs',
+      markdown: '::: changelog\n::: log "v0.11.0" date:"2026"\nNew editorial default template, color blocks, diff viewer, and Try It API client.\n:::\n:::',
+      preview: () => `
+        <div class="cs-card">
+          <div class="cs-log-row">
+            <span class="cs-log-ver">v0.11.0</span>
+            <div class="cs-log-body"><strong>New Default Template &amp; Built-in Containers</strong><p>Added code groups, diff viewer, filetree, param schemas, colors, and OpenAPI Try It.</p></div>
+          </div>
+          <div class="cs-log-row">
+            <span class="cs-log-ver">v0.10.3</span>
+            <div class="cs-log-body"><strong>Unified Migration Engine</strong><p>One-command migration from Mintlify, Fumadocs, Docusaurus, Starlight, and GitBook.</p></div>
+          </div>
+        </div>`
+    },
+    {
+      id: 'embed', cat: 'visual', isNew: false, icon: 'embed',
+      title: 'URL Embeds', desc: 'Zero-latency YouTube, Figma, and CodePen embeds.',
+      syntax: '::: embed', docs: '/content/containers/embed',
+      markdown: '::: embed "https://youtu.be/demo" title:"docmd 60-second walkthrough" /:::',
+      preview: () => `
+        <div class="cs-code-box">
+          <div style="aspect-ratio:16/7;background:linear-gradient(135deg,var(--accent-soft),var(--bg-subtle));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
+            <span style="width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;">▶</span>
+            <span style="font-size:0.82rem;font-weight:580;color:var(--text);">docmd 60-second walkthrough</span>
+            <span style="font-size:0.72rem;color:var(--text-4);">Powered by embed-lite · Zero iframe until clicked</span>
+          </div>
+        </div>`
+    },
+    {
+      id: 'buttons', cat: 'visual', isNew: false, icon: 'tag',
+      title: 'Buttons, Tags & Tooltips', desc: 'CTAs, semantic badges, and inline definitions.',
+      syntax: '::: button / ::: tag', docs: '/content/containers/buttons',
+      markdown: '::: button "Read Docs" url:"/guide" icon:book /:::\n::: tag "Stable" color:"green" /:::\n\nHover ::tooltip[OKF]{Open Knowledge Format bundle for AI agents}.',
+      preview: () => `
+        <div class="cs-card cs-stack" style="gap:14px;">
+          <div class="cs-btn-row">
+            <span class="cs-btn-demo is-solid">Read the Docs</span>
+            <span class="cs-btn-demo is-outline">API Reference</span>
+            <span class="cs-tag is-green">Stable</span>
+            <span class="cs-tag is-blue">v0.11</span>
+            <span class="cs-tag is-amber">Beta</span>
+          </div>
+          <p style="margin:0;font-size:0.83rem;color:var(--text-2);">
+            Hover or focus inline terms like
+            <span class="cs-tooltip-trigger" tabindex="0">OKF Bundle<span class="cs-tooltip-pop">Open Knowledge Format: structured JSON knowledge graph built automatically from Markdown.</span></span>
+            for instant glossary context.
+          </p>
+        </div>`
+    },
+    {
+      id: 'threads', cat: 'scale', isNew: false, icon: 'thread',
+      title: 'Threads, Workspaces & RTL', desc: 'Git-synced review comments, multi-project shells, and RTL.',
+      syntax: '::: threads / i18n', docs: '/plugins/threads',
+      markdown: '::: threads\n- [open] @mgks: Clarify offline search flag.\n:::\n\n// docmd.config.json: projects[] + i18n { dir: "rtl" }',
+      preview: () => `
+        <div class="cs-card cs-stack" style="gap:12px;">
+          <div class="visual-thread-pill">
+            <span class="vt-avatar">M</span>
+            <span class="vt-text">Clarify offline vector flag in deployment guide</span>
+            <button type="button" class="mini-resolve-btn is-resolved" data-cs-resolve aria-pressed="true">✓ Resolved</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="mini-tabs-bar">
+              <button type="button" class="mini-tab-btn is-on" data-cs-rtl="rtl">AR · RTL</button>
+              <button type="button" class="mini-tab-btn" data-cs-rtl="ltr">EN · LTR</button>
+            </div>
+            <span style="font-family:var(--mono);font-size:0.74rem;color:var(--text-3);" data-cs-rtl-label>dir="rtl" mirrored layout</span>
+          </div>
+          <div class="visual-rtl-frame is-rtl" data-cs-rtl-frame>
+            <div class="vrtl-side"><i></i><i class="is-hi"></i><i></i></div>
+            <div class="vrtl-body"><b>docs.docmd.io</b><span></span><span class="w70"></span></div>
+          </div>
+        </div>`
+    }
+  ];
+
+  let activeCat = 'all';
+  let activeId = CATALOG[0].id;
+  let activeMode = 'preview';
+
+  function getVisibleItems() {
+    return activeCat === 'all' ? CATALOG : CATALOG.filter((c) => c.cat === activeCat);
+  }
+
+  function renderNav() {
+    const items = getVisibleItems();
+    if (!items.some((c) => c.id === activeId) && items.length) {
+      activeId = items[0].id;
+    }
+    navEl.innerHTML = items.map((c) => {
+      const active = c.id === activeId;
+      const badge = c.isNew ? '<span class="comp-item-new">New</span>' : '';
+      return `<button type="button" class="comp-item${active ? ' is-active' : ''}" role="option" aria-selected="${active}" data-comp-id="${c.id}">` +
+        `<span class="comp-item-ico" aria-hidden="true">${ICONS[c.icon] || ICONS.code}</span>` +
+        `<span class="comp-item-copy">` +
+          `<span class="comp-item-title">${c.title}${badge}</span>` +
+          `<span class="comp-item-desc">${c.desc}</span>` +
+        `</span>` +
+      `</button>`;
+    }).join('');
+    const activeBtn = navEl.querySelector('.comp-item.is-active');
+    if (activeBtn && window.innerWidth <= 1024) {
+      activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  }
+
+  function escapeCode(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderStage() {
+    const item = CATALOG.find((c) => c.id === activeId) || CATALOG[0];
+    if (!item) return;
+    if (syntaxPill) syntaxPill.textContent = item.syntax;
+    if (docLink) {
+      docLink.href = `https://docs.docmd.io${item.docs}`;
+      docLink.setAttribute('data-docs-path', item.docs);
+    }
+    if (activeMode === 'markdown') {
+      viewport.innerHTML = `<pre class="comp-md-block comp-canvas" translate="no"><code>${escapeCode(item.markdown)}</code></pre>`;
+    } else {
+      viewport.innerHTML = `<div class="comp-canvas">${item.preview()}</div>`;
+    }
+  }
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.compCat || 'all';
+      catBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      renderNav();
+      renderStage();
+    });
+  });
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeMode = btn.dataset.compMode || 'preview';
+      modeBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
+      renderStage();
+    });
+  });
+
+  navEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('.comp-item[data-comp-id]');
+    if (!btn) return;
+    activeId = btn.dataset.compId;
+    renderNav();
+    renderStage();
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const item = CATALOG.find((c) => c.id === activeId);
+      if (!item) return;
+      const done = () => {
+        copyBtn.classList.add('is-copied');
+        const span = copyBtn.querySelector('span');
+        const prev = span ? span.textContent : 'Copy';
+        if (span) span.textContent = 'Copied';
+        setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
+          if (span) span.textContent = prev;
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(item.markdown).then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+  }
+
+  // Interactive event delegation inside live preview widgets
+  viewport.addEventListener('click', (e) => {
+    // 1. Synced code-group / tabs
+    const tabBtn = e.target.closest('[data-cs-tab]');
+    if (tabBtn) {
+      const tabKey = tabBtn.dataset.csTab;
+      const box = tabBtn.closest('[data-cs-sync]');
+      const syncKey = box?.dataset.csSync;
+      const scope = syncKey ? viewport.querySelectorAll(`[data-cs-sync="${syncKey}"]`) : [box];
+      scope.forEach((b) => {
+        if (!b) return;
+        const match = b.querySelector(`[data-cs-tab="${tabKey}"]`);
+        if (!match) return;
+        b.querySelectorAll('[data-cs-tab]').forEach((t) => t.classList.toggle('is-on', t === match));
+        const out = b.querySelector('[data-cs-out]');
+        if (out && match.dataset.csCode) out.textContent = match.dataset.csCode;
+      });
+      return;
+    }
+
+    // 2. Diff Unified/Split toggle
+    const diffBtn = e.target.closest('[data-cs-diff-mode]');
+    if (diffBtn) {
+      const mode = diffBtn.dataset.csDiffMode;
+      const box = diffBtn.closest('[data-cs-diff]');
+      if (box) {
+        box.querySelectorAll('[data-cs-diff-mode]').forEach((b) => b.classList.toggle('is-on', b === diffBtn));
+        box.querySelectorAll('[data-cs-diff-pane]').forEach((p) => {
+          p.style.display = p.dataset.csDiffPane === mode ? '' : 'none';
+        });
+      }
+      return;
+    }
+
+    // 3. OpenAPI Try It Mock
+    const oaBtn = e.target.closest('[data-cs-oa-run]');
+    if (oaBtn) {
+      const out = viewport.querySelector('[data-cs-oa-out]');
+      const ms = (0.3 + Math.random() * 0.4).toFixed(1);
+      if (out) {
+        out.innerHTML = `<div class="cs-oa-status">200 OK · Mock response · ${ms} ms</div><pre style="margin:0;white-space:pre-wrap;">{ "hits": [{ "title": "Offline Search", "score": 0.98 }, { "title": "MCP Server", "score": 0.94 }] }</pre>`;
+      }
+      return;
+    }
+
+    // 4. Playground Counter
+    const cntBtn = e.target.closest('[data-cs-counter]');
+    if (cntBtn) {
+      const next = (parseInt(cntBtn.dataset.csCounter || '0', 10) || 0) + 1;
+      cntBtn.dataset.csCounter = String(next);
+      cntBtn.textContent = `Clicks: ${next}`;
+      return;
+    }
+
+    // 5. Color block click-to-copy
+    const colorBtn = e.target.closest('[data-cs-copy-color]');
+    if (colorBtn) {
+      const val = colorBtn.dataset.csCopyColor;
+      const hint = colorBtn.querySelector('.cs-color-hint');
+      const done = () => {
+        colorBtn.classList.add('is-copied');
+        if (hint) hint.textContent = 'Copied';
+        setTimeout(() => {
+          colorBtn.classList.remove('is-copied');
+          if (hint) hint.textContent = 'Copy';
+        }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(done);
+      } else {
+        done();
+      }
+      return;
+    }
+
+    // 6. Exclusive Accordion Group
+    const accBtn = e.target.closest('[data-cs-acc-toggle]');
+    if (accBtn) {
+      const item = accBtn.closest('.cs-acc-item');
+      const group = accBtn.closest('[data-cs-acc-group]');
+      if (item && group) {
+        const wasOpen = item.classList.contains('is-open');
+        group.querySelectorAll('.cs-acc-item').forEach((el) => el.classList.remove('is-open'));
+        if (!wasOpen) item.classList.add('is-open');
+      }
+      return;
+    }
+
+    // 7. Thread resolve toggle
+    const resBtn = e.target.closest('[data-cs-resolve]');
+    if (resBtn) {
+      const on = resBtn.classList.toggle('is-resolved');
+      resBtn.setAttribute('aria-pressed', String(on));
+      resBtn.textContent = on ? '✓ Resolved' : 'Open';
+      return;
+    }
+
+    // 8. RTL direction toggle
+    const rtlBtn = e.target.closest('[data-cs-rtl]');
+    if (rtlBtn) {
+      const isRtl = rtlBtn.dataset.csRtl === 'rtl';
+      viewport.querySelectorAll('[data-cs-rtl]').forEach((b) => b.classList.toggle('is-on', b === rtlBtn));
+      const frame = viewport.querySelector('[data-cs-rtl-frame]');
+      const lbl = viewport.querySelector('[data-cs-rtl-label]');
+      if (frame) frame.classList.toggle('is-rtl', isRtl);
+      if (lbl) lbl.textContent = isRtl ? 'dir="rtl" mirrored layout' : 'dir="ltr" standard layout';
+    }
+  });
+
+  renderNav();
+  renderStage();
 }
 
 function initAuthoringGrid() {

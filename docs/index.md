@@ -751,146 +751,60 @@ customHead: |
     </div>
   </section>
 
-  <!-- 3. GRAPHICAL 3x2 COMPONENT BENTO (ZERO NESTED BORDERS, ZERO SHIFT) -->
-  <section class="section-block" aria-label="Built-in authoring capabilities">
+  <!-- 3. INTERACTIVE BUILT-IN COMPONENTS STUDIO (20 COMPONENTS, ZERO IMPORTS, ZERO SHIFT) -->
+  <section class="section-block" id="components" aria-label="Built-in Markdown components">
     <div class="container">
       <div class="section-head">
         <div>
-          <h2 class="section-h2" data-i18n="builtin.heading">Built-in components. Zero imports.</h2>
-          <p class="section-sub" data-i18n="builtin.sub">Author rich interactive layouts in plain Markdown without React boilerplate.</p>
+          <h2 class="section-h2" data-i18n="components.heading">Built-in components. Plain Markdown.</h2>
+          <p class="section-sub" data-i18n="components.sub">Containers, diagrams, API explorers, and interactive widgets ship ready to use. Zero JSX imports or runtime bloat.</p>
         </div>
-        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Browse plugins</a>
+        <a href="https://docs.docmd.io/content/containers/" data-docs-path="/content/containers/" class="text-arrow" data-i18n="components.link">Browse all containers</a>
       </div>
 
-      <div class="arch-grid">
-        <!-- Cell 1: Containers -->
-        <div class="arch-cell arch-cell--dots" id="cell-containers">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.containers.title">Markdown UI containers</h3>
-            <p data-i18n="bento.containers.sub">Synced tabs, callouts, steps, cards, and changelogs.</p>
-          </div>
-          <div class="cell-stage">
-            <div class="mini-tabs-bar" role="group" aria-label="Package manager tabs">
-              <button type="button" class="mini-tab-btn is-on" data-pkg-cmd="npx @docmd/core dev" translate="no">npm</button>
-              <button type="button" class="mini-tab-btn" data-pkg-cmd="pnpm dlx @docmd/core dev" translate="no">pnpm</button>
-              <button type="button" class="mini-tab-btn" data-pkg-cmd="bunx @docmd/core dev" translate="no">bun</button>
-            </div>
-            <div class="visual-cmd-strip"><code id="cell-pkg-code" translate="no">$ npx @docmd/core dev</code></div>
-            <div class="mini-steps-line" aria-hidden="true">
-              <span><b>1</b> <span data-i18n="bento.step1">Init</span></span><i></i><span><b>2</b> <span data-i18n="bento.step2">Write</span></span><i></i><span><b>3</b> <span data-i18n="bento.step3">Ship</span></span>
-            </div>
-          </div>
+      <div class="comp-cats" role="tablist" aria-label="Filter components by category">
+        <button type="button" class="comp-cat-btn is-active" data-comp-cat="all" role="tab" aria-selected="true" data-i18n="components.cat.all">All</button>
+        <button type="button" class="comp-cat-btn" data-comp-cat="code" role="tab" aria-selected="false" data-i18n="components.cat.code">Code &amp; API</button>
+        <button type="button" class="comp-cat-btn" data-comp-cat="layout" role="tab" aria-selected="false" data-i18n="components.cat.layout">Layout &amp; Cards</button>
+        <button type="button" class="comp-cat-btn" data-comp-cat="visual" role="tab" aria-selected="false" data-i18n="components.cat.visual">Visual &amp; Media</button>
+        <button type="button" class="comp-cat-btn" data-comp-cat="scale" role="tab" aria-selected="false" data-i18n="components.cat.scale">Scale &amp; Review</button>
+      </div>
+
+      <div class="comp-studio" id="comp-studio">
+        <!-- Left: Scannable Component Catalog -->
+        <div class="comp-nav-wrap">
+          <div class="comp-nav" id="comp-nav" role="listbox" aria-label="Built-in docmd components"></div>
         </div>
 
-        <!-- Cell 2: Diagrams & Math -->
-        <div class="arch-cell" id="cell-diagrams">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.tech.title">Diagrams &amp; server math</h3>
-            <p data-i18n="bento.tech.sub">Code-split Mermaid graphs and build-time KaTeX.</p>
-          </div>
-          <div class="cell-stage">
-            <svg class="mini-flow-svg" viewBox="0 0 280 44" fill="none" aria-hidden="true">
-              <rect x="2" y="8" width="68" height="28" rx="6" class="mf-node"/>
-              <text x="36" y="26" text-anchor="middle" class="mf-txt">.md</text>
-              <path d="M 72 22 L 104 22" class="mf-edge"/>
-              <rect x="106" y="8" width="68" height="28" rx="6" class="mf-node mf-node--hi"/>
-              <text x="140" y="26" text-anchor="middle" class="mf-txt mf-txt--hi">docmd</text>
-              <path d="M 176 22 L 208 22" class="mf-edge"/>
-              <rect x="210" y="8" width="68" height="28" rx="6" class="mf-node"/>
-              <text x="244" y="26" text-anchor="middle" class="mf-txt">HTML</text>
-            </svg>
-            <div class="visual-math-strip" translate="no">α · BM25 + (1 − α) · cos(θ)</div>
-          </div>
-        </div>
-
-        <!-- Cell 3: OpenAPI & MDX -->
-        <div class="arch-cell arch-cell--dots" id="cell-openapi">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.api.title">OpenAPI &amp; static MDX</h3>
-            <p data-i18n="bento.api.sub">Interactive REST explorers and build-time JSX.</p>
-          </div>
-          <div class="cell-stage">
-            <div class="visual-api-row">
-              <span class="http-get" translate="no">GET</span>
-              <code translate="no">/v1/docs/search</code>
-              <span class="api-ms">200 · 0.4 ms</span>
+        <!-- Right: Fixed-Height Live Interactive Preview / Markdown Stage -->
+        <div class="comp-stage">
+          <div class="comp-stage-bar">
+            <div class="comp-stage-meta">
+              <code class="comp-syntax-pill" id="comp-syntax-pill" translate="no">::: code-group</code>
+              <a href="https://docs.docmd.io/content/containers/code-group" id="comp-doc-link" class="comp-doc-link" target="_blank" rel="noopener">
+                <span data-i18n="components.docsLink">Docs</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
             </div>
-            <div class="visual-api-row">
-              <span class="http-post" translate="no">POST</span>
-              <code translate="no">/v1/ai/chat</code>
-              <span class="api-ms">200 · stream</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cell 4: Workspaces & Versions -->
-        <div class="arch-cell" id="cell-workspaces">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.scale.title">Workspaces &amp; versioning</h3>
-            <p data-i18n="bento.scale.sub">Multiple products and releases in one shell.</p>
-          </div>
-          <div class="cell-stage">
-            <div class="mini-ws-pills" role="group" aria-label="Workspace switcher">
-              <button type="button" class="mini-ws-btn is-on" data-ws="core" translate="no">Core</button>
-              <button type="button" class="mini-ws-btn" data-ws="search" translate="no">Search</button>
-              <button type="button" class="mini-ws-btn" data-ws="ai" translate="no">AI</button>
-              <button type="button" class="mini-ver-btn" id="cell-ver-btn" data-ver="v0.10" aria-label="Toggle version">
-                <span id="cell-ver-label" translate="no">v0.10</span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            <div class="comp-stage-controls">
+              <div class="comp-mode-seg" role="group" aria-label="Stage view mode">
+                <button type="button" class="comp-mode-btn is-on" data-comp-mode="preview" data-i18n="components.mode.preview">Preview</button>
+                <button type="button" class="comp-mode-btn" data-comp-mode="markdown" data-i18n="components.mode.markdown">Markdown</button>
+              </div>
+              <button type="button" class="comp-copy-btn" id="comp-copy-btn" aria-label="Copy Markdown snippet">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span data-i18n="components.copy">Copy</span>
               </button>
             </div>
-            <div class="visual-route-strip" id="cell-ws-route" translate="no">docs.docmd.io/v0.10/core/</div>
           </div>
-        </div>
 
-        <!-- Cell 5: Visual LTR <-> RTL Layout Mirror Mockup -->
-        <div class="arch-cell arch-cell--dots" id="cell-i18n">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.rtl.title">Localisation &amp; native RTL</h3>
-            <p data-i18n="bento.rtl.sub">Automatic layout mirroring across locales.</p>
-          </div>
-          <div class="cell-stage">
-            <div class="mini-tabs-bar" role="group" aria-label="Direction preview">
-              <button type="button" class="mini-tab-btn is-on" data-rtl-mode="rtl" translate="no">AR · RTL</button>
-              <button type="button" class="mini-tab-btn" data-rtl-mode="ltr" translate="no">EN · LTR</button>
-              <button type="button" class="mini-tab-btn" data-rtl-mode="ltr-zh" translate="no">中文</button>
-            </div>
-            <div class="visual-rtl-frame is-rtl" id="cell-rtl-frame" aria-hidden="true">
-              <div class="vrtl-side">
-                <i></i><i class="is-hi"></i><i></i>
-              </div>
-              <div class="vrtl-body">
-                <b id="cell-rtl-tag" translate="no">dir="rtl"</b>
-                <span></span><span class="w70"></span>
-              </div>
-            </div>
-          </div>
+          <div class="comp-viewport" id="comp-viewport" aria-live="polite"></div>
         </div>
+      </div>
 
-        <!-- Cell 6: Git-Synced Threads & CLI Add-ons -->
-        <div class="arch-cell" id="cell-threads">
-          <div class="arch-cell-copy">
-            <h3 data-i18n="bento.threads.title">Inline Threads &amp; add-ons</h3>
-            <p data-i18n="bento.threads.sub">Review discussions synced to Git plus CLI plugins.</p>
-          </div>
-          <div class="cell-stage">
-            <div class="visual-thread-pill">
-              <span class="vt-avatar" aria-hidden="true">M</span>
-              <span class="vt-text" data-i18n="bento.threads.sample">Clarify offline flag</span>
-              <button type="button" class="mini-resolve-btn is-resolved" id="cell-resolve-btn" aria-pressed="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span data-i18n="bento.threads.resolved">Resolved</span>
-              </button>
-            </div>
-            <button type="button" class="visual-cli-btn" onclick="copyCmd(this)" data-cmd="docmd add math pwa threads" aria-label="Copy docmd add math pwa threads">
-              <span class="cmd-prompt" aria-hidden="true">$</span>
-              <code translate="no">docmd add math pwa threads</code>
-              <span class="copy-icon" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              </span>
-            </button>
-          </div>
-        </div>
+      <div class="comp-foot-strip">
+        <span class="comp-foot-note" data-i18n="components.footNote">Every component compiles to static HTML and works with VitePress &amp; Docusaurus aliases.</span>
+        <a href="/plugins/" class="text-arrow" data-i18n="builtin.link">Browse plugins</a>
       </div>
     </div>
   </section>
