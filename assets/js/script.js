@@ -532,6 +532,65 @@ function initComponentStudio() {
         </div>`
     },
     {
+      id: 'blogs', cat: 'layout', isNew: true, icon: 'doc',
+      title: 'Blogs & Articles', desc: 'Filterable, paginated article grids and lists.',
+      syntax: '::: blogs', docs: '/content/containers/blogs',
+      markdown: '::: blogs view:grid limit:6 cols:2 filter:true /:::\n\n// Any page with `layout: article` or under `/blog/` is collected automatically.',
+      preview: () => `
+        <div class="cs-blogs-demo" data-cs-blogs-root>
+          <div class="cs-blogs-bar">
+            <div class="cs-blogs-chips" role="group" aria-label="Filter articles">
+              <button type="button" class="cs-blog-chip is-on" data-cs-blog-tag="all">All</button>
+              <button type="button" class="cs-blog-chip" data-cs-blog-tag="ai">AI</button>
+              <button type="button" class="cs-blog-chip" data-cs-blog-tag="release">Release</button>
+              <button type="button" class="cs-blog-chip" data-cs-blog-tag="eng">Engineering</button>
+            </div>
+            <div class="mini-tabs-bar">
+              <button type="button" class="mini-tab-btn is-on" data-cs-blog-view="grid">Grid</button>
+              <button type="button" class="mini-tab-btn" data-cs-blog-view="list">List</button>
+            </div>
+          </div>
+          <div class="cs-blogs-items is-grid" data-cs-blog-items>
+            <article class="cs-blog-card" data-cs-blog-tags="release,eng">
+              <div class="cs-blog-thumb is-a"><span>v0.11</span></div>
+              <div class="cs-blog-copy">
+                <div class="cs-blog-tags"><span>Release</span><span>Engineering</span></div>
+                <h4>Unified Page Layouts & Blogs</h4>
+                <p>Switch cleanly between doc, reference, article, landing, and blank layouts.</p>
+                <div class="cs-blog-meta">Dec 12 · 4 min read</div>
+              </div>
+            </article>
+            <article class="cs-blog-card" data-cs-blog-tags="ai">
+              <div class="cs-blog-thumb is-b"><span>OKF</span></div>
+              <div class="cs-blog-copy">
+                <div class="cs-blog-tags"><span>AI</span></div>
+                <h4>Compiling Knowledge Bundles</h4>
+                <p>Ship structured OKF concepts and MCP tools alongside static HTML docs.</p>
+                <div class="cs-blog-meta">Dec 6 · 5 min read</div>
+              </div>
+            </article>
+            <article class="cs-blog-card" data-cs-blog-tags="eng,ai">
+              <div class="cs-blog-thumb is-c"><span>BM25</span></div>
+              <div class="cs-blog-copy">
+                <div class="cs-blog-tags"><span>Engineering</span><span>AI</span></div>
+                <h4>Zero-Server Hybrid Search</h4>
+                <p>Combine lexical search with local vector ranking directly in the browser.</p>
+                <div class="cs-blog-meta">Nov 26 · 6 min read</div>
+              </div>
+            </article>
+            <article class="cs-blog-card" data-cs-blog-tags="release">
+              <div class="cs-blog-thumb is-d"><span>API</span></div>
+              <div class="cs-blog-copy">
+                <div class="cs-blog-tags"><span>Release</span></div>
+                <h4>Interactive OpenAPI Console</h4>
+                <p>Live fetch and automatic mock responses synthesized from your spec.</p>
+                <div class="cs-blog-meta">Nov 18 · 3 min read</div>
+              </div>
+            </article>
+          </div>
+        </div>`
+    },
+    {
       id: 'callout', cat: 'layout', isNew: false, icon: 'callout',
       title: 'Callouts', desc: 'Semantic tip, info, warning, and danger notices.',
       syntax: '::: callout', docs: '/content/containers/callouts',
@@ -962,6 +1021,35 @@ function initComponentStudio() {
       const lbl = viewport.querySelector('[data-cs-rtl-label]');
       if (frame) frame.classList.toggle('is-rtl', isRtl);
       if (lbl) lbl.textContent = isRtl ? 'dir="rtl" mirrored layout' : 'dir="ltr" standard layout';
+      return;
+    }
+
+    // 9. Blogs demo: tag filter + Grid/List toggle
+    const blogChip = e.target.closest('[data-cs-blog-tag]');
+    if (blogChip) {
+      const root = blogChip.closest('[data-cs-blogs-root]');
+      if (root) {
+        const tag = blogChip.dataset.csBlogTag;
+        root.querySelectorAll('[data-cs-blog-tag]').forEach((b) => b.classList.toggle('is-on', b === blogChip));
+        root.querySelectorAll('[data-cs-blog-tags]').forEach((card) => {
+          const tags = (card.dataset.csBlogTags || '').split(',');
+          card.hidden = tag !== 'all' && !tags.includes(tag);
+        });
+      }
+      return;
+    }
+    const blogViewBtn = e.target.closest('[data-cs-blog-view]');
+    if (blogViewBtn) {
+      const root = blogViewBtn.closest('[data-cs-blogs-root]');
+      if (root) {
+        const view = blogViewBtn.dataset.csBlogView;
+        root.querySelectorAll('[data-cs-blog-view]').forEach((b) => b.classList.toggle('is-on', b === blogViewBtn));
+        const itemsWrap = root.querySelector('[data-cs-blog-items]');
+        if (itemsWrap) {
+          itemsWrap.classList.toggle('is-grid', view === 'grid');
+          itemsWrap.classList.toggle('is-list', view === 'list');
+        }
+      }
     }
   });
 

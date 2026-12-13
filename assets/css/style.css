@@ -4393,3 +4393,26 @@ code, pre, kbd { font-family: var(--mono); }
   .closing-panel { padding: 32px 24px; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Component Studio: ::: blogs interactive demo */
+.cs-blogs-demo { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.cs-blogs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cs-blogs-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-blog-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-3); font-size: 0.74rem; font-weight: 550; cursor: pointer; transition: all 140ms ease; }
+.cs-blog-chip:hover { color: var(--text); border-color: var(--accent); }
+.cs-blog-chip.is-on { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+.cs-blogs-items.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cs-blogs-items.is-list { display: flex; flex-direction: column; gap: 8px; }
+.cs-blog-card { display: flex; flex-direction: column; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; transition: border-color 140ms ease; }
+.cs-blog-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.cs-blog-card[hidden] { display: none !important; }
+.cs-blog-thumb { height: 52px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--accent); background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px); background-size: 10px 10px; background-color: color-mix(in srgb, var(--accent) 5%, var(--surface)); border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+.cs-blogs-items.is-list .cs-blog-card { flex-direction: row; align-items: center; }
+.cs-blogs-items.is-list .cs-blog-thumb { width: 64px; height: 100%; min-height: 74px; flex-shrink: 0; border-bottom: none; border-right: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+.cs-blog-copy { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.cs-blog-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.cs-blog-tags span { padding: 1px 6px; border-radius: 999px; font-size: 0.64rem; font-weight: 600; background: color-mix(in srgb, var(--accent) 11%, transparent); color: var(--accent); }
+.cs-blog-copy h4 { margin: 0; font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+.cs-blog-copy p { margin: 0; font-size: 0.74rem; line-height: 1.45; color: var(--text-3); }
+.cs-blog-meta { margin-top: auto; padding-top: 4px; font-size: 0.68rem; color: var(--text-3); }
+@media (max-width: 640px) { .cs-blogs-items.is-grid { grid-template-columns: 1fr; } }
