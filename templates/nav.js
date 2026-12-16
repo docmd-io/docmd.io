@@ -7,7 +7,7 @@ module.exports = `<header class="site-header" id="site-header">
         </span>
         <span class="nav-logo-word" translate="no">docmd</span>
       </a>
-      <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.10.3-beta.0">v0.10.3-beta.0</a>
+      <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0-beta.0">v0.11.0-beta.0</a>
     </div>
 
     <nav class="nav-center" aria-label="Primary">

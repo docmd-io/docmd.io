@@ -100,7 +100,7 @@ async function fetchVersion(pkg) {
 function updateNavVersionBadge(filePath, version) {
   if (!version || !fs.existsSync(filePath)) return;
   let content = fs.readFileSync(filePath, 'utf-8');
-  const slug = version.replace(/\./g, '-');
+  const slug = version.replace(/-.*$/, '').replace(/\./g, '-');
   const badgeRe = /<a href="https:\/\/docs\.docmd\.io\/release-notes\/[^"]*" class="nav-version-badge" translate="no" aria-label="Release notes [^"]*">v[^<]+<\/a>/g;
   const replacement = `<a href="https://docs.docmd.io/release-notes/${slug}" class="nav-version-badge" translate="no" aria-label="Release notes v${version}">v${version}</a>`;
   const next = content.replace(badgeRe, replacement);
