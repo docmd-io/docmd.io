@@ -1169,7 +1169,7 @@ function initLiveVersionBadge() {
   const applyVersion = (ver) => {
     if (!ver) return;
     const clean = String(ver).replace(/^v/, '');
-    const slug = clean.replace(/\./g, '-');
+    const slug = clean.replace(/-.*$/, '').replace(/\./g, '-');
     badges.forEach((el) => {
       el.textContent = `v${clean}`;
       el.setAttribute('aria-label', `docmd version ${clean} release notes`);
