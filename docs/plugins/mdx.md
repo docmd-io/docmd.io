@@ -75,7 +75,7 @@ customHead: |
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               </span>
               <span>
-                <strong data-i18n="nav.editor">Live Playground</strong>
+                <strong data-i18n="nav.editor">Live Editor</strong>
                 <small data-i18n="nav.editorDesc">Test Markdown &amp; containers in browser</small>
               </span>
             </a>
@@ -84,7 +84,7 @@ customHead: |
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
               </span>
               <span>
-                <strong data-i18n="nav.cloud">docmd Cloud</strong>
+                <strong data-i18n="nav.cloud">Cloud Relay</strong>
                 <small data-i18n="nav.cloudDesc">Encrypted BYOK relay for static hosts</small>
               </span>
             </a>
@@ -96,6 +96,7 @@ customHead: |
               <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
               <a href="https://docs.docmd.io/lite-hl/" target="_blank" rel="noopener" translate="no">lite-hl</a>
               <a href="https://docs.docmd.io/lite-mdx/" target="_blank" rel="noopener" translate="no">lite-mdx</a>
+              <a href="https://docs.docmd.io/lite-audit/" target="_blank" rel="noopener" translate="no">lite-audit</a>
               <a href="https://docs.docmd.io/embed-lite/" target="_blank" rel="noopener" translate="no">embed-lite</a>
               <a href="https://docs.docmd.io/aiplug/" target="_blank" rel="noopener" translate="no">aiplug</a>
             </div>
@@ -148,7 +149,7 @@ customHead: |
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle colour theme">
         <span class="theme-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></span>
       </button>
-      <a href="https://cloud.docmd.io/#early-access" class="nav-cloud-link" target="_blank" rel="noopener" data-i18n="nav.cloudShort">Cloud</a>
+      <a href="https://cloud.docmd.io/" class="nav-cloud-link" target="_blank" rel="noopener" data-i18n="nav.cloudShort">Sign up</a>
       <a href="https://docs.docmd.io/getting-started/quick-start" class="nav-cta-btn" data-i18n="hero.cta">Get started</a>
       <button class="nav-dropdown-toggle" type="button" aria-label="Open menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -164,8 +165,8 @@ customHead: |
     <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
     <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
     <span class="nav-divider"></span>
-    <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Playground</a>
-    <a href="https://cloud.docmd.io/#early-access" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">docmd Cloud</a>
+    <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
+    <a href="https://cloud.docmd.io/" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Sign up for Cloud Relay</a>
   </div>
 </header>
 

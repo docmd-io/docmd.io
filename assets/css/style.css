@@ -344,14 +344,26 @@ code, pre, kbd { font-family: var(--mono); }
 .icon-btn:hover { color: var(--text); background: var(--bg-subtle); }
 
 .nav-cloud-link {
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: var(--text-3);
-  padding: 6px 10px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  margin-left: 4px;
+  border-radius: 7px;
+  font-size: 0.83rem;
+  font-weight: 560;
+  color: var(--text);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-cloud-link:hover { color: var(--text); background: var(--bg-subtle); }
+.nav-cloud-link:hover {
+  color: var(--text);
+  border-color: var(--text-3);
+  background: var(--bg);
+}
 
 .nav-cta-btn {
   display: inline-flex;
