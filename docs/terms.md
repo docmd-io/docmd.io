@@ -22,17 +22,14 @@ customHead: |
   <meta property="og:site_name" content="docmd">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 <header class="site-header" id="site-header">
   <div class="container site-header-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
-        <span class="nav-logo-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-        </span>
-        <span class="nav-logo-word" translate="no">docmd</span>
+        <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
       </a>
       <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0-beta.3">v0.11.0-beta.3</a>
     </div>
@@ -222,10 +219,7 @@ customHead: |
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="nav-logo" aria-label="docmd">
-          <span class="nav-logo-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-          </span>
-          <span class="nav-logo-word" translate="no">docmd</span>
+          <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
         </a>
         <p class="footer-tagline" data-i18n="footer.tagline">Open-source documentation compiler for humans and machines.</p>
         <div class="footer-socials">

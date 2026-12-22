@@ -812,7 +812,7 @@
   "chart.leg.no": "Нет",
   "chart.cov.r1": "Офлайн-векторный семантический поиск",
   "chart.cov.r2": "Локальный MCP-сервер, llms.txt и OKF",
-  "chart.cov.r3": "Без конфига и офлайн-сборки file://",
+  "chart.cov.r3": "Без конфига, блог и RSS, офлайн-сборки file://",
   "chart.cov.r4": "Лицензия MIT и свободный self-hosting",
   "migrate.count": "20 платформ",
   "migrate.flag.auto": "авто",
@@ -880,5 +880,6 @@
   "components.mode.preview": "Предпросмотр",
   "components.mode.markdown": "Markdown",
   "components.copy": "Копировать",
-  "components.footNote": "Каждый компонент компилируется в статический HTML и поддерживает псевдонимы VitePress и Docusaurus."
+  "components.footNote": "Каждый компонент компилируется в статический HTML и поддерживает псевдонимы VitePress и Docusaurus.",
+  "chart.cov.r5": "Встроенный аудит безопасности (lite-audit) и AI skills"
 }

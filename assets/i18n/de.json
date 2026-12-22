@@ -824,7 +824,7 @@
   "chart.leg.no": "Nicht vorhanden",
   "chart.cov.r1": "Semantische Offline-Vektorsuche",
   "chart.cov.r2": "Lokaler MCP-Server, llms.txt & OKF",
-  "chart.cov.r3": "Zero-Config & file:// Offline-Builds",
+  "chart.cov.r3": "Zero-Config, Blog & RSS und file:// Offline-Builds",
   "chart.cov.r4": "MIT-Lizenz & freies Self-Hosting",
   "migrate.count": "20 Plattformen",
   "migrate.flag.auto": "erkennen",
@@ -891,5 +891,6 @@
   "components.mode.preview": "Vorschau",
   "components.mode.markdown": "Markdown",
   "components.copy": "Kopieren",
-  "components.footNote": "Jede Komponente kompiliert zu statischem HTML und unterstützt VitePress- & Docusaurus-Aliase."
+  "components.footNote": "Jede Komponente kompiliert zu statischem HTML und unterstützt VitePress- & Docusaurus-Aliase.",
+  "chart.cov.r5": "Integrierter Sicherheits-Doctor (lite-audit) & KI-Skills"
 }

@@ -25,17 +25,14 @@ customHead: |
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"docmd Plugins - Built-in Markdown Docs Capabilities & CLI Plugins","url":"https://docmd.io/plugins/","description":"Official docmd plugins for offline vector search, AI assistant, llms.txt, OKF graph, OpenAPI, MDX, Mermaid, KaTeX, PWA, and inline threads. MIT licensed.","mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"Search","url":"https://docmd.io/plugins/search/"},{"@type":"ListItem","position":2,"name":"MDX Components","url":"https://docmd.io/plugins/mdx/"},{"@type":"ListItem","position":3,"name":"AI Chat","url":"https://docmd.io/plugins/ai/"},{"@type":"ListItem","position":4,"name":"OpenAPI","url":"https://docmd.io/plugins/openapi/"},{"@type":"ListItem","position":5,"name":"Playground","url":"https://docmd.io/plugins/playground/"},{"@type":"ListItem","position":6,"name":"Mermaid","url":"https://docmd.io/plugins/mermaid/"},{"@type":"ListItem","position":7,"name":"Git","url":"https://docmd.io/plugins/git/"},{"@type":"ListItem","position":8,"name":"SEO","url":"https://docmd.io/plugins/seo/"},{"@type":"ListItem","position":9,"name":"Sitemap","url":"https://docmd.io/plugins/sitemap/"},{"@type":"ListItem","position":10,"name":"Analytics","url":"https://docmd.io/plugins/analytics/"},{"@type":"ListItem","position":11,"name":"LLMs","url":"https://docmd.io/plugins/llms/"},{"@type":"ListItem","position":12,"name":"OKF","url":"https://docmd.io/plugins/okf/"},{"@type":"ListItem","position":13,"name":"Iconify Icons","url":"https://docmd.io/plugins/iconify/"},{"@type":"ListItem","position":14,"name":"Math","url":"https://docmd.io/plugins/math/"},{"@type":"ListItem","position":15,"name":"PWA","url":"https://docmd.io/plugins/pwa/"},{"@type":"ListItem","position":16,"name":"Threads","url":"https://docmd.io/plugins/threads/"}]}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 <header class="site-header" id="site-header">
   <div class="container site-header-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
-        <span class="nav-logo-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-        </span>
-        <span class="nav-logo-word" translate="no">docmd</span>
+        <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
       </a>
       <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0-beta.3">v0.11.0-beta.3</a>
     </div>
@@ -482,10 +479,7 @@ customHead: |
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="nav-logo" aria-label="docmd">
-          <span class="nav-logo-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-          </span>
-          <span class="nav-logo-word" translate="no">docmd</span>
+          <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
         </a>
         <p class="footer-tagline" data-i18n="footer.tagline">Open-source Markdown documentation compiler.</p>
         <div class="footer-socials">

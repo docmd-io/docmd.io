@@ -823,7 +823,7 @@
   "chart.leg.no": "无",
   "chart.cov.r1": "离线语义向量搜索",
   "chart.cov.r2": "本地 MCP 服务、llms.txt 与 OKF",
-  "chart.cov.r3": "零配置与 file:// 离线构建",
+  "chart.cov.r3": "零配置、博客与 RSS 及 file:// 离线构建",
   "chart.cov.r4": "MIT 开源许可与自由自托管",
   "migrate.count": "支持 20 款工具",
   "migrate.flag.auto": "自动检测",
@@ -891,5 +891,6 @@
   "components.mode.preview": "预览",
   "components.mode.markdown": "Markdown",
   "components.copy": "复制",
-  "components.footNote": "每个组件都会编译为静态 HTML，并原生兼容 VitePress 与 Docusaurus 容器别名。"
+  "components.footNote": "每个组件都会编译为静态 HTML，并原生兼容 VitePress 与 Docusaurus 容器别名。",
+  "chart.cov.r5": "内置安全诊断 (lite-audit) 与 AI 技能包"
 }

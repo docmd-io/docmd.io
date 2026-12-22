@@ -812,7 +812,7 @@
   "chart.leg.no": "非対応",
   "chart.cov.r1": "オフライン・セマンティックベクトル検索",
   "chart.cov.r2": "ローカル MCP サーバー、llms.txt、OKF",
-  "chart.cov.r3": "ゼロ設定 & file:// オフラインビルド",
+  "chart.cov.r3": "ゼロ設定・ブログ & RSS・file:// オフラインビルド",
   "chart.cov.r4": "MIT ライセンス & 自由なセルフホスト",
   "migrate.count": "20 ツール対応",
   "migrate.flag.auto": "自動検出",
@@ -880,5 +880,6 @@
   "components.mode.preview": "プレビュー",
   "components.mode.markdown": "Markdown",
   "components.copy": "コピー",
-  "components.footNote": "すべてのコンポーネントは静的HTMLにコンパイルされ、VitePress・Docusaurusの構文エイリアスにも対応します。"
+  "components.footNote": "すべてのコンポーネントは静的HTMLにコンパイルされ、VitePress・Docusaurusの構文エイリアスにも対応します。",
+  "chart.cov.r5": "内蔵セキュリティ doctor (lite-audit) & AI スキル"
 }

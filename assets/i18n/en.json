@@ -877,7 +877,7 @@
   "chart.leg.no": "None",
   "chart.cov.r1": "Offline semantic vector search",
   "chart.cov.r2": "Local MCP server, llms.txt & OKF",
-  "chart.cov.r3": "Zero-config & file:// offline builds",
+  "chart.cov.r3": "Zero-config, blog & RSS, and file:// offline builds",
   "chart.cov.r4": "MIT licence & unrestricted self-hosting",
   "migrate.count": "20 platforms",
   "migrate.flag.auto": "detect",
@@ -940,5 +940,6 @@
   "components.mode.preview": "Preview",
   "components.mode.markdown": "Markdown",
   "components.copy": "Copy",
-  "components.footNote": "Every component compiles to static HTML and works with VitePress & Docusaurus aliases."
+  "components.footNote": "Every component compiles to static HTML and works with VitePress & Docusaurus aliases.",
+  "chart.cov.r5": "Built-in security doctor (lite-audit) & AI skills"
 }

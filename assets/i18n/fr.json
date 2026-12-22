@@ -812,7 +812,7 @@
   "chart.leg.no": "Aucun",
   "chart.cov.r1": "Recherche vectorielle sémantique hors-ligne",
   "chart.cov.r2": "Serveur MCP local, llms.txt & OKF",
-  "chart.cov.r3": "Zéro-config & builds hors-ligne file://",
+  "chart.cov.r3": "Zéro-config, blog & RSS et builds hors-ligne file://",
   "chart.cov.r4": "Licence MIT & auto-hébergement libre",
   "migrate.count": "20 plateformes",
   "migrate.flag.auto": "détecter",
@@ -880,5 +880,6 @@
   "components.mode.preview": "Aperçu",
   "components.mode.markdown": "Markdown",
   "components.copy": "Copier",
-  "components.footNote": "Chaque composant compile en HTML statique et prend en charge les alias VitePress et Docusaurus."
+  "components.footNote": "Chaque composant compile en HTML statique et prend en charge les alias VitePress et Docusaurus.",
+  "chart.cov.r5": "Doctor sécurité intégré (lite-audit) & compétences IA"
 }
