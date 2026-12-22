@@ -1,43 +1,43 @@
 {
-  "updatedAt": "2026-12-18T20:08:04.560Z",
+  "updatedAt": "2026-12-22T00:29:27.359Z",
   "docmd": {
-    "version": "0.11.0-beta.2",
-    "downloads": 498014,
-    "formatted": "498k+"
+    "version": "0.11.0-beta.3",
+    "downloads": 502778,
+    "formatted": "503k+"
   },
   "search": {
-    "version": "0.1.9",
-    "downloads": 18276,
+    "version": "0.2.1",
+    "downloads": 18430,
     "formatted": "18k+"
   },
   "assistant": {
-    "version": "0.1.24",
-    "downloads": 233563,
-    "formatted": "234k+"
+    "version": "0.1.25",
+    "downloads": 236929,
+    "formatted": "237k+"
   },
   "packages": {
-    "@docmd/core": 498014,
-    "@docmd/api": 442228,
-    "@docmd/themes": 489045,
-    "@docmd/parser": 495920,
-    "@docmd/tui": 441683,
-    "@docmd/ui": 490026,
-    "@docmd/utils": 295463,
-    "@docmd/engine-rust": 304755,
-    "@docmd/live": 489162,
-    "@docmd/plugin-search": 493219,
-    "@docmd/plugin-ai": 234183,
-    "@docmd/plugin-llms": 487913,
-    "@docmd/plugin-sitemap": 488938,
-    "@docmd/plugin-seo": 489453,
-    "@docmd/plugin-git": 318790,
-    "@docmd/plugin-math": 439469,
-    "@docmd/plugin-mermaid": 490375,
-    "@docmd/plugin-analytics": 489130,
-    "@docmd/plugin-installer": 478954,
-    "@docmd/plugin-openapi": 318231,
-    "@docmd/plugin-pwa": 237221,
-    "docmd-search": 18276,
-    "docmd-assistant": 233563
+    "@docmd/core": 502778,
+    "@docmd/api": 446985,
+    "@docmd/themes": 493416,
+    "@docmd/parser": 500785,
+    "@docmd/tui": 446472,
+    "@docmd/ui": 494687,
+    "@docmd/utils": 299262,
+    "@docmd/engine-rust": 308580,
+    "@docmd/live": 493800,
+    "@docmd/plugin-search": 497821,
+    "@docmd/plugin-ai": 237840,
+    "@docmd/plugin-llms": 492514,
+    "@docmd/plugin-sitemap": 493497,
+    "@docmd/plugin-seo": 494016,
+    "@docmd/plugin-git": 322722,
+    "@docmd/plugin-math": 444015,
+    "@docmd/plugin-mermaid": 494970,
+    "@docmd/plugin-analytics": 493707,
+    "@docmd/plugin-installer": 483464,
+    "@docmd/plugin-openapi": 322180,
+    "@docmd/plugin-pwa": 238610,
+    "docmd-search": 18430,
+    "docmd-assistant": 236929
   }
 }
