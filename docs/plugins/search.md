@@ -23,7 +23,7 @@ customHead: |
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="manifest" href="/assets/manifest.json">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Search (@docmd/plugin-search)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/search/","description":"Generates a static JSON index of every page heading and paragraph at build time, delivering instant client-side search in under 15 kB directly in the browser.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/search","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Search (@docmd/plugin-search)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.11.0","url":"https://docmd.io/plugins/search/","description":"Generates a static JSON index of every page heading and paragraph at build time, delivering instant client-side search in under 15 kB directly in the browser.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/search","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -183,7 +183,7 @@ customHead: |
           <div class="mp-detail-title-line">
             <h1 data-i18n="marketplace.plugin.search.name">Search</h1>
             <span class="mp-badge mp-badge--core" data-i18n="marketplace.filter.builtin">Core</span>
-            <span class="mp-ver-pill" translate="no">v0.10.3</span>
+            <span class="mp-ver-pill" translate="no">v0.11.0</span>
           </div>
           <p class="mp-detail-tagline" data-i18n="marketplace.plugin.search.tagline">Full-text search with MiniSearch, built at compile time.</p>
         </div>
@@ -284,7 +284,7 @@ customHead: |
         <h3 data-i18n="marketplace.detail.package">Specification</h3>
         <dl class="mp-spec-dl">
           <div><dt data-i18n="marketplace.detail.name">Package</dt><dd><code translate="no">@docmd/plugin-search</code></dd></div>
-          <div><dt data-i18n="marketplace.detail.version">Version</dt><dd translate="no">v0.10.3</dd></div>
+          <div><dt data-i18n="marketplace.detail.version">Version</dt><dd translate="no">v0.11.0</dd></div>
           <div><dt data-i18n="marketplace.detail.kind">Delivery</dt><dd><span data-i18n="marketplace.filter.coreTab">Core built-ins</span></dd></div>
           <div><dt data-i18n="marketplace.detail.licence">Licence</dt><dd translate="no">MIT</dd></div>
         </dl>

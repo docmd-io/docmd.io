@@ -97,6 +97,17 @@ async function fetchVersion(pkg) {
   }
 }
 
+function updateFooterReleaseLink(filePath, version) {
+  if (!version || !fs.existsSync(filePath)) return;
+  let content = fs.readFileSync(filePath, 'utf-8');
+  const slug = version.replace(/-.*$/, '').replace(/\./g, '-');
+  const relRe = /<a href="https:\/\/docs\.docmd\.io\/release-notes\/[^"]*" data-i18n="footer\.releases">([^<]+)<\/a>/g;
+  const next = content.replace(relRe, `<a href="https://docs.docmd.io/release-notes/${slug}" data-i18n="footer.releases">$1</a>`);
+  if (next !== content) {
+    fs.writeFileSync(filePath, next, 'utf-8');
+  }
+}
+
 function updateNavVersionBadge(filePath, version) {
   if (!version || !fs.existsSync(filePath)) return;
   let content = fs.readFileSync(filePath, 'utf-8');
@@ -184,9 +195,12 @@ async function main() {
   // 1. Save stats.json for static bundle
   fs.writeFileSync(outPath, JSON.stringify(stats, null, 2), 'utf-8');
 
-  // 2. Automatically update source Markdown docs & shared nav template before compiler runs
-  for (const rel of ['../docs/index.md', '../docs/privacy.md', '../docs/terms.md', '../templates/nav.js']) {
+  // 2. Automatically update source Markdown docs & shared nav/footer templates before compiler runs
+  for (const rel of ['../docs/index.md', '../docs/sponsors.md', '../docs/privacy.md', '../docs/terms.md', '../templates/nav.js']) {
     updateNavVersionBadge(path.join(__dirname, rel), stats.docmd.version);
+  }
+  for (const rel of ['../docs/index.md', '../docs/sponsors.md', '../docs/privacy.md', '../docs/terms.md', '../templates/footer-note.js']) {
+    updateFooterReleaseLink(path.join(__dirname, rel), stats.docmd.version);
   }
   updateDocBadge(
     path.join(__dirname, '../docs/index.md'),

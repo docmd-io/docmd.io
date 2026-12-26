@@ -27,6 +27,23 @@ if (!fs.existsSync(dataPath)) {
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const plugins = Array.isArray(data.plugins) ? data.plugins : [];
 
+// Resolve live @docmd/* plugin versions from assets/stats.json (written by fetch-stats.js)
+const statsPath = path.join(root, 'assets', 'stats.json');
+let liveCoreVersion = null;
+if (fs.existsSync(statsPath)) {
+  try {
+    const stats = JSON.parse(fs.readFileSync(statsPath, 'utf8'));
+    if (stats?.docmd?.version) liveCoreVersion = stats.docmd.version;
+  } catch (e) {}
+}
+if (liveCoreVersion) {
+  for (const p of plugins) {
+    if (typeof p.npmPackage === 'string' && p.npmPackage.startsWith('@docmd/')) {
+      p.version = liveCoreVersion;
+    }
+  }
+}
+
 if (!fs.existsSync(pluginsDir)) fs.mkdirSync(pluginsDir, { recursive: true });
 
 // Clean up any legacy directory-mode locale plugin folders
