@@ -2104,33 +2104,74 @@ window.copyCmd = function (btn) {
   if (!target) return;
 
   const text = (target.dataset.cmd || target.textContent.trim().replace(/^\$\s*/, '')).trim();
-  navigator.clipboard.writeText(text);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
 
+  if (target._copyTimer) clearTimeout(target._copyTimer);
   target.classList.add('copied');
   const icon = target.querySelector('.copy-icon');
 
+  const makeCheckSvg = (size) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', '#10b981');
+    svg.setAttribute('stroke-width', '2.5');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M20 6 9 17l-5-5');
+    svg.appendChild(p);
+    return svg;
+  };
+
   if (icon) {
-    icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+    icon.replaceChildren(makeCheckSvg(14));
   } else {
     let hint = target.querySelector('.copy-hint');
     if (!hint) {
       hint = document.createElement('span');
       hint.className = 'copy-hint';
-      hint.style.cssText = 'display:inline-flex;align-items:center;margin-left:8px;color:#10b981;font-size:0.75rem;font-weight:600;letter-spacing:0.02em;animation:fadeIn 0.2s ease-in-out;';
-      hint.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg>Copied!`;
+      const isInlineOverlay = target.classList.contains('mp-inline-cmd');
+      if (!isInlineOverlay) {
+        hint.style.cssText = 'display:inline-flex;align-items:center;margin-left:8px;color:#10b981;font-size:0.75rem;font-weight:600;letter-spacing:0.02em;gap:3px;';
+      }
+      hint.append(makeCheckSvg(12), document.createTextNode('Copied'));
       target.appendChild(hint);
     }
   }
 
-  setTimeout(() => {
+  target._copyTimer = setTimeout(() => {
     target.classList.remove('copied');
     if (icon) {
-      icon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '14');
+      svg.setAttribute('height', '14');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rect.setAttribute('width', '14');
+      rect.setAttribute('height', '14');
+      rect.setAttribute('x', '8');
+      rect.setAttribute('y', '8');
+      rect.setAttribute('rx', '2');
+      rect.setAttribute('ry', '2');
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2');
+      svg.append(rect, p);
+      icon.replaceChildren(svg);
     } else {
       const hint = target.querySelector('.copy-hint');
       if (hint) hint.remove();
     }
-  }, 2000);
+  }, 1600);
 };
 
 /* --- Copy Code Snippet helper --- */

@@ -3940,7 +3940,7 @@ code, pre, kbd { font-family: var(--mono); }
 /* 3-Column Precision Extensions Grid */
 .mp-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   align-content: start;
   min-height: 340px;
@@ -3948,6 +3948,7 @@ code, pre, kbd { font-family: var(--mono); }
 
 .mp-card {
   position: relative;
+  min-width: 0;
   padding: 22px;
   border-radius: var(--r-xl);
   background: var(--bg-elevated);
@@ -4057,11 +4058,14 @@ code, pre, kbd { font-family: var(--mono); }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-width: 0;
   padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
 }
 
 .mp-pkg-name {
+  min-width: 0;
+  flex: 1 1 auto;
   font-size: 0.75rem;
   color: var(--text-3);
   overflow: hidden;
@@ -4079,15 +4083,51 @@ code, pre, kbd { font-family: var(--mono); }
 .mp-inline-cmd {
   position: relative;
   z-index: 2;
+  min-width: 0;
+  max-width: 58%;
+  flex: 0 1 auto;
   min-height: 24px;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: var(--r-sm);
   background: var(--bg);
   border: 1px solid var(--accent-border);
   font-family: var(--mono);
   font-size: 0.75rem;
   color: var(--accent);
   white-space: nowrap;
+  overflow: hidden;
+}
+
+.mp-inline-cmd > span:not(.copy-hint) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 0.14s ease;
+}
+
+.mp-inline-cmd.copied > span:not(.copy-hint) {
+  opacity: 0;
+}
+
+.mp-inline-cmd .copy-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--bg);
+  color: var(--emerald);
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
+.mp-inline-cmd.copied {
+  border-color: var(--emerald-border);
 }
 
 .mp-inline-cmd:hover {
