@@ -27,17 +27,14 @@ customHead: |
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Iconify Icons (@docmd/plugin-iconify)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"0.10.3","url":"https://docmd.io/plugins/iconify/","description":"Integrate over 200,000+ vector icons from popular icon sets including Material Design, Carbon, Tabler, FontAwesome, Lucide, and Solar. Inlines SVGs at build time for optimal performance.","codeRepository":"https://github.com/docmd-io/docmd/tree/main/packages/plugins/iconify","license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"SoftwareApplication","name":"docmd","url":"https://docmd.io"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 ---
 
 <header class="site-header" id="site-header">
   <div class="container site-header-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
-        <span class="nav-logo-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-        </span>
-        <span class="nav-logo-word" translate="no">docmd</span>
+        <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
       </a>
       <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0">v0.11.0</a>
     </div>
@@ -58,7 +55,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.search">docmd Search</strong>
-                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search engine</small>
+                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search</small>
               </span>
             </a>
             <a href="https://docs.docmd.io/assistant/" class="nav-flyout-item">
@@ -67,7 +64,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.assistant">docmd Assistant</strong>
-                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or KMS BYOK</small>
+                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or BYOK</small>
               </span>
             </a>
             <a href="https://live.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -76,7 +73,7 @@ customHead: |
               </span>
               <span>
                 <strong data-i18n="nav.editor">Live Editor</strong>
-                <small data-i18n="nav.editorDesc">Test Markdown &amp; containers in browser</small>
+                <small data-i18n="nav.editorDesc">Test Markdown in the browser</small>
               </span>
             </a>
             <a href="https://cloud.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -90,7 +87,7 @@ customHead: |
             </a>
           </div>
           <div class="nav-flyout-foot">
-            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Core libraries</span>
+            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Libraries</span>
             <div class="nav-flyout-libs">
               <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
               <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
@@ -105,6 +102,7 @@ customHead: |
       </div>
       <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
       <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+      <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     </nav>
 
     <div class="nav-right">
@@ -113,7 +111,7 @@ customHead: |
       </a>
       <div class="lang-switcher" id="lang-switcher">
         <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m603-202-34 97q-4 11-14 18t-22 7q-20 0-32.5-16.5T496-133l152-402q5-11 15-18t22-7h30q12 0 22 7t15 18l152 403q8 19-4 35.5T868-80q-13 0-22.5-7T831-106l-34-96H603ZM362-401 188-228q-11 11-27.5 11.5T132-228q-11-11-11-28t11-28l174-174q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H80q-17 0-28.5-11.5T40-760q0-17 11.5-28.5T80-800h240v-40q0-17 11.5-28.5T360-880q17 0 28.5 11.5T400-840v40h240q17 0 28.5 11.5T680-760q0 17-11.5 28.5T640-720h-76q-21 72-63 148t-83 116l96 98-30 82-122-125Zm266 129h144l-72-204-72 204Z"/></svg>
         </button>
         <div class="lang-dropdown" id="lang-dropdown">
           <a class="lang-option active" href="/" data-lang="en">
@@ -164,6 +162,7 @@ customHead: |
     <a href="https://docs.docmd.io/assistant/" class="nav-link" data-i18n="nav.assistant">docmd Assistant</a>
     <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
     <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+    <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     <span class="nav-divider"></span>
     <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
     <a href="https://cloud.docmd.io/" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Sign up for Cloud Relay</a>
@@ -350,12 +349,9 @@ customHead: |
     <div class="footer-top">
       <div class="footer-brand">
         <a href="/" class="nav-logo" aria-label="docmd">
-          <span class="nav-logo-icon" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-          </span>
-          <span class="nav-logo-word" translate="no">docmd</span>
+          <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
         </a>
-        <p class="footer-tagline" data-i18n="footer.tagline">Open-source Markdown documentation compiler.</p>
+        <p class="footer-tagline" data-i18n="footer.tagline">Documentation for humans and AI agents.</p>
         <div class="footer-socials">
           <a href="https://github.com/docmd-io/docmd" target="_blank" rel="noopener" aria-label="GitHub">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
@@ -366,7 +362,7 @@ customHead: |
           <a href="https://x.com/docmd_io" target="_blank" rel="noopener" aria-label="X">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
           </a>
-          <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" aria-label="Sponsor">
+          <a href="/sponsors/" aria-label="Sponsor">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </a>
         </div>
@@ -409,6 +405,7 @@ customHead: |
           <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
           <a href="https://docs.docmd.io/lite-hl/" target="_blank" rel="noopener" translate="no">lite-hl</a>
           <a href="https://docs.docmd.io/lite-mdx/" target="_blank" rel="noopener" translate="no">lite-mdx</a>
+          <a href="https://docs.docmd.io/lite-audit/" target="_blank" rel="noopener" translate="no">lite-audit</a>
           <a href="https://docs.docmd.io/embed-lite/" target="_blank" rel="noopener" translate="no">embed-lite</a>
           <a href="https://docs.docmd.io/aiplug/" target="_blank" rel="noopener" translate="no">aiplug</a>
         </div>
@@ -417,7 +414,8 @@ customHead: |
           <h4 data-i18n="footer.col.community">Project</h4>
           <a href="https://docs.docmd.io/comparison" data-i18n="footer.comparison">Comparison</a>
           <a href="https://docs.docmd.io/migration/overview" data-i18n="footer.migrateAll">Migration guides</a>
-          <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" data-i18n="footer.releases">Release notes</a>
+          <a href="https://docs.docmd.io/release-notes/0-11-0" data-i18n="footer.releases">Release notes</a>
+          <a href="/sponsors/" data-i18n="footer.sponsor">Sponsors</a>
           <a href="https://github.com/orgs/docmd-io/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a>
           <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
           <a href="/terms/" data-i18n="footer.terms">Terms</a>

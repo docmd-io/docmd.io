@@ -2,12 +2,9 @@ module.exports = `<header class="site-header" id="site-header">
   <div class="container site-header-inner">
     <div class="nav-left">
       <a href="/" class="nav-logo" aria-label="docmd home">
-        <span class="nav-logo-icon" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line><line x1="17.5" y1="15" x2="9" y2="15"></line></svg>
-        </span>
-        <span class="nav-logo-word" translate="no">docmd</span>
+        <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
       </a>
-      <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0-beta.3">v0.11.0-beta.3</a>
+      <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0">v0.11.0</a>
     </div>
 
     <nav class="nav-center" aria-label="Primary">
@@ -26,7 +23,7 @@ module.exports = `<header class="site-header" id="site-header">
               </span>
               <span>
                 <strong data-i18n="nav.search">docmd Search</strong>
-                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search engine</small>
+                <small data-i18n="nav.searchDesc">Offline vector &amp; BM25 search</small>
               </span>
             </a>
             <a href="https://docs.docmd.io/assistant/" class="nav-flyout-item">
@@ -35,7 +32,7 @@ module.exports = `<header class="site-header" id="site-header">
               </span>
               <span>
                 <strong data-i18n="nav.assistant">docmd Assistant</strong>
-                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or KMS BYOK</small>
+                <small data-i18n="nav.assistantDesc">Grounded RAG via Ollama or BYOK</small>
               </span>
             </a>
             <a href="https://live.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -44,7 +41,7 @@ module.exports = `<header class="site-header" id="site-header">
               </span>
               <span>
                 <strong data-i18n="nav.editor">Live Editor</strong>
-                <small data-i18n="nav.editorDesc">Test Markdown &amp; containers in browser</small>
+                <small data-i18n="nav.editorDesc">Test Markdown in the browser</small>
               </span>
             </a>
             <a href="https://cloud.docmd.io" class="nav-flyout-item" target="_blank" rel="noopener">
@@ -58,7 +55,7 @@ module.exports = `<header class="site-header" id="site-header">
             </a>
           </div>
           <div class="nav-flyout-foot">
-            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Core libraries</span>
+            <span class="nav-flyout-foot-label" data-i18n="nav.libraries">Libraries</span>
             <div class="nav-flyout-libs">
               <a href="https://docs.docmd.io/lite-template/" target="_blank" rel="noopener" translate="no">lite-template</a>
               <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
@@ -73,6 +70,7 @@ module.exports = `<header class="site-header" id="site-header">
       </div>
       <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
       <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+      <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     </nav>
 
     <div class="nav-right">
@@ -81,7 +79,7 @@ module.exports = `<header class="site-header" id="site-header">
       </a>
       <div class="lang-switcher" id="lang-switcher">
         <button class="icon-btn" id="lang-toggle" type="button" aria-label="Switch language">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m603-202-34 97q-4 11-14 18t-22 7q-20 0-32.5-16.5T496-133l152-402q5-11 15-18t22-7h30q12 0 22 7t15 18l152 403q8 19-4 35.5T868-80q-13 0-22.5-7T831-106l-34-96H603ZM362-401 188-228q-11 11-27.5 11.5T132-228q-11-11-11-28t11-28l174-174q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H80q-17 0-28.5-11.5T40-760q0-17 11.5-28.5T80-800h240v-40q0-17 11.5-28.5T360-880q17 0 28.5 11.5T400-840v40h240q17 0 28.5 11.5T680-760q0 17-11.5 28.5T640-720h-76q-21 72-63 148t-83 116l96 98-30 82-122-125Zm266 129h144l-72-204-72 204Z"/></svg>
         </button>
         <div class="lang-dropdown" id="lang-dropdown">
           <a class="lang-option active" href="/" data-lang="en">
@@ -132,6 +130,7 @@ module.exports = `<header class="site-header" id="site-header">
     <a href="https://docs.docmd.io/assistant/" class="nav-link" data-i18n="nav.assistant">docmd Assistant</a>
     <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
     <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+    <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     <span class="nav-divider"></span>
     <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
     <a href="https://cloud.docmd.io/" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Sign up for Cloud Relay</a>

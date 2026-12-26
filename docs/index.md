@@ -140,6 +140,7 @@ customHead: |
       </div>
       <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
       <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+      <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     </nav>
 
     <div class="nav-right">
@@ -199,6 +200,7 @@ customHead: |
     <a href="https://docs.docmd.io/assistant/" class="nav-link" data-i18n="nav.assistant">docmd Assistant</a>
     <a href="/#benchmarks" class="nav-link" data-i18n="nav.compare">Benchmarks</a>
     <a href="/#migrate" class="nav-link" data-i18n="nav.migrate">Migrate</a>
+    <a href="/sponsors/" class="nav-link" data-i18n="nav.sponsor">Sponsors</a>
     <span class="nav-divider"></span>
     <a href="https://live.docmd.io" class="nav-link" data-i18n="nav.editor" target="_blank" rel="noopener">Live Editor</a>
     <a href="https://cloud.docmd.io/" class="nav-link" target="_blank" rel="noopener" data-i18n="nav.cloudAccess">Sign up for Cloud Relay</a>
@@ -1415,6 +1417,7 @@ customHead: |
           <a href="https://docs.docmd.io/lite-matter/" target="_blank" rel="noopener" translate="no">lite-matter</a>
           <a href="https://docs.docmd.io/lite-hl/" target="_blank" rel="noopener" translate="no">lite-hl</a>
           <a href="https://docs.docmd.io/lite-mdx/" target="_blank" rel="noopener" translate="no">lite-mdx</a>
+          <a href="https://docs.docmd.io/lite-audit/" target="_blank" rel="noopener" translate="no">lite-audit</a>
           <a href="https://docs.docmd.io/embed-lite/" target="_blank" rel="noopener" translate="no">embed-lite</a>
           <a href="https://docs.docmd.io/aiplug/" target="_blank" rel="noopener" translate="no">aiplug</a>
         </div>

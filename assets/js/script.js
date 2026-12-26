@@ -2030,16 +2030,16 @@ async function loadSponsors() {
     homeGrid.appendChild(makeAddBtn('/sponsors/', 'Become a Sponsor or Integration Partner'));
   }
 
-  if (partnersShowcase && partnersData.partners.length > 0) {
-    const frag = document.createDocumentFragment();
-    partnersData.partners.forEach((p) => frag.appendChild(makePartnerCard(p, 'Official Integration Partner')));
-    partnersShowcase.prepend(frag);
-  }
-
-  if (corpGrid && partnersData.corporate.length > 0) {
-    const frag = document.createDocumentFragment();
-    partnersData.corporate.forEach((c) => frag.appendChild(makePartnerCard(c, c.tier ? `${c.tier} Sponsor` : 'Sponsor')));
-    corpGrid.prepend(frag);
+  if (partnersShowcase) {
+    const combined = [...partnersData.partners, ...partnersData.corporate];
+    if (combined.length > 0) {
+      partnersShowcase.replaceChildren();
+      combined.forEach((p) =>
+        partnersShowcase.appendChild(
+          makePartnerCard(p, p.tier ? `${p.tier} Sponsor` : 'Official Integration Partner')
+        )
+      );
+    }
   }
 
   if (backersGrid) {
