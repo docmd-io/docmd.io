@@ -31,7 +31,7 @@ customHead: |
       <a href="/" class="nav-logo" aria-label="docmd home">
         <img src="/assets/images/docmd-logo-dark.png" alt="docmd" class="nav-logo-img logo-light" width="77" height="23"><img src="/assets/images/docmd-logo-light.png" alt="docmd" class="nav-logo-img logo-dark" width="77" height="23">
       </a>
-      <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0-beta.3">v0.11.0-beta.3</a>
+      <a href="https://docs.docmd.io/release-notes/0-11-0" class="nav-version-badge" translate="no" aria-label="Release notes v0.11.0">v0.11.0</a>
     </div>
 
     <nav class="nav-center" aria-label="Primary navigation">
@@ -232,7 +232,7 @@ customHead: |
           <a href="https://x.com/docmd_io" target="_blank" rel="noopener" aria-label="X">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
           </a>
-          <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" aria-label="Sponsor">
+          <a href="/sponsors/" aria-label="Sponsor">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </a>
         </div>
@@ -283,7 +283,8 @@ customHead: |
           <h4 data-i18n="footer.col.community">Project</h4>
           <a href="https://docs.docmd.io/comparison" data-i18n="footer.comparison">Comparison</a>
           <a href="https://docs.docmd.io/migration/overview" data-i18n="footer.migrateAll">Migration guides</a>
-          <a href="https://docs.docmd.io/release-notes/0-10-3-beta-0" data-i18n="footer.releases">Release notes</a>
+          <a href="https://docs.docmd.io/release-notes/0-11-0" data-i18n="footer.releases">Release notes</a>
+          <a href="/sponsors/" data-i18n="footer.sponsor">Sponsors</a>
           <a href="https://github.com/orgs/docmd-io/discussions" target="_blank" rel="noopener" data-i18n="footer.discussions">Discussions</a>
           <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
           <a href="/terms/" data-i18n="footer.terms">Terms</a>

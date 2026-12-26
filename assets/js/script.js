@@ -1913,36 +1913,141 @@ function initSearchDemo() {
   });
 }
 
-/* --- Sponsors Loader --- */
+/* --- Sponsors & Integration Partners Loader --- */
 async function loadSponsors() {
-  const grid = document.getElementById('sponsors-grid');
-  if (!grid) return;
+  const homeGrid = document.getElementById('sponsors-grid');
+  const partnersShowcase = document.getElementById('partners-showcase');
+  const corpGrid = document.getElementById('corporate-sponsors-grid');
+  const backersGrid = document.getElementById('individual-backers-grid');
+  if (!homeGrid && !partnersShowcase && !corpGrid && !backersGrid) return;
 
-  const githubUsername = 'mgks';
-  const addSponsorBtn = `
-    <a href="https://github.com/sponsors/${githubUsername}" target="_blank" class="sp-img" 
-       style="display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--text-3);border:1px dashed var(--border)" 
-       title="Become a Sponsor">
-       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-    </a>`;
+  const isSafeUrl = (u) => {
+    try {
+      const parsed = new URL(String(u || ''), window.location.origin);
+      return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    } catch { return false; }
+  };
+
+  const makeAddBtn = (href, title) => {
+    const a = document.createElement('a');
+    a.href = href;
+    if (href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.className = 'sp-img';
+    a.title = title;
+    a.style.cssText = 'display:flex;align-items:center;justify-content:center;background:var(--bg-elevated);color:var(--text-3);border:1px dashed var(--border-hover)';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    const p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p1.setAttribute('d', 'M5 12h14');
+    const p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p2.setAttribute('d', 'M12 5v14');
+    svg.append(p1, p2);
+    a.appendChild(svg);
+    return a;
+  };
+
+  const makeAvatarLink = (url, imgUrl, title) => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = 'sp-img';
+    a.title = title || '';
+    if (isSafeUrl(imgUrl)) a.style.backgroundImage = `url("${imgUrl.replace(/"/g, '%22')}")`;
+    return a;
+  };
+
+  const makePartnerCard = (item, fallbackSubtitle) => {
+    const a = document.createElement('a');
+    a.href = isSafeUrl(item.url) ? item.url : '/sponsors/';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = 'sp-partner-live';
+    if (item.logoLight && isSafeUrl(item.logoLight)) {
+      const img = document.createElement('img');
+      img.src = item.logoLight;
+      img.alt = item.name || '';
+      img.className = 'logo-light';
+      a.appendChild(img);
+    }
+    if (item.logoDark && isSafeUrl(item.logoDark)) {
+      const img = document.createElement('img');
+      img.src = item.logoDark;
+      img.alt = item.name || '';
+      img.className = 'logo-dark';
+      a.appendChild(img);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'sp-partner-live-meta';
+    const strong = document.createElement('strong');
+    strong.textContent = item.name || '';
+    const span = document.createElement('span');
+    span.textContent = item.tagline || item.integrationLabel || fallbackSubtitle;
+    meta.append(strong, span);
+    a.appendChild(meta);
+    return a;
+  };
+
+  let ghSponsors = [];
+  let partnersData = { partners: [], corporate: [] };
 
   try {
     const res = await fetch('/assets/sponsors.json');
-    if (!res.ok) throw new Error('Failed to fetch sponsors.json');
-    const sponsors = await res.json();
-
-    let html = '';
-    if (sponsors && sponsors.length > 0) {
-      sponsors.forEach(s => {
-        html += `<a href="${s.url}" target="_blank" class="sp-img" style="background-image:url(${s.avatarUrl})" title="${s.login}"></a>\n`;
-      });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data)) ghSponsors = data;
     }
-    grid.innerHTML = html + addSponsorBtn;
-  } catch (e) {
-    grid.innerHTML = `
-      <a href="https://github.com/${githubUsername}" target="_blank" class="sp-img" style="background-image:url(https://github.com/${githubUsername}.png)" title="${githubUsername}"></a>
-      ${addSponsorBtn}
-    `;
+  } catch (e) {}
+
+  try {
+    const res = await fetch('/assets/partners.json');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data === 'object') {
+        partnersData.partners = Array.isArray(data.partners) ? data.partners : [];
+        partnersData.corporate = Array.isArray(data.corporate) ? data.corporate : [];
+      }
+    }
+  } catch (e) {}
+
+  if (homeGrid) {
+    homeGrid.replaceChildren();
+    const allDirect = [...partnersData.partners, ...partnersData.corporate];
+    allDirect.forEach((p) => {
+      const logo = p.logo || p.logoLight || p.avatarUrl || '';
+      if (logo && isSafeUrl(p.url)) homeGrid.appendChild(makeAvatarLink(p.url, logo, p.name));
+    });
+    ghSponsors.forEach((s) => {
+      if (isSafeUrl(s.url)) homeGrid.appendChild(makeAvatarLink(s.url, s.avatarUrl, s.login));
+    });
+    homeGrid.appendChild(makeAddBtn('/sponsors/', 'Become a Sponsor or Integration Partner'));
+  }
+
+  if (partnersShowcase && partnersData.partners.length > 0) {
+    const frag = document.createDocumentFragment();
+    partnersData.partners.forEach((p) => frag.appendChild(makePartnerCard(p, 'Official Integration Partner')));
+    partnersShowcase.prepend(frag);
+  }
+
+  if (corpGrid && partnersData.corporate.length > 0) {
+    const frag = document.createDocumentFragment();
+    partnersData.corporate.forEach((c) => frag.appendChild(makePartnerCard(c, c.tier ? `${c.tier} Sponsor` : 'Sponsor')));
+    corpGrid.prepend(frag);
+  }
+
+  if (backersGrid) {
+    backersGrid.replaceChildren();
+    ghSponsors.forEach((s) => {
+      if (isSafeUrl(s.url)) backersGrid.appendChild(makeAvatarLink(s.url, s.avatarUrl, s.login));
+    });
+    backersGrid.appendChild(makeAddBtn('https://github.com/sponsors/docmd-io', 'Back docmd on GitHub Sponsors'));
   }
 }
 
