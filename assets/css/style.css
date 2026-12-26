@@ -4494,7 +4494,7 @@ code, pre, kbd { font-family: var(--mono); }
 .sp-tier-price { display: flex; align-items: baseline; gap: 5px; margin-bottom: 10px; }
 .sp-tier-price strong { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
 .sp-tier-price span { font-size: 0.86rem; color: var(--text-3); }
-.sp-tier-desc { font-size: 0.87rem; line-height: 1.55; color: var(--text-3); margin: 0 0 18px; }
+.sp-tier-desc { font-size: 0.87rem; line-height: 1.55; color: var(--text-3); margin: 0 0 18px; min-height: 2.8em; }
 .sp-tier-list { list-style: none; padding: 16px 0 0; margin: 0 0 22px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 9px; flex: 1; }
 .sp-tier-list li { position: relative; padding-left: 16px; font-size: 0.86rem; line-height: 1.5; color: var(--text-2); }
 .sp-tier-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }

@@ -171,14 +171,14 @@ customHead: |
       <div class="sp-hero-copy">
         <h1>Sponsors &amp; Partners.<br><span class="display-sub">Independent, MIT forever.</span></h1>
         <p class="mp-hero-lead">
-          <code>docmd</code>, <code>aiplug</code>, <code>embed-lite</code>, and <code>lite-audit</code> stay zero-telemetry and vendor-neutral. Corporate sponsors and official integration partners fund ongoing development directly.
+          docmd, aiplug, embed-lite, and lite-audit stay zero-telemetry and vendor-neutral. Corporate sponsors and official integration partners fund ongoing maintenance directly.
         </p>
         <div class="sp-meta-strip">
           <span><strong>2,600+</strong> GitHub stars</span>
           <span aria-hidden="true">·</span>
           <span><strong>800K+</strong> npm downloads (~100K/mo)</span>
           <span aria-hidden="true">·</span>
-          <span><strong>4</strong> live web properties</span>
+          <span><strong>4</strong> web properties</span>
           <span aria-hidden="true">·</span>
           <span><strong>100% MIT</strong></span>
         </div>
@@ -198,16 +198,16 @@ customHead: |
           <div class="sp-tier-top">
             <h3>Silver Sponsor</h3>
             <div class="sp-tier-price"><strong>$250</strong><span>/ month</span></div>
-            <p class="sp-tier-desc">Brand visibility across core properties for teams running on docmd.</p>
+            <p class="sp-tier-desc">Brand visibility across core properties for teams running production docs on docmd.</p>
           </div>
           <ul class="sp-tier-list">
             <li>Logo and link on docmd.io and docs.docmd.io</li>
             <li>Logo in root READMEs (docmd, aiplug, embed-lite, lite-audit)</li>
-            <li>Monthly or annual invoice ($2,500/yr, 2 months free)</li>
+            <li>Monthly card or annual invoice ($2,500/yr, 2 months free)</li>
           </ul>
           <div class="sp-tier-actions">
             <a href="mailto:hi@docmd.io?subject=Silver%20Sponsor%20(%24250%2Fmo)%20-%20docmd" class="sp-btn-outline">Request invoice</a>
-            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">GitHub Sponsors</a>
+            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">or GitHub</a>
           </div>
         </article>
 
@@ -215,16 +215,16 @@ customHead: |
           <div class="sp-tier-top">
             <h3>Gold Sponsor</h3>
             <div class="sp-tier-price"><strong>$750</strong><span>/ month</span></div>
-            <p class="sp-tier-desc">Prominent placement across every docmd site and release announcement.</p>
+            <p class="sp-tier-desc">Prominent placement across every docmd web property and GitHub release.</p>
           </div>
           <ul class="sp-tier-list">
-            <li>Large-format logo across docmd.io, docs.docmd.io, and live.docmd.io</li>
+            <li>Large-format logo on docmd.io, docs.docmd.io, and live.docmd.io</li>
             <li>Featured sponsor credit on every docmd GitHub Release</li>
-            <li>Monthly or annual invoice ($7,500/yr, 2 months free)</li>
+            <li>Monthly card or annual invoice ($7,500/yr, 2 months free)</li>
           </ul>
           <div class="sp-tier-actions">
             <a href="mailto:hi@docmd.io?subject=Gold%20Sponsor%20(%24750%2Fmo)%20-%20docmd" class="sp-btn-outline">Request invoice</a>
-            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">GitHub Sponsors</a>
+            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">or GitHub</a>
           </div>
         </article>
 
@@ -232,17 +232,17 @@ customHead: |
           <div class="sp-tier-top">
             <h3>Integration Partner</h3>
             <div class="sp-tier-price"><strong>$1,500</strong><span>/ month</span></div>
-            <p class="sp-tier-desc">First-class native integration for hosting, AI inference, embeddings, analytics, or auth platforms.</p>
+            <p class="sp-tier-desc">First-class native integration for hosting, AI, search, analytics, or auth platforms.</p>
           </div>
           <ul class="sp-tier-list">
             <li>Everything in Gold across all sites and repositories</li>
-            <li>Maintained native integration in <code>docmd deploy</code>, <code>aiplug</code>, <code>embed-lite</code>, cloud.docmd.io, or official plugins</li>
+            <li>Maintained native integration in docmd deploy, aiplug, embed-lite, cloud.docmd.io, or official plugins</li>
             <li>Featured onboarding preset and co-authored guide on the blog</li>
-            <li>Monthly or annual invoice ($15,000/yr, 2 months free)</li>
+            <li>Monthly card or annual invoice ($15,000/yr, 2 months free)</li>
           </ul>
           <div class="sp-tier-actions">
             <a href="mailto:hi@docmd.io?subject=Official%20Integration%20Partner%20(%241%2C500%2Fmo)%20-%20docmd" class="btn-solid">Start partnership</a>
-            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">GitHub Sponsors</a>
+            <a href="https://github.com/sponsors/docmd-io" target="_blank" rel="noopener" class="sp-tier-gh">or GitHub</a>
           </div>
         </article>
       </div>
@@ -264,7 +264,7 @@ customHead: |
             <a href="mailto:hi@docmd.io?subject=Claim%20Founding%20Partner%20Slot%20-%20docmd" class="text-arrow">Claim founding slot</a>
           </div>
           <div class="sp-live-list" id="partners-showcase">
-            <p class="sp-empty-note">Founding slots open for Hosting, AI Inference, Embeddings, Analytics, and Auth partners. Listed equally for both direct invoice and GitHub Sponsors.</p>
+            <p class="sp-empty-note">Founding slots are open for Hosting, AI Inference, Embeddings, Analytics, and Auth partners. Direct-invoice and GitHub Sponsors are listed equally.</p>
           </div>
         </div>
         <div class="sp-backing-col">
@@ -290,15 +290,15 @@ customHead: |
           </details>
           <details class="faq-item">
             <summary>Are non-GitHub sponsors listed equally on this page and READMEs?</summary>
-            <div class="faq-answer">Yes. Direct-invoice Integration Partners and corporate sponsors appear in the exact same placements across <code>docmd.io</code>, <code>docs.docmd.io</code>, and GitHub READMEs.</div>
+            <div class="faq-answer">Yes. Direct-invoice Integration Partners and corporate sponsors appear in the exact same placements across docmd.io, docs.docmd.io, and GitHub READMEs.</div>
           </details>
           <details class="faq-item">
             <summary>How quickly is an official integration built and shipped?</summary>
-            <div class="faq-answer">Typically within 1 to 2 weeks of onboarding, complete with CI tests, docs, and a co-authored guide on <code>docs.docmd.io/blog/</code>.</div>
+            <div class="faq-answer">Typically within 1 to 2 weeks of onboarding, complete with CI tests, docs, and a co-authored guide on docs.docmd.io/blog/.</div>
           </details>
           <details class="faq-item">
             <summary>Does sponsorship affect docmd's MIT licence or zero-telemetry stance?</summary>
-            <div class="faq-answer">Never. Core <code>docmd</code> and its standalone libraries remain MIT-licensed with zero telemetry. Partner integrations are always clean and opt-in.</div>
+            <div class="faq-answer">Never. Core docmd and its standalone libraries remain MIT-licensed with zero telemetry. Partner integrations are always clean and opt-in.</div>
           </details>
         </div>
       </div>
